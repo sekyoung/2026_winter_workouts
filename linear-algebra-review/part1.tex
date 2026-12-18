@@ -1,0 +1,539 @@
+%=====================================================================
+% Part I: Lay ch. 1-7 in full detail. Included from review-notes.tex.
+%=====================================================================
+\part{Lay chapters 1--7 in detail}
+
+\section{Linear systems (Lay ch.\ 1)}
+
+\subsection{Systems, row reduction and echelon forms}
+A \textbf{linear system} of $m$ equations in $n$ unknowns is $A\x=\bb$ with coefficient matrix $A$ ($m\times n$) and \textbf{augmented matrix} $[A\ \bb]$.
+It is \textbf{consistent} if it has at least one solution. Every linear system has $0$, $1$ or infinitely many solutions (if $\x_1\neq\x_2$ both solve it, so does every point $\x_1+t(\x_2-\x_1)$ on the line through them).
+
+\textbf{Elementary row operations}: (i) replace a row by itself plus a multiple of another, (ii) swap two rows, (iii) scale a row by a nonzero constant. Each is reversible, so row-equivalent augmented matrices have the same solution set.
+
+A matrix is in \textbf{echelon form} if nonzero rows are above zero rows, each leading entry is to the right of the one above it, and entries below a leading entry are zero. It is in \textbf{reduced echelon form} (RREF) if in addition each leading entry is $1$ and is the only nonzero entry in its column.
+
+\begin{theorem}[Uniqueness of the RREF]
+Each matrix is row equivalent to exactly one reduced echelon matrix.
+\end{theorem}
+So pivot positions (positions of leading 1s in the RREF) and \textbf{pivot columns} are well defined. Variables for pivot columns are \textbf{basic}; the others are \textbf{free}.
+
+\begin{theorem}[Existence and uniqueness]
+$A\x=\bb$ is consistent iff the rightmost column of $[A\ \bb]$ is not a pivot column (no row $[0\ \cdots\ 0\ \ c]$ with $c\neq0$). If consistent, the solution is unique iff there are no free variables; otherwise there are infinitely many.
+\end{theorem}
+
+\paragraph{Algorithm.} Forward phase: move left to right, pick a nonzero pivot, create zeros below it. Backward phase: scale pivots to 1, create zeros above them, right to left. Cost: about $\tfrac23n^3$ flops for $n\times n$; numerically one picks the largest available pivot in each column (\emph{partial pivoting}) to limit rounding error.
+
+\subsection{Vectors, linear combinations, the matrix equation}
+$\Span\{\vv_1,\dots,\vv_p\}$ is the set of all linear combinations $c_1\vv_1+\cdots+c_p\vv_p$. Geometrically in $\R^3$: a point, a line, a plane through $\0$, or all of $\R^3$.
+
+The product $A\x$ is defined as the combination of the columns of $A$ with weights from $\x$:
+\[A\x=[\mathbf a_1\ \cdots\ \mathbf a_n]\begin{bmatrix}x_1\\\vdots\\x_n\end{bmatrix}=x_1\mathbf a_1+\cdots+x_n\mathbf a_n.\]
+Equivalently, entry $i$ of $A\x$ is (row $i$ of $A$)$\cdot\x$. Both views matter: the column view says what $A$ can produce, the row view says what constraints $\x$ meets.
+
+Three equivalent statements: the matrix equation $A\x=\bb$, the vector equation $x_1\mathbf a_1+\cdots+x_n\mathbf a_n=\bb$, and the system with augmented matrix $[A\ \bb]$ have the same solutions. In particular,
+\[A\x=\bb\text{ is consistent}\iff\bb\in\Span\{\mathbf a_1,\dots,\mathbf a_n\}=\Col A.\]
+
+\begin{theorem}
+For $A$ ($m\times n$) the following are equivalent: (a) $A\x=\bb$ is consistent for every $\bb\in\R^m$; (b) every $\bb$ is a combination of the columns; (c) the columns span $\R^m$; (d) $A$ has a pivot in every \emph{row}.
+\end{theorem}
+\emph{Proof of (d)$\Rightarrow$(a)}: if every row has a pivot, the echelon form of $[A\ \bb]$ has no row $[0\cdots0\ c]$, whatever $\bb$ is. Conversely, if the last row of the echelon form $U$ of $A$ is zero, choose $\bb$ that reduces to $\e_m$ (run the row operations backwards on $[U\ \e_m]$): that system is inconsistent.
+
+Linearity of the product: $A(\uu+\vv)=A\uu+A\vv$ and $A(c\uu)=cA\uu$.
+
+\subsection{Solution sets}
+A system $A\x=\0$ is \textbf{homogeneous}; it always has $\x=\0$ (the trivial solution), and has a nontrivial solution iff it has a free variable.
+Writing basic variables in terms of free ones gives the \textbf{parametric vector form}
+\[\x=s\vv_1+t\vv_2+\cdots,\]
+so the solution set of $A\x=\0$ is $\Span\{\vv_1,\vv_2,\dots\}$ (it will be called $\Nul A$).
+
+\begin{theorem}
+If $A\x=\bb$ is consistent and $\mathbf p$ is one solution, the solution set is $\{\mathbf p+\vv_h: A\vv_h=\0\}$.
+\end{theorem}
+\emph{Proof}: if $A\x=\bb$ then $A(\x-\mathbf p)=\bb-\bb=\0$; conversely $A(\mathbf p+\vv_h)=\bb+\0$.
+Geometrically, the solution set of $A\x=\bb$ is the solution set of $A\x=\0$ translated by $\mathbf p$: parallel lines or planes, not through $\0$ unless $\bb=\0$.
+
+\subsection{Linear independence}
+$\{\vv_1,\dots,\vv_p\}$ is \textbf{linearly independent} if $c_1\vv_1+\cdots+c_p\vv_p=\0$ forces all $c_i=0$; otherwise it is \textbf{dependent}, and an equation with some $c_i\neq0$ is a \textbf{linear dependence relation}.
+\begin{itemize}
+\item The columns of $A$ are independent iff $A\x=\0$ has only the trivial solution iff $A$ has a pivot in every \emph{column}.
+\item One vector is dependent iff it is $\0$; two vectors are dependent iff one is a multiple of the other.
+\item \textbf{Characterization}: a set of two or more vectors is dependent iff some $\vv_j$ is a combination of the others; in fact, if $\vv_1\neq\0$, iff some $\vv_j$ ($j>1$) is a combination of the \emph{preceding} ones.
+\item If $p>n$, any $p$ vectors in $\R^n$ are dependent ($n$ rows give at most $n$ pivots, so some column has none). Any set containing $\0$ is dependent.
+\end{itemize}
+
+\subsection{Linear transformations and their matrices}
+$T:\R^n\to\R^m$ is \textbf{linear} if $T(\uu+\vv)=T(\uu)+T(\vv)$ and $T(c\uu)=cT(\uu)$. Then $T(\0)=\0$ and $T(\sum c_i\vv_i)=\sum c_iT(\vv_i)$ (superposition).
+\begin{theorem}
+Every linear $T:\R^n\to\R^m$ is $T(\x)=A\x$ for the unique \textbf{standard matrix} $A=[T(\e_1)\ \cdots\ T(\e_n)]$.
+\end{theorem}
+\emph{Proof}: $\x=\sum x_j\e_j$, so $T(\x)=\sum x_jT(\e_j)=A\x$.
+
+Examples in $\R^2$: rotation by $\varphi$, $\begin{bmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{bmatrix}$; reflection across $x_2=x_1$, $\begin{bmatrix}0&1\\1&0\end{bmatrix}$; horizontal shear, $\begin{bmatrix}1&k\\0&1\end{bmatrix}$; projection onto the $x_1$-axis, $\begin{bmatrix}1&0\\0&0\end{bmatrix}$.
+
+$T$ is \textbf{onto} if every $\bb\in\R^m$ is some $T(\x)$, and \textbf{one-to-one} if every $\bb$ is the image of at most one $\x$.
+\begin{theorem}
+(a) $T$ is one-to-one iff $T(\x)=\0$ has only the trivial solution iff the columns of $A$ are independent.
+(b) $T$ is onto iff the columns of $A$ span $\R^m$.
+\end{theorem}
+\emph{Proof of (a)}: $T(\uu)=T(\vv)\iff T(\uu-\vv)=\0$.
+So: one-to-one needs $n\le m$ (pivot in every column), onto needs $n\ge m$ (pivot in every row).
+
+\subsection{Linear models (Lay 1.6, 1.10)}
+Balancing chemical equations, network flow (flow in = flow out at each node), and the Leontief exchange model all reduce to homogeneous or nonhomogeneous linear systems; free variables appear as genuine degrees of freedom (e.g.\ circulating flow in a loop).
+\textbf{Linear difference equations} $\x_{k+1}=A\x_k$ first appear here: population migration $\x_{k+1}=M\x_k$ with $M$ a migration matrix (columns summing to 1).
+
+\emph{Where it shows up later}: every identification problem ends as $\Phi\theta=\y$; whether $\theta$ is unique is ``are the columns of $\Phi$ independent'', and whether data are fit exactly is ``is $\y\in\Col\Phi$''. The reachable set of $\x_{k+1}=A\x_k+Bu_k$ is a span (Problem 1.9, R11).
+
+%---------------------------------------------------------------------
+\section{Matrix algebra (Lay ch.\ 2)}
+
+\subsection{Operations}
+\begin{itemize}
+\item $AB$ is defined when $A$ is $m\times n$ and $B$ is $n\times p$: $AB=[A\mathbf b_1\ \cdots\ A\mathbf b_p]$ (column view), $(AB)_{ij}=\operatorname{row}_i(A)\cdot\operatorname{col}_j(B)$, $\operatorname{row}_i(AB)=\operatorname{row}_i(A)B$.
+\item It represents composition: if $T(\x)=A\x$, $S(\x)=B\x$, then $T(S(\x))=(AB)\x$.
+\item Laws: associative $(AB)C=A(BC)$, distributive, $r(AB)=(rA)B=A(rB)$, $I_mA=A=AI_n$.
+\item Warnings: $AB\neq BA$ in general; $AB=AC$ does not imply $B=C$; $AB=0$ does not imply $A=0$ or $B=0$.
+\item Transpose: $(A^T)^T=A$, $(A+B)^T=A^T+B^T$, $(AB)^T=B^TA^T$. \emph{Proof}: $((AB)^T)_{ij}=(AB)_{ji}=\sum_ka_{jk}b_{ki}=\sum_k(B^T)_{ik}(A^T)_{kj}$.
+\item \textbf{Column--row expansion}: $AB=\sum_{k=1}^n\operatorname{col}_k(A)\operatorname{row}_k(B)$, a sum of outer products (each of rank $\le1$).
+\end{itemize}
+
+\subsection{The inverse}
+$A$ ($n\times n$) is \textbf{invertible} if some $C$ has $CA=I=AC$; then $C=A^{-1}$ is unique.
+\begin{itemize}
+\item $2\times2$: $\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\dfrac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$ when $ad-bc\neq0$.
+\item If $A$ is invertible, $A\x=\bb$ has the unique solution $\x=A^{-1}\bb$.
+\item $(A^{-1})^{-1}=A$, $(AB)^{-1}=B^{-1}A^{-1}$, $(A^T)^{-1}=(A^{-1})^T$.
+\item \textbf{Elementary matrices}: performing a row operation on $A$ equals left-multiplying by the matrix $E$ obtained by doing that operation on $I$. Each $E$ is invertible.
+\item $A$ is invertible iff $A$ is row equivalent to $I$; the same sequence of operations turns $I$ into $A^{-1}$. \textbf{Algorithm}: row reduce $[A\ \ I]$ to $[I\ \ A^{-1}]$; if a pivot is missing, $A$ is not invertible.
+\end{itemize}
+
+\begin{theorem}[Invertible Matrix Theorem, IMT]
+For square $A$ ($n\times n$) the following are equivalent:
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+\item $A$ is invertible;
+\item $A$ is row equivalent to $I_n$; $A$ has $n$ pivot positions;
+\item $A\x=\0$ has only the trivial solution; the columns of $A$ are independent; $\x\mapsto A\x$ is one-to-one;
+\item $A\x=\bb$ has at least one solution for each $\bb$; the columns span $\R^n$; $\x\mapsto A\x$ is onto;
+\item there is $C$ with $CA=I$; there is $D$ with $AD=I$;
+\item $A^T$ is invertible;
+\item the columns form a basis of $\R^n$; $\Col A=\R^n$; $\rank A=n$; $\Nul A=\{\0\}$; $\dim\Nul A=0$ (ch.\ 2.9, 4);
+\item $\det A\neq0$ (ch.\ 3); $0$ is not an eigenvalue (ch.\ 5); $(\Col A)^\perp=\{\0\}$, $(\Nul A)^\perp=\R^n$, $\Row A=\R^n$ (ch.\ 6); $A$ has $n$ nonzero singular values (ch.\ 7).
+\end{enumerate}
+\end{theorem}
+The key fact behind it: for a \emph{square} matrix, ``pivot in every column'' and ``pivot in every row'' are the same condition. So one-sided inverses are two-sided, and one-to-one $\iff$ onto.
+
+A linear $T:\R^n\to\R^n$ is invertible iff its standard matrix is; then $T^{-1}(\x)=A^{-1}\x$.
+
+\subsection{Partitioned matrices}
+Block matrices multiply like ordinary ones as long as the block sizes conform (and the order inside each block product is kept). Example: for block upper triangular $\begin{bmatrix}A_{11}&A_{12}\\0&A_{22}\end{bmatrix}$ with $A_{11},A_{22}$ invertible, solving $\begin{bmatrix}A_{11}&A_{12}\\0&A_{22}\end{bmatrix}\begin{bmatrix}B_{11}&B_{12}\\B_{21}&B_{22}\end{bmatrix}=I$ block by block gives
+\[\begin{bmatrix}A_{11}&A_{12}\\0&A_{22}\end{bmatrix}^{-1}=\begin{bmatrix}A_{11}^{-1}&-A_{11}^{-1}A_{12}A_{22}^{-1}\\0&A_{22}^{-1}\end{bmatrix}.\]
+The general $2\times2$ block case gives the Schur complement (R15).
+
+\subsection{LU factorization}
+If $A$ ($m\times n$) can be reduced to echelon form $U$ using only row replacements that add a multiple of a row to a row \emph{below} it, then $E_p\cdots E_1A=U$ and
+\[A=LU,\qquad L=(E_p\cdots E_1)^{-1}\ \text{unit lower triangular}.\]
+$L$ is built directly: its entries below the diagonal are the multipliers used (column $j$ of $L$ is the pivot column at step $j$ divided by the pivot).
+To solve $A\x=\bb$: solve $L\y=\bb$ (forward substitution), then $U\x=\y$ (back substitution), each $O(n^2)$.
+If row swaps are needed, $PA=LU$ with a permutation $P$.
+
+Why it matters: in MPC and Newton methods, the same matrix is solved against many right-hand sides; factoring once is $O(n^3)$, each solve is $O(n^2)$. Computing $A^{-1}$ explicitly costs more and is less accurate.
+
+\subsection{The Leontief model and the Neumann series}
+With consumption matrix $C$ and final demand $\mathbf d$, production $\x$ satisfies $\x=C\x+\mathbf d$, i.e.\ $(I-C)\x=\mathbf d$.
+If $C\ge0$ and every column sum is $<1$, then $(I-C)^{-1}$ exists, is entrywise $\ge0$, and
+\[(I-C)^{-1}=I+C+C^2+C^3+\cdots,\]
+because $(I-C)(I+C+\cdots+C^m)=I-C^{m+1}\to I$. The same series gives the steady state of $\x_{k+1}=C\x_k+\mathbf d$ whenever $C^k\to0$ (R13: iff $\rho(C)<1$).
+
+\subsection{Computer graphics and homogeneous coordinates (Lay 2.7)}
+A translation $\x\mapsto\x+\mathbf p$ is not linear, but in homogeneous coordinates $(x,y)\mapsto(x,y,1)$ it becomes $\begin{bmatrix}1&0&p_1\\0&1&p_2\\0&0&1\end{bmatrix}$. Compositions of rotations, scalings and translations are then matrix products. Robotics uses the $4\times4$ version (rigid-body transforms $\begin{bmatrix}R&\mathbf p\\0&1\end{bmatrix}$).
+
+\subsection{Subspaces of $\R^n$, dimension and rank}
+A \textbf{subspace} $H\subseteq\R^n$ contains $\0$ and is closed under sums and scalar multiples.
+\begin{itemize}
+\item $\Col A=\Span\{\text{columns}\}\subseteq\R^m$; a basis is the \textbf{pivot columns of $A$ itself} (not of its echelon form; row operations change the column space but preserve linear relations among columns).
+\item $\Nul A=\{\x:A\x=\0\}\subseteq\R^n$; a basis is the set of vectors in the parametric vector form of the solution of $A\x=\0$ (automatically independent: each has a 1 in its own free-variable slot and 0 in the others).
+\item A \textbf{basis} of $H$ is an independent set spanning $H$. Coordinates relative to a basis are unique.
+\item $\dim H$ = number of vectors in any basis. $\rank A=\dim\Col A$ = number of pivot columns.
+\end{itemize}
+\begin{theorem}[Rank Theorem]
+For $A$ with $n$ columns, $\rank A+\dim\Nul A=n$.
+\end{theorem}
+\emph{Proof}: pivot columns count $\rank A$; non-pivot columns count free variables, which count the basis vectors of $\Nul A$.
+
+\begin{theorem}[Basis Theorem]
+If $\dim H=p$, any $p$ independent vectors in $H$ form a basis, and any $p$ vectors spanning $H$ form a basis.
+\end{theorem}
+
+\emph{Where it shows up later}: data matrices ($X'=AX$ in DMD), block-structured prediction matrices in MPC (R17), rank of Hankel matrices (R19), transfer functions $C(sI-A)^{-1}B$.
+
+%---------------------------------------------------------------------
+\section{Determinants (Lay ch.\ 3)}
+
+\subsection{Definition by cofactor expansion}
+For $n\ge2$, let $A_{ij}$ be $A$ with row $i$ and column $j$ deleted. The $(i,j)$ \textbf{cofactor} is $C_{ij}=(-1)^{i+j}\det A_{ij}$ and
+\[\det A=\sum_{j=1}^na_{1j}C_{1j}.\]
+\begin{theorem}
+The expansion can be taken along any row or any column: $\det A=\sum_ja_{ij}C_{ij}=\sum_ia_{ij}C_{ij}$. If $A$ is triangular, $\det A$ is the product of its diagonal entries.
+\end{theorem}
+Cofactor expansion costs about $n!$ operations; row reduction costs about $\tfrac23n^3$.
+
+\subsection{Properties}
+\begin{theorem}[Row operations]
+(a) Adding a multiple of one row to another leaves $\det$ unchanged. (b) Swapping two rows multiplies $\det$ by $-1$. (c) Scaling a row by $k$ multiplies $\det$ by $k$.
+\end{theorem}
+Consequently, if $A$ reduces to echelon form $U$ by replacements and $r$ swaps,
+\[\det A=(-1)^r\,(\text{product of pivots of }U)\ \text{ if }A\text{ is invertible, and }0\text{ otherwise}.\]
+\begin{theorem}
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+\item $A$ is invertible iff $\det A\neq0$.
+\item $\det A^T=\det A$, so the column versions of the row-operation rules hold too.
+\item $\det(AB)=(\det A)(\det B)$ (multiplicative property).
+\item $\det$ is linear in each row (or column) separately when the others are fixed.
+\end{enumerate}
+\end{theorem}
+\emph{Proof sketch of (c)}: if $A$ is not invertible, neither is $AB$ and both sides are 0. Otherwise $A=E_p\cdots E_1$ is a product of elementary matrices, and $\det(EB)=\det E\det B$ holds for each type of $E$ by the row-operation theorem.
+Consequences: $\det A^{-1}=1/\det A$; $\det(kA)=k^n\det A$; similar matrices have equal determinants; $\det(A+B)\neq\det A+\det B$ in general.
+
+\subsection{Cramer's rule and the adjugate}
+Let $A_i(\bb)$ be $A$ with column $i$ replaced by $\bb$. If $A$ is invertible, the unique solution of $A\x=\bb$ is
+\[x_i=\frac{\det A_i(\bb)}{\det A}.\]
+\emph{Proof}: $A\,I_i(\x)=A_i(\bb)$, where $I_i(\x)$ is $I$ with column $i$ replaced by $\x$, and $\det I_i(\x)=x_i$.
+Applying this to $A\x=\e_j$ gives $A^{-1}=\dfrac1{\det A}\operatorname{adj}A$, where $\operatorname{adj}A=[C_{ji}]$ is the transposed cofactor matrix.
+Both are for theory (dependence of $\x$ on parameters), not computation.
+
+\subsection{Determinants as area and volume}
+For $2\times2$ $A$, $|\det A|$ is the area of the parallelogram spanned by the columns; for $3\times3$, the volume of the parallelepiped. If $T(\x)=A\x$ and $S$ is any region of finite area/volume,
+\[\operatorname{area}(T(S))=|\det A|\cdot\operatorname{area}(S).\]
+The sign of $\det A$ says whether $T$ preserves ($+$) or reverses ($-$) orientation. This is why $|\det J|$ (the Jacobian) appears in change of variables in integrals and in normalizing flows.
+
+\emph{Where it shows up later}: poles are roots of $\det(sI-A)$; $(sI-A)^{-1}=\operatorname{adj}(sI-A)/\det(sI-A)$ explains why transfer functions are rational; $\log\det$ appears in Gaussian likelihoods and experiment design; Vandermonde determinants decide whether polynomial fits are unique.
+
+%---------------------------------------------------------------------
+\section{Vector spaces (Lay ch.\ 4)}
+
+\subsection{Vector spaces and subspaces}
+A \textbf{vector space} is a set $V$ with addition and scalar multiplication satisfying ten axioms (closure, commutativity, associativity, zero vector, additive inverses, distributivity, $1\uu=\uu$). Examples: $\R^n$; $\mathbb P_n$ (polynomials of degree $\le n$); $\R^{m\times n}$; $C[a,b]$ (continuous functions); signal space $\mathbb S$ (doubly infinite sequences $\{y_k\}$).
+A \textbf{subspace} $H\subseteq V$ contains $\0$ and is closed under addition and scalar multiplication. $\Span\{\vv_1,\dots,\vv_p\}$ is always a subspace.
+Quick test that fails: if $\0\notin H$, $H$ is not a subspace. Unions of subspaces are usually not subspaces; intersections always are.
+
+\subsection{Null spaces, column spaces, kernels and ranges}
+For a linear map $T:V\to W$ (i.e.\ $T(\uu+\vv)=T\uu+T\vv$, $T(c\uu)=cT\uu$), the \textbf{kernel} $\{\uu:T(\uu)=\0\}$ is a subspace of $V$ and the \textbf{range} $\{T(\uu)\}$ is a subspace of $W$. For $T(\x)=A\x$ these are $\Nul A$ and $\Col A$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{0.44\linewidth}|p{0.44\linewidth}}
+$\Nul A$ (in $\R^n$) & $\Col A$ (in $\R^m$)\\\hline
+defined implicitly: you must solve $A\x=\0$ & defined explicitly: columns are given\\
+$\vv\in\Nul A$ iff $A\vv=\0$ (easy to test) & $\vv\in\Col A$ iff $[A\ \vv]$ is consistent\\
+$\Nul A=\{\0\}$ iff $\x\mapsto A\x$ is one-to-one & $\Col A=\R^m$ iff $\x\mapsto A\x$ is onto
+\end{tabular}
+\end{center}
+Example: differentiation $D:C^1[a,b]\to C[a,b]$ is linear with kernel the constant functions. The solution set of a linear homogeneous ODE $y''+\omega^2y=0$ is the kernel of $y\mapsto y''+\omega^2y$, hence a subspace.
+
+\subsection{Bases}
+An indexed set $\mathcal B=\{\mathbf b_1,\dots,\mathbf b_p\}$ in $V$ is a \textbf{basis} of $H$ if it is independent and spans $H$.
+\begin{theorem}[Spanning Set Theorem]
+If $S=\{\vv_1,\dots,\vv_p\}$ spans $H$ and some $\vv_k$ is a combination of the others, removing $\vv_k$ leaves a set that still spans $H$. If $H\neq\{\0\}$, some subset of $S$ is a basis.
+\end{theorem}
+A basis is both a \emph{smallest spanning set} and a \emph{largest independent set}.
+
+\subsection{Coordinate systems}
+\begin{theorem}[Unique representation]
+If $\mathcal B$ is a basis of $V$, each $\x\in V$ is $\x=c_1\mathbf b_1+\cdots+c_n\mathbf b_n$ for unique $c_i$; $[\x]_{\mathcal B}=(c_1,\dots,c_n)$.
+\end{theorem}
+\emph{Proof}: two representations subtract to a dependence relation, which must be trivial.
+In $\R^n$, $\x=P_{\mathcal B}[\x]_{\mathcal B}$ with $P_{\mathcal B}=[\mathbf b_1\ \cdots\ \mathbf b_n]$, so $[\x]_{\mathcal B}=P_{\mathcal B}^{-1}\x$.
+The \textbf{coordinate mapping} $\x\mapsto[\x]_{\mathcal B}$ is a one-to-one linear map of $V$ onto $\R^n$ (an \textbf{isomorphism}). So every question about independence or spanning in an $n$-dimensional space (polynomials, matrices) can be answered with matrices in $\R^n$. Example: $\{1+t,\ 1-t,\ t^2\}$ is a basis of $\mathbb P_2$ because the coordinate vectors $(1,1,0)$, $(1,-1,0)$, $(0,0,1)$ are independent.
+
+\subsection{Dimension}
+\begin{theorem}
+If $V$ has a basis of $n$ vectors, every set of more than $n$ vectors is dependent, and every basis has exactly $n$ vectors.
+\end{theorem}
+\emph{Proof idea}: map $p>n$ vectors to their coordinate vectors in $\R^n$; more than $n$ vectors in $\R^n$ are dependent, and dependence transfers back through the isomorphism.
+$\dim V=n$; $\dim\{\0\}=0$; $V$ is infinite-dimensional if it is not spanned by a finite set (e.g.\ $\mathbb P$, $C[a,b]$).
+Any independent set in a finite-dimensional $V$ can be extended to a basis; if $H\subseteq V$ then $\dim H\le\dim V$. Basis Theorem: in a $p$-dimensional space, $p$ independent vectors, or $p$ spanning vectors, form a basis.
+
+$\dim\Nul A$ = number of free variables; $\dim\Col A$ = number of pivot columns.
+
+\subsection{Rank and the row space}
+$\Row A$ is the span of the rows (a subspace of $\R^n$, equal to $\Col A^T$).
+\begin{theorem}
+Row-equivalent matrices have the same row space. The nonzero rows of an echelon form of $A$ are a basis of $\Row A$.
+\end{theorem}
+\begin{theorem}[Rank Theorem, full version]
+$\dim\Col A=\dim\Row A=\rank A$, and $\rank A+\dim\Nul A=n$. Also $\rank A=\rank A^T$.
+\end{theorem}
+Pitfall: the rows of $A$ corresponding to pivot rows of the echelon form are \emph{not} necessarily a basis of $\Row A$ when row swaps occur; use the echelon rows.
+The IMT gains: $\Col A=\R^n$, $\dim\Col A=n$, $\rank A=n$, $\Nul A=\{\0\}$, $\dim\Nul A=0$.
+
+\subsection{Change of basis}
+For bases $\mathcal B,\mathcal C$ of $V$ there is a unique matrix $\underset{\mathcal C\leftarrow\mathcal B}{P}=\big[[\mathbf b_1]_{\mathcal C}\ \cdots\ [\mathbf b_n]_{\mathcal C}\big]$ with
+\[[\x]_{\mathcal C}=\underset{\mathcal C\leftarrow\mathcal B}{P}[\x]_{\mathcal B},\qquad\Big(\underset{\mathcal C\leftarrow\mathcal B}{P}\Big)^{-1}=\underset{\mathcal B\leftarrow\mathcal C}{P}.\]
+In $\R^n$: row reduce $[\mathbf c_1\ \cdots\ \mathbf c_n\ \mid\ \mathbf b_1\ \cdots\ \mathbf b_n]$ to $[I\mid\underset{\mathcal C\leftarrow\mathcal B}{P}]$; equivalently $\underset{\mathcal C\leftarrow\mathcal B}{P}=P_{\mathcal C}^{-1}P_{\mathcal B}$.
+This is the mechanism behind similarity: a linear map with standard matrix $A$ has matrix $P^{-1}AP$ in the basis given by the columns of $P$ (R5).
+
+\subsection{Difference equations and the signal space (Lay 4.8)}
+Signals $\{y_k\}$ form a vector space $\mathbb S$. Signals $\{u_k\},\{v_k\},\{w_k\}$ are independent if the \textbf{Casorati matrix} $\begin{bmatrix}u_k&v_k&w_k\\u_{k+1}&v_{k+1}&w_{k+1}\\u_{k+2}&v_{k+2}&w_{k+2}\end{bmatrix}$ is invertible for some $k$.
+\begin{theorem}
+If $a_0\neq0$, the solutions of the homogeneous $n$th-order equation $y_{k+n}+a_{n-1}y_{k+n-1}+\cdots+a_0y_k=0$ form an $n$-dimensional subspace of $\mathbb S$.
+\end{theorem}
+\emph{Reason}: the map $\{y_k\}\mapsto(y_0,\dots,y_{n-1})$ (initial conditions) is an isomorphism onto $\R^n$.
+If the auxiliary polynomial $r^n+a_{n-1}r^{n-1}+\cdots+a_0$ has distinct roots $r_i$, then $\{r_i^k\}$ is a basis; a double root $r$ contributes $r^k$ and $kr^k$. Nonhomogeneous solutions are (one particular solution) + (general homogeneous solution), exactly as in R1.
+Rewriting with $\x_k=(y_k,\dots,y_{k+n-1})$ gives $\x_{k+1}=A\x_k$ with a companion matrix $A$; this is how scalar ARX models become state space.
+
+\subsection{Markov chains (Lay 4.9 / 5.9)}
+A \textbf{probability vector} has nonnegative entries summing to 1; a \textbf{stochastic matrix} has probability vectors as columns. A \textbf{Markov chain} is $\x_{k+1}=P\x_k$. A \textbf{steady-state vector} $\mathbf q$ satisfies $P\mathbf q=\mathbf q$ (an eigenvector for $\lambda=1$, found from $(P-I)\x=\0$).
+\begin{theorem}
+If $P$ is \textbf{regular} (some $P^k$ has all entries positive), it has a unique steady state $\mathbf q$, and $\x_k\to\mathbf q$ for every initial probability vector $\x_0$.
+\end{theorem}
+Eigenvalue view: $1$ is a simple eigenvalue and all others satisfy $|\lambda|<1$, so $\x_k=\mathbf q+\sum_{i\ge2}c_i\lambda_i^k\vv_i\to\mathbf q$.
+
+\emph{Where it shows up later}: SINDy and Koopman methods work in function spaces; a ``library'' is a spanning set, redundancy in it is linear dependence, and choosing observables is choosing coordinates. Changing state coordinates ($\x=T\mathbf z$) changes $(A,B,C)$ to $(T^{-1}AT,T^{-1}B,CT)$ without changing input--output behavior.
+
+%---------------------------------------------------------------------
+\section{Eigenvalues and eigenvectors (Lay ch.\ 5)}
+
+\subsection{Definitions}
+$\x\neq\0$ is an \textbf{eigenvector} of $A$ ($n\times n$) with \textbf{eigenvalue} $\lambda$ if $A\x=\lambda\x$. $\lambda$ is an eigenvalue iff $(A-\lambda I)\x=\0$ has a nontrivial solution; the solution set $\Nul(A-\lambda I)$ is the \textbf{eigenspace}.
+\begin{itemize}
+\item Triangular matrices: the eigenvalues are the diagonal entries.
+\item $0$ is an eigenvalue iff $A$ is not invertible.
+\end{itemize}
+\begin{theorem}
+Eigenvectors $\vv_1,\dots,\vv_r$ for distinct eigenvalues $\lambda_1,\dots,\lambda_r$ are linearly independent.
+\end{theorem}
+\emph{Proof}: suppose not, and let $p$ be the smallest index with $\vv_{p+1}=\sum_{i\le p}c_i\vv_i$ (the first $p$ independent). Apply $A$: $\lambda_{p+1}\vv_{p+1}=\sum c_i\lambda_i\vv_i$. Subtract $\lambda_{p+1}$ times the first equation: $\0=\sum c_i(\lambda_i-\lambda_{p+1})\vv_i$. Independence gives $c_i(\lambda_i-\lambda_{p+1})=0$, so all $c_i=0$ since $\lambda_i\neq\lambda_{p+1}$, so $\vv_{p+1}=\0$: contradiction.
+
+\subsection{The characteristic equation}
+$\lambda$ is an eigenvalue iff $\det(A-\lambda I)=0$. The \textbf{characteristic polynomial} $\det(A-\lambda I)$ has degree $n$; the \textbf{algebraic multiplicity} of $\lambda$ is its multiplicity as a root. Counting complex roots with multiplicity, there are exactly $n$ eigenvalues.
+For $2\times2$: $\lambda^2-(\tr A)\lambda+\det A=0$. In general, $\tr A=\sum\lambda_i$ and $\det A=\prod\lambda_i$.
+
+\textbf{Similarity}: $B=P^{-1}AP$. Similar matrices have the same characteristic polynomial (since $\det(B-\lambda I)=\det(P^{-1}(A-\lambda I)P)=\det(A-\lambda I)$), hence the same eigenvalues with the same multiplicities, trace, determinant, and rank.
+Warnings: same eigenvalues do \emph{not} imply similar (compare $I$ and $\begin{bmatrix}1&1\\0&1\end{bmatrix}$); similarity is not row equivalence (row operations change eigenvalues).
+
+\subsection{Diagonalization}
+\begin{theorem}[Diagonalization]
+$A=PDP^{-1}$ with $D$ diagonal iff $A$ has $n$ linearly independent eigenvectors. Then the columns of $P$ are those eigenvectors and $D$ holds the matching eigenvalues.
+\end{theorem}
+\emph{Proof}: $AP=[A\vv_1\ \cdots\ A\vv_n]$ and $PD=[\lambda_1\vv_1\ \cdots\ \lambda_n\vv_n]$; $AP=PD$ with $P$ invertible is exactly the statement.
+\begin{itemize}
+\item $n$ distinct eigenvalues $\Rightarrow$ diagonalizable (sufficient, not necessary: $I$ is diagonal).
+\item The \textbf{geometric multiplicity} $\dim\Nul(A-\lambda I)$ satisfies $1\le$ geometric $\le$ algebraic.
+\item $A$ is diagonalizable iff the eigenspace dimensions add up to $n$, iff geometric $=$ algebraic multiplicity for every eigenvalue. Then the union of the eigenspace bases is a basis of $\R^n$ (an \textbf{eigenvector basis}).
+\item Powers: $A^k=PD^kP^{-1}$; any polynomial $p(A)=Pp(D)P^{-1}$; for invertible $A$, $A^{-1}=PD^{-1}P^{-1}$.
+\end{itemize}
+When diagonalization fails, see Jordan form (R8).
+
+\subsection{Eigenvectors and linear transformations}
+If $T:V\to V$ and $\mathcal B$ is a basis, the \textbf{$\mathcal B$-matrix} $[T]_{\mathcal B}=\big[[T(\mathbf b_1)]_{\mathcal B}\ \cdots\ [T(\mathbf b_n)]_{\mathcal B}\big]$ satisfies $[T(\x)]_{\mathcal B}=[T]_{\mathcal B}[\x]_{\mathcal B}$.
+\begin{theorem}[Diagonal matrix representation]
+If $A=PDP^{-1}$, then $D$ is the $\mathcal B$-matrix of $\x\mapsto A\x$ for $\mathcal B$ = the columns of $P$. More generally, for any invertible $P$ whose columns form $\mathcal B$, $[T]_{\mathcal B}=P^{-1}AP$.
+\end{theorem}
+So ``diagonalize $A$'' means ``find coordinates in which the map acts by independent scalings''. In those \emph{modal coordinates} $\mathbf z=P^{-1}\x$, the system $\x_{k+1}=A\x_k$ decouples into $z_{i,k+1}=\lambda_iz_{i,k}$.
+
+\subsection{Complex eigenvalues}
+A real matrix can have complex eigenvalues, which come in conjugate pairs with conjugate eigenvectors: $A\vv=\lambda\vv\Rightarrow A\bar\vv=\bar\lambda\bar\vv$.
+\begin{theorem}
+Let $A$ be real $2\times2$ with eigenvalue $\lambda=a-bi$ ($b\neq0$) and eigenvector $\vv$. Then $A=PCP^{-1}$ with
+\[P=[\operatorname{Re}\vv\ \ \operatorname{Im}\vv],\qquad C=\begin{bmatrix}a&-b\\b&a\end{bmatrix}=r\begin{bmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{bmatrix},\quad r=|\lambda|=\sqrt{a^2+b^2}.\]
+\end{theorem}
+So $C$ is a rotation by $\varphi$ (the argument of $\bar\lambda=a+bi$) followed by scaling by $r$. Iterating $\x_{k+1}=A\x_k$ gives elliptical trajectories that spiral inward ($r<1$), outward ($r>1$), or stay on a closed ellipse ($r=1$).
+(Careful with the sign convention: Lay pairs $\lambda=a-bi$ with $C=\begin{bmatrix}a&-b\\b&a\end{bmatrix}$; using $a+bi$ flips the sign of $b$.)
+In $n$ dimensions, each complex pair contributes a $2\times2$ rotation--scaling block (real block-diagonal form).
+
+\subsection{Discrete dynamical systems}
+If $A$ is diagonalizable with eigenvector basis $\vv_i$ and $\x_0=c_1\vv_1+\cdots+c_n\vv_n$, then
+\[\x_k=c_1\lambda_1^k\vv_1+\cdots+c_n\lambda_n^k\vv_n.\]
+In $\R^2$ with real eigenvalues, the origin is
+an \textbf{attractor} if $|\lambda_1|,|\lambda_2|<1$ (all trajectories $\to\0$, fastest along the eigenvector with smaller $|\lambda|$),
+a \textbf{repeller} if both $>1$,
+a \textbf{saddle} if $|\lambda_1|>1>|\lambda_2|$ (only $\x_0$ on the stable eigenline go to $\0$).
+Long-run behavior is dominated by the eigenvalue of largest modulus: $\x_k\approx c_1\lambda_1^k\vv_1$ if $|\lambda_1|$ is strictly largest and $c_1\neq0$.
+A change of variable $\x_k=P\y_k$ \textbf{decouples} the system: $\y_{k+1}=D\y_k$.
+Lay's predator--prey and spotted owl examples show how a single eigenvalue crossing $|\lambda|=1$ (e.g.\ as a parameter varies) changes extinction into growth: a bifurcation in miniature.
+
+\subsection{Applications to differential equations}
+For $\dot\x=A\x$, each eigenpair gives a solution $\x(t)=e^{\lambda t}\vv$ (check: $\dot\x=\lambda e^{\lambda t}\vv=Ae^{\lambda t}\vv$). The solutions form an $n$-dimensional space (\textbf{fundamental set}); for diagonalizable $A$,
+\[\x(t)=c_1e^{\lambda_1t}\vv_1+\cdots+c_ne^{\lambda_nt}\vv_n,\qquad\x(0)=P\mathbf c.\]
+Classification in $\R^2$: \textbf{attractor/sink} if both $\lambda<0$, \textbf{repeller/source} if both $>0$, \textbf{saddle} if of opposite sign.
+Complex $\lambda=a\pm bi$: use $\operatorname{Re}$ and $\operatorname{Im}$ of $e^{\lambda t}\vv$ as two real solutions,
+\[\y_1=e^{at}[(\operatorname{Re}\vv)\cos bt-(\operatorname{Im}\vv)\sin bt],\quad\y_2=e^{at}[(\operatorname{Re}\vv)\sin bt+(\operatorname{Im}\vv)\cos bt].\]
+Trajectories spiral in ($a<0$, \textbf{spiral point/stable focus}), out ($a>0$), or are ellipses ($a=0$, \textbf{center}).
+The general (non-diagonalizable) case needs $e^{At}$ (R9).
+
+\subsection{Iterative estimates for eigenvalues}
+\textbf{Power method}: if $|\lambda_1|>|\lambda_2|\ge\cdots$, then for almost every $\x_0$, $A^k\x_0/\mu_k\to$ a multiple of $\vv_1$, with error $O(|\lambda_2/\lambda_1|^k)$. Algorithm: $\y_k=A\x_k$, $\mu_k$ = entry of $\y_k$ of largest absolute value, $\x_{k+1}=\y_k/\mu_k$; then $\mu_k\to\lambda_1$.
+For symmetric $A$, the \textbf{Rayleigh quotient} $R(\x_k)=\x_k^TA\x_k/\x_k^T\x_k$ converges twice as fast (error $O(|\lambda_2/\lambda_1|^{2k})$).
+\textbf{Inverse power method}: apply the power method to $(A-\alpha I)^{-1}$ (solve $(A-\alpha I)\y_k=\x_k$ with an LU factorization, not an inverse) to find the eigenvalue nearest $\alpha$; convergence is fast when $\alpha$ is a good guess.
+PageRank, the dominant mode of a Markov chain, and the dominant DMD mode are all power-method objects.
+
+\emph{Where it shows up later}: stability tests (discrete $|\lambda|<1$, continuous $\operatorname{Re}\lambda<0$), pole placement, modal analysis, DMD eigenvalues and modes, Koopman eigenfunctions, and transient growth when eigenvectors are nearly dependent.
+
+%---------------------------------------------------------------------
+\section{Orthogonality and least squares (Lay ch.\ 6)}
+
+\subsection{Inner product, length, orthogonality}
+$\uu\cdot\vv=\uu^T\vv$. Length $\norm\vv=\sqrt{\vv\cdot\vv}$; unit vector $\vv/\norm\vv$; distance $\norm{\uu-\vv}$. $\uu\perp\vv$ iff $\uu\cdot\vv=0$, iff $\norm{\uu+\vv}^2=\norm\uu^2+\norm\vv^2$ (\textbf{Pythagorean theorem}). Angle: $\uu\cdot\vv=\norm\uu\norm\vv\cos\theta$.
+
+The \textbf{orthogonal complement} $W^\perp=\{\mathbf z:\mathbf z\cdot\w=0\ \forall\w\in W\}$ is a subspace; $\x\in W^\perp$ iff $\x$ is orthogonal to every vector of a spanning set of $W$.
+\begin{theorem}
+$(\Row A)^\perp=\Nul A$ and $(\Col A)^\perp=\Nul A^T$.
+\end{theorem}
+\emph{Proof}: $A\x=\0$ says exactly that $\x$ is orthogonal to every row of $A$. Apply this to $A^T$ for the second.
+With the Rank Theorem this gives the \textbf{four fundamental subspaces}: $\R^n=\Row A\oplus\Nul A$ (dimensions $r$ and $n-r$), $\R^m=\Col A\oplus\Nul A^T$ (dimensions $r$ and $m-r$), and $A$ maps $\Row A$ one-to-one onto $\Col A$. Also $\dim W+\dim W^\perp=n$.
+
+\subsection{Orthogonal sets and orthogonal matrices}
+An \textbf{orthogonal set} of nonzero vectors is linearly independent (dot a dependence relation with $\uu_j$). In an \textbf{orthogonal basis} coordinates are free:
+\[\y=\sum_j\frac{\y\cdot\uu_j}{\uu_j\cdot\uu_j}\uu_j.\]
+\textbf{Projection onto a line}: $\hat\y=\proj_{\uu}\y=\frac{\y\cdot\uu}{\uu\cdot\uu}\uu$, and $\y-\hat\y\perp\uu$.
+
+$U$ ($m\times n$) has orthonormal columns iff $U^TU=I$. Then $\norm{U\x}=\norm\x$, $(U\x)\cdot(U\y)=\x\cdot\y$, and orthogonality is preserved.
+An \textbf{orthogonal matrix} is square with $U^TU=I$, i.e.\ $U^{-1}=U^T$; its rows are orthonormal too. $\det U=\pm1$; rotations ($+1$) and reflections ($-1$).
+
+\subsection{Orthogonal projections}
+\begin{theorem}[Orthogonal Decomposition]
+Let $W$ be a subspace of $\R^n$. Each $\y$ can be written uniquely as $\y=\hat\y+\mathbf z$ with $\hat\y\in W$, $\mathbf z\in W^\perp$. If $\{\uu_1,\dots,\uu_p\}$ is an orthogonal basis of $W$,
+\[\hat\y=\proj_W\y=\sum_{j=1}^p\frac{\y\cdot\uu_j}{\uu_j\cdot\uu_j}\uu_j.\]
+\end{theorem}
+\emph{Proof}: $\mathbf z=\y-\hat\y$ is orthogonal to each $\uu_j$ by construction. Uniqueness: if $\hat\y+\mathbf z=\hat\y_1+\mathbf z_1$ then $\hat\y-\hat\y_1=\mathbf z_1-\mathbf z\in W\cap W^\perp=\{\0\}$.
+The formula does not depend on which orthogonal basis is used. If $\y\in W$ then $\proj_W\y=\y$.
+
+\begin{theorem}[Best Approximation]
+$\hat\y=\proj_W\y$ is the closest point of $W$ to $\y$: $\norm{\y-\hat\y}<\norm{\y-\vv}$ for all $\vv\in W$, $\vv\neq\hat\y$.
+\end{theorem}
+\emph{Proof}: $\y-\vv=(\y-\hat\y)+(\hat\y-\vv)$ with the first term in $W^\perp$ and the second in $W$; Pythagoras gives $\norm{\y-\vv}^2=\norm{\y-\hat\y}^2+\norm{\hat\y-\vv}^2$.
+
+With an orthonormal basis as the columns of $U$: $\proj_W\y=UU^T\y$. The matrix $UU^T$ is the \textbf{projection matrix}: symmetric and idempotent. (Note $U^TU=I_p$ but $UU^T\neq I_n$ unless $p=n$.)
+
+\subsection{Gram--Schmidt and QR}
+Given a basis $\x_1,\dots,\x_p$ of $W$:
+\[\vv_1=\x_1,\qquad\vv_k=\x_k-\sum_{j<k}\frac{\x_k\cdot\vv_j}{\vv_j\cdot\vv_j}\vv_j\quad(k=2,\dots,p).\]
+Then $\{\vv_1,\dots,\vv_p\}$ is an orthogonal basis of $W$, and $\Span\{\vv_1..\vv_k\}=\Span\{\x_1..\x_k\}$ for each $k$. Normalize to get an orthonormal basis.
+In words: $\vv_k$ is $\x_k$ minus its projection onto the span of the earlier vectors.
+
+\begin{theorem}[QR factorization]
+If $A$ ($m\times n$) has independent columns, $A=QR$ where $Q$ ($m\times n$) has orthonormal columns spanning $\Col A$ and $R$ ($n\times n$) is upper triangular, invertible, with positive diagonal. $R=Q^TA$.
+\end{theorem}
+$R$ is triangular because $\x_k$ only involves $\uu_1,\dots,\uu_k$. Classical Gram--Schmidt loses orthogonality in floating point; software uses modified Gram--Schmidt or Householder reflections (R20).
+
+\subsection{Least-squares problems}
+If $A\x=\bb$ is inconsistent, a \textbf{least-squares solution} $\hat\x$ minimizes $\norm{\bb-A\x}$. By Best Approximation, $A\hat\x=\hat\bb=\proj_{\Col A}\bb$, so $\bb-A\hat\x\perp\Col A$, i.e.\ $A^T(\bb-A\hat\x)=\0$:
+\[\boxed{A^TA\hat\x=A^T\bb}\qquad\text{(normal equations).}\]
+\begin{theorem}
+The set of least-squares solutions equals the (nonempty) solution set of the normal equations. The following are equivalent: (a) the least-squares solution is unique for every $\bb$; (b) the columns of $A$ are independent; (c) $A^TA$ is invertible. Then
+\[\hat\x=(A^TA)^{-1}A^T\bb=R^{-1}Q^T\bb\quad(A=QR).\]
+\end{theorem}
+\emph{Proof of (b)$\Leftrightarrow$(c)}: $A^TA\x=\0\Rightarrow\x^TA^TA\x=\norm{A\x}^2=0\Rightarrow A\x=\0$; so $\Nul A^TA=\Nul A$.
+The \textbf{least-squares error} is $\norm{\bb-A\hat\x}$. If the columns of $A$ are orthogonal, $\hat\x_j=\frac{\bb\cdot\mathbf a_j}{\mathbf a_j\cdot\mathbf a_j}$ directly.
+With QR, solve $R\hat\x=Q^T\bb$ by back substitution: no $A^TA$ is formed, which matters for conditioning (R13).
+
+\subsection{Applications to linear models}
+Statistics notation: $X\boldsymbol\beta=\y$ with \textbf{design matrix} $X$, \textbf{parameter vector} $\boldsymbol\beta$, \textbf{observation vector} $\y$, residual $\boldsymbol\epsilon=\y-X\boldsymbol\beta$.
+\begin{itemize}
+\item \textbf{Least-squares line} $y=\beta_0+\beta_1x$: rows $[1\ \ x_i]$. Centering the data ($x^*=x-\bar x$) makes the two columns orthogonal.
+\item \textbf{Polynomial and general curve fitting}: $y=\beta_0f_0(x)+\cdots+\beta_kf_k(x)$ is \emph{linear in the parameters}, so rows are $[f_0(x_i)\ \cdots\ f_k(x_i)]$. This is exactly a SINDy library regression.
+\item \textbf{Multiple regression}: $y=\beta_0+\beta_1u+\beta_2v$, least-squares plane; rows $[1\ \ u_i\ \ v_i]$.
+\end{itemize}
+Under the Gauss--Markov assumptions (zero-mean, uncorrelated, equal-variance noise), $\hat{\boldsymbol\beta}$ is the best linear unbiased estimator, with covariance $\sigma^2(X^TX)^{-1}$; correlated or unequal noise leads to weighted least squares, $X^TWX\hat{\boldsymbol\beta}=X^TW\y$.
+
+\subsection{Inner product spaces}
+An \textbf{inner product} on $V$ is a function $\ip\uu\vv$ that is symmetric, linear in each argument, and positive ($\ip\uu\uu>0$ for $\uu\neq\0$). Examples:
+evaluation inner product on $\mathbb P_n$, $\ip pq=\sum_{i=0}^np(t_i)q(t_i)$ at distinct points;
+integral inner product on $C[a,b]$, $\ip fg=\int_a^bf(t)g(t)\,dt$;
+weighted inner product $\ip\x\y_W=\x^TW\y$ with $W\succ0$.
+Everything above (length, orthogonality, projection, Gram--Schmidt, best approximation) carries over verbatim.
+\begin{theorem}[Cauchy--Schwarz]
+$|\ip\uu\vv|\le\norm\uu\norm\vv$.
+\end{theorem}
+\emph{Proof}: if $\uu=\0$ trivial; otherwise project $\vv$ onto $\uu$: $\norm{\proj_{\uu}\vv}=|\ip\uu\vv|/\norm\uu\le\norm\vv$ by Pythagoras.
+\textbf{Triangle inequality}: $\norm{\uu+\vv}^2=\norm\uu^2+2\ip\uu\vv+\norm\vv^2\le(\norm\uu+\norm\vv)^2$.
+
+\subsection{Applications of inner product spaces}
+\textbf{Weighted least squares}: minimizing $\sum w_i^2(y_i-\hat y_i)^2$ is ordinary least squares for $WX\boldsymbol\beta=W\y$ with $W=\diag(w_i)$.
+\textbf{Trend analysis}: fitting with orthogonal polynomials (orthogonal under the evaluation inner product) makes each coefficient independent of the others.
+\textbf{Fourier series}: $\{1,\cos t,\sin t,\cos2t,\sin2t,\dots\}$ is orthogonal in $C[0,2\pi]$; the best approximation of $f$ by a trigonometric polynomial of order $n$ has coefficients $a_k=\frac1\pi\int_0^{2\pi}f(t)\cos kt\,dt$, $b_k=\frac1\pi\int_0^{2\pi}f(t)\sin kt\,dt$, $a_0/2=\frac1{2\pi}\int f$. The mean-square error decreases as $n$ grows.
+
+\emph{Where it shows up later}: every regression in system identification (ARX, SINDy, DMD), Galerkin projection onto POD modes, Kalman filtering (orthogonality of the innovation), regularization (R13, Problem 6.9).
+
+%---------------------------------------------------------------------
+\section{Symmetric matrices, quadratic forms, SVD (Lay ch.\ 7)}
+
+\subsection{Diagonalization of symmetric matrices}
+A matrix is \textbf{symmetric} if $A^T=A$.
+\begin{theorem}
+If $A$ is symmetric, eigenvectors from different eigenspaces are orthogonal.
+\end{theorem}
+\emph{Proof}: $\lambda_1\vv_1\cdot\vv_2=(A\vv_1)^T\vv_2=\vv_1^TA\vv_2=\lambda_2\vv_1\cdot\vv_2$, so $(\lambda_1-\lambda_2)\vv_1\cdot\vv_2=0$.
+\begin{theorem}[Spectral Theorem]
+An $n\times n$ matrix $A$ is \textbf{orthogonally diagonalizable} ($A=PDP^T$ with $P$ orthogonal) iff $A$ is symmetric. A symmetric $A$ has:
+(a) $n$ real eigenvalues counting multiplicity; (b) geometric multiplicity = algebraic multiplicity for each; (c) mutually orthogonal eigenspaces; (d) an orthonormal eigenvector basis.
+\end{theorem}
+\emph{Why eigenvalues are real}: if $A\x=\lambda\x$ with $\x\in\C^n$, then $\bar\x^TA\x=\lambda\bar\x^T\x$; the left side equals its own conjugate (as $A$ is real symmetric) and $\bar\x^T\x>0$, so $\lambda\in\R$.
+($\Leftarrow$ of the theorem is easy: $(PDP^T)^T=PDP^T$. $\Rightarrow$ uses the Schur form, R20.)
+Repeated eigenvalue: find any basis of its eigenspace, then Gram--Schmidt \emph{within} the eigenspace.
+
+\textbf{Spectral decomposition}:
+\[A=\lambda_1\uu_1\uu_1^T+\cdots+\lambda_n\uu_n\uu_n^T,\]
+each $\uu_j\uu_j^T$ being the projection onto $\Span\{\uu_j\}$. So a symmetric matrix is a weighted sum of orthogonal projections.
+
+\subsection{Quadratic forms}
+A \textbf{quadratic form} is $Q(\x)=\x^TA\x$ with $A$ symmetric. The coefficient of $x_ix_j$ ($i\neq j$) is $2a_{ij}$: e.g.\ $5x_1^2+4x_1x_2+2x_2^2$ has $A=\begin{bmatrix}5&2\\2&2\end{bmatrix}$.
+\begin{theorem}[Principal Axes]
+With $A=PDP^T$ and the change of variable $\x=P\y$, $Q=\y^TD\y=\lambda_1y_1^2+\cdots+\lambda_ny_n^2$ (no cross terms). The columns of $P$ are the \textbf{principal axes}.
+\end{theorem}
+Geometry in $\R^2$: $\x^TA\x=c$ is an ellipse (both $\lambda>0$), a hyperbola (opposite signs), or degenerate; the semi-axes have lengths $\sqrt{c/\lambda_i}$ along $\uu_i$.
+
+\textbf{Classification}: $Q$ (and $A$) is
+\begin{itemize}
+\item \textbf{positive definite} if $Q(\x)>0$ for all $\x\neq\0$ $\iff$ all $\lambda_i>0$;
+\item \textbf{positive semidefinite} if $Q(\x)\ge0$ $\iff$ all $\lambda_i\ge0$;
+\item \textbf{negative (semi)definite} analogously; \textbf{indefinite} if $Q$ takes both signs $\iff$ eigenvalues of both signs.
+\end{itemize}
+\emph{Proof}: $Q=\sum\lambda_iy_i^2$ with $\y=P^T\x$ ranging over all of $\R^n$.
+A positive definite $A$ has a \textbf{Cholesky factorization} $A=R^TR$ (R20) and all its diagonal entries and leading principal minors are positive (R15).
+Hessians: at a critical point of $f$, a positive definite Hessian means a local minimum, indefinite means a saddle.
+
+\subsection{Constrained optimization}
+\begin{theorem}
+For symmetric $A$ with eigenvalues $\lambda_1\ge\cdots\ge\lambda_n$ and orthonormal eigenvectors $\uu_i$:
+\[\max_{\norm\x=1}\x^TA\x=\lambda_1\ \text{at}\ \x=\uu_1,\qquad\min_{\norm\x=1}\x^TA\x=\lambda_n\ \text{at}\ \x=\uu_n.\]
+Moreover $\max\{\x^TA\x:\norm\x=1,\ \x\perp\uu_1,\dots,\uu_{k-1}\}=\lambda_k$, attained at $\uu_k$.
+\end{theorem}
+\emph{Proof}: with $\x=P\y$, $\norm\y=\norm\x=1$ and $\x^TA\x=\sum\lambda_iy_i^2\le\lambda_1\sum y_i^2=\lambda_1$. The constraint $\x\perp\uu_1..\uu_{k-1}$ forces $y_1=\cdots=y_{k-1}=0$.
+Equivalently, the Rayleigh quotient $\x^TA\x/\x^T\x$ ranges over $[\lambda_n,\lambda_1]$. Lay's application: maximizing a utility or production quadratic on an ellipse-shaped budget set by a change of variable to a sphere. The general min--max form is Courant--Fischer (R16).
+
+\subsection{The singular value decomposition}
+For any $A$ ($m\times n$), $A^TA$ is symmetric and positive semidefinite: $\norm{A\vv_i}^2=\vv_i^TA^TA\vv_i=\lambda_i\ge0$. The \textbf{singular values} are $\sigma_i=\sqrt{\lambda_i(A^TA)}=\norm{A\vv_i}$, ordered $\sigma_1\ge\sigma_2\ge\cdots\ge0$.
+\begin{theorem}
+If $\vv_1,\dots,\vv_n$ is an orthonormal eigenvector basis of $A^TA$ ordered as above and $A$ has $r$ nonzero singular values, then $\{A\vv_1,\dots,A\vv_r\}$ is an orthogonal basis of $\Col A$, and $\rank A=r$.
+\end{theorem}
+\emph{Proof}: $(A\vv_i)\cdot(A\vv_j)=\vv_i^TA^TA\vv_j=\lambda_j\vv_i\cdot\vv_j=0$ for $i\neq j$; $A\vv_i=\0$ for $i>r$; and any $A\x=\sum c_iA\vv_i$ lies in the span of the first $r$.
+\begin{theorem}[SVD]
+$A=U\Sigma V^T$ with $U$ ($m\times m$) and $V$ ($n\times n$) orthogonal and $\Sigma$ ($m\times n$) holding $D=\diag(\sigma_1,\dots,\sigma_r)$ in its top-left corner and zeros elsewhere.
+\end{theorem}
+\emph{Construction}: $\vv_i$ from the eigen-decomposition of $A^TA$; $\uu_i=A\vv_i/\sigma_i$ for $i\le r$; extend $\{\uu_1..\uu_r\}$ to an orthonormal basis of $\R^m$ (e.g.\ from $\Nul A^T$). Then $AV=U\Sigma$. ($U$ and $V$ are not unique; $\Sigma$ is.)
+\begin{itemize}
+\item \textbf{Reduced SVD}: $A=U_rDV_r^T=\sum_{i=1}^r\sigma_i\uu_i\vv_i^T$.
+\item \textbf{Fundamental subspaces}: $\{\uu_1..\uu_r\}$ basis of $\Col A$; $\{\uu_{r+1}..\uu_m\}$ of $\Nul A^T$; $\{\vv_1..\vv_r\}$ of $\Row A$; $\{\vv_{r+1}..\vv_n\}$ of $\Nul A$.
+\item \textbf{Geometry}: the image of the unit sphere is an ellipsoid with semi-axes $\sigma_i\uu_i$; $\max_{\norm\x=1}\norm{A\x}=\sigma_1$ at $\vv_1$.
+\item \textbf{Condition number}: for invertible $A$, $\sigma_1/\sigma_n$ (R13).
+\item \textbf{Pseudoinverse}: $A^+=V_rD^{-1}U_r^T$. Then $\hat\x=A^+\bb$ is a least-squares solution, $A\hat\x=U_rU_r^T\bb=\proj_{\Col A}\bb$, and $\hat\x\in\Row A$ makes it the least-squares solution of \emph{minimum length}.
+\item The IMT gains: $A$ ($n\times n$) is invertible iff $\sigma_n>0$, iff $(\Col A)^\perp=\{\0\}$, iff $\Row A=\R^n$.
+\end{itemize}
+Numerical rank: with rounding, compute the SVD and count singular values above a tolerance; row reduction can misjudge rank.
+
+\subsection{Principal component analysis}
+For observations $\x_1,\dots,\x_N\in\R^p$, the \textbf{mean-deviation form} is $B=[\hat\x_1\ \cdots\ \hat\x_N]$ with $\hat\x_k=\x_k-\bar\x$, and the \textbf{sample covariance matrix} is
+\[S=\frac1{N-1}BB^T\quad(p\times p,\ \text{positive semidefinite}).\]
+$s_{jj}$ is the variance of variable $j$; $s_{ij}$ is the covariance of variables $i,j$; $\tr S$ is the \textbf{total variance}.
+\textbf{PCA}: with $S=PDP^T$, $\lambda_1\ge\cdots\ge\lambda_p\ge0$, the \textbf{principal components} are the columns $\uu_i$ of $P$. The change of variable $\y=P^T\hat\x$ gives new variables $y_i=\uu_i^T\hat\x$ that are uncorrelated with variances $\lambda_i$. The first principal component is the direction of maximum variance (by the constrained-optimization theorem above: $\max_{\norm\uu=1}\uu^TS\uu=\lambda_1$).
+Fraction of variance explained by the first $k$ components: $(\lambda_1+\cdots+\lambda_k)/\tr S$.
+\textbf{Via the SVD}: if $B=U\Sigma V^T$, then $S=U\frac{\Sigma\Sigma^T}{N-1}U^T$: the principal components are the left singular vectors of $B$ and $\lambda_i=\sigma_i^2/(N-1)$. Computing the SVD of $B$ directly is more accurate than forming $S$.
+PCA requires sensible scaling of the variables (standardize if units differ).
+
+\emph{Where it shows up later}: POD and DMD are PCA on snapshot matrices (R18); low-rank approximation and rank selection (Eckart--Young); Lyapunov functions $\x^TP\x$ and LQR costs are quadratic forms (R12, R21); Gramians are positive semidefinite and their eigenvectors rank directions by controllability (R11); Hessians in optimization and MPC.
+
+\begin{keybox}[One-page summary of the chain of ideas in Part I]
+Row reduction decides existence/uniqueness $\to$ spans and independence $\to$ $\Col$, $\Nul$, rank, dimension $\to$ invertibility (IMT) $\to$ determinants detect it $\to$ eigenvectors give coordinates where $A$ is diagonal $\to$ orthogonality gives best approximations and least squares $\to$ symmetric matrices are orthogonally diagonalizable $\to$ every matrix is orthogonally ``diagonalizable'' with two different bases (SVD).
+\end{keybox}

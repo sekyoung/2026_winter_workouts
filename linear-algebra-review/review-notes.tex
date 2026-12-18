@@ -1,17 +1,17 @@
 \input{preamble}
 \renewcommand{\thesection}{R\arabic{section}}
-\usepackage{tocloft}\setlength{\cftsecnumwidth}{2.8em}
-\pagestyle{fancy}\fancyhf{}\lhead{Linear algebra review notes}\rhead{Lay ch.\ 1--7 recap and beyond}\cfoot{\thepage}
+\usepackage{tocloft}\setlength{\cftsecnumwidth}{2.8em}\setlength{\cftsubsecnumwidth}{3.4em}
+\pagestyle{fancy}\fancyhf{}\lhead{Linear algebra review notes}\rhead{Lay ch.\ 1--7 and beyond}\cfoot{\thepage}
 
 \begin{document}
 \begin{center}
 {\LARGE\bfseries Linear Algebra Review Notes}\\[4pt]
-{\large Recap of Lay ch.\ 1--7, plus the material control and system identification use that Lay does not cover}\\[4pt]
+{\large Lay ch.\ 1--7 in detail, plus the material control and system identification use that Lay does not cover}\\[4pt]
 Winter 2026--27
 \end{center}
 
 \paragraph{How these notes are organized.}
-Part I (R1--R7) is a dense recap of Lay ch.\ 1--7: the definitions and theorems you are expected to know cold, with a line on why each matters later.
+Part I (R1--R7) covers Lay ch.\ 1--7 in full: every definition and theorem in the order Lay presents them, with proofs or proof sketches for the important ones, and a closing line on where each chapter shows up later.
 Part II (R8--R21) covers topics outside Lay ch.\ 1--7 that recur constantly in control, MPC, system identification (SINDy, DMD, Koopman, subspace methods) and learning.
 Each Part II section states the result, gives a proof or a proof sketch, and ends with \emph{where it shows up}. Sheet 8 of the problem sheets practices these sections.
 
@@ -23,83 +23,7 @@ Lyapunov equations, Woodbury, Schur complements, matrix calculus, Hankel realiza
 \tableofcontents
 \newpage
 
-%=====================================================================
-\part{Recap of Lay chapters 1--7}
-
-\section{Linear systems (Lay ch.\ 1)}
-\begin{itemize}
-\item A system $A\x=\bb$ is \textbf{consistent} iff the last column of $[A\ \bb]$ is not a pivot column. The solution is unique iff, in addition, there are no free variables.
-\item \textbf{Structure of solutions}: if $\x_p$ is one solution, every solution is $\x_p+\x_h$ with $A\x_h=\0$. The solution set is $\x_p+\Nul A$, a translate of a subspace.
-\item $A\x$ is a linear combination of the columns of $A$: $A\x=x_1\mathbf a_1+\cdots+x_n\mathbf a_n$. So ``$A\x=\bb$ is consistent'' $\iff$ ``$\bb\in\Span\{\mathbf a_j\}$''.
-\item For $A$ ($m\times n$), the following are equivalent: $A\x=\bb$ is consistent for every $\bb$; the columns span $\R^m$; $A$ has a pivot in every \emph{row}.
-\item The columns are \textbf{linearly independent} iff $A\x=\0$ has only $\x=\0$ iff there is a pivot in every \emph{column}. More than $m$ vectors in $\R^m$ are dependent.
-\item $T(\x)=A\x$ is \textbf{one-to-one} iff the columns are independent; \textbf{onto} iff the columns span $\R^m$. The standard matrix is $A=[T(\e_1)\ \cdots\ T(\e_n)]$.
-\end{itemize}
-\emph{Why it matters later}: every identification problem ends as $\Phi\theta=\y$; whether $\theta$ is unique is exactly ``are the columns of $\Phi$ independent''.
-
-\section{Matrix algebra (Lay ch.\ 2)}
-\begin{itemize}
-\item $(AB)^T=B^TA^T$, $(AB)^{-1}=B^{-1}A^{-1}$. Matrix multiplication is associative, not commutative.
-\item Column--row expansion: $AB=\sum_k \operatorname{col}_k(A)\operatorname{row}_k(B)$.
-\item \textbf{Invertible Matrix Theorem} (square $A$): invertible $\iff$ $n$ pivots $\iff$ $A\x=\0$ only trivially $\iff$ columns independent $\iff$ columns span $\R^n$ $\iff$ $A^T$ invertible $\iff$ $\rank A=n$ $\iff$ $\Nul A=\{\0\}$ $\iff$ $\det A\neq0$ $\iff$ 0 is not an eigenvalue $\iff$ all singular values positive.
-\item \textbf{LU}: if $A$ reduces to echelon form $U$ without row swaps, $A=LU$ with $L$ unit lower triangular holding the multipliers. With swaps, $PA=LU$. Solving costs $O(n^2)$ per right-hand side after an $O(n^3)$ factorization.
-\item \textbf{Subspaces}: $\Col A$ (basis: pivot columns of $A$ itself), $\Nul A$ (basis: from the parametric solution of $A\x=\0$). \textbf{Rank Theorem}: $\rank A+\dim\Nul A=n$.
-\item Block multiplication works whenever the partitions conform. Block triangular matrices invert blockwise.
-\end{itemize}
-
-\section{Determinants (Lay ch.\ 3)}
-\begin{itemize}
-\item Cofactor expansion along any row or column. Triangular: product of the diagonal.
-\item Row replacement leaves $\det$ unchanged; a swap flips its sign; scaling a row by $k$ scales $\det$ by $k$.
-\item $\det(AB)=\det A\det B$, $\det A^T=\det A$, $\det(A^{-1})=1/\det A$, $\det(kA)=k^n\det A$.
-\item Cramer's rule: $x_i=\det A_i(\bb)/\det A$. The adjugate formula: $A^{-1}=\operatorname{adj}(A)/\det A$. Both are for theory, not computation.
-\item $|\det A|$ is the factor by which $T(\x)=A\x$ scales area/volume; the sign records orientation.
-\end{itemize}
-\emph{Why it matters later}: $\det(sI-A)$ gives poles, $(sI-A)^{-1}=\operatorname{adj}(sI-A)/\det(sI-A)$ explains why transfer functions are rational, and $\log\det$ appears in Gaussian likelihoods and experiment design.
-
-\section{Vector spaces (Lay ch.\ 4)}
-\begin{itemize}
-\item A \textbf{subspace} contains $\0$ and is closed under addition and scalar multiplication. $\Nul A$, $\Col A$, the span of any set, and the kernel/range of a linear map are subspaces.
-\item A \textbf{basis} is an independent spanning set. All bases have the same size, $\dim V$. In an $n$-dimensional space, $n$ independent vectors (or $n$ spanning vectors) form a basis.
-\item \textbf{Coordinates}: $\x=P_{\mathcal B}[\x]_{\mathcal B}$; the coordinate map is an isomorphism $V\to\R^n$. Change of basis: $[\x]_{\mathcal C}=\underset{\mathcal C\leftarrow\mathcal B}{P}[\x]_{\mathcal B}$, whose columns are $[\mathbf b_j]_{\mathcal C}$.
-\item $\dim\Row A=\dim\Col A=\rank A$. Row operations preserve $\Row A$ and the dependence relations among columns, but not $\Col A$.
-\item Linear difference equations $y_{k+n}+a_{n-1}y_{k+n-1}+\cdots+a_0y_k=0$: the solution set is $n$-dimensional; distinct roots $r_i$ of the auxiliary polynomial give the basis $\{r_i^k\}$.
-\item Markov chains: a stochastic matrix has eigenvalue 1; a regular one has a unique steady state $\mathbf q$ with $P^k\x_0\to\mathbf q$.
-\end{itemize}
-\emph{Why it matters later}: SINDy and Koopman methods work in function spaces; choosing a ``library'' is choosing a spanning set, and redundancy in the library is linear dependence.
-
-\section{Eigenvalues and eigenvectors (Lay ch.\ 5)}
-\begin{itemize}
-\item $\lambda$ is an eigenvalue iff $\det(A-\lambda I)=0$. The eigenspace is $\Nul(A-\lambda I)$. Triangular matrices have their eigenvalues on the diagonal.
-\item Eigenvectors of distinct eigenvalues are independent. \textbf{Diagonalization}: $A=PDP^{-1}$ iff $A$ has $n$ independent eigenvectors iff the geometric multiplicity of each eigenvalue equals its algebraic multiplicity.
-\item Similar matrices ($B=P^{-1}AP$) share characteristic polynomial, eigenvalues, trace, determinant, rank. The converse fails (R8).
-\item $\tr A=\sum\lambda_i$, $\det A=\prod\lambda_i$.
-\item \textbf{Complex eigenvalues} of real $2\times2$ $A$: $\lambda=a-bi$ with eigenvector $\vv$ gives $A=PCP^{-1}$, $P=[\operatorname{Re}\vv\ \operatorname{Im}\vv]$, $C=\begin{bmatrix}a&-b\\b&a\end{bmatrix}=r\begin{bmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{bmatrix}$, $r=|\lambda|$.
-\item \textbf{Discrete dynamics} $\x_{k+1}=A\x_k$ with diagonalizable $A$: $\x_k=\sum c_i\lambda_i^k\vv_i$. Origin attractor if all $|\lambda_i|<1$, repeller if all $>1$, saddle if mixed.
-\item \textbf{Continuous dynamics} $\dot\x=A\x$ with diagonalizable $A$: $\x(t)=\sum c_ie^{\lambda_it}\vv_i$. Stable iff all $\operatorname{Re}\lambda_i<0$.
-\item \textbf{Power method}: $\x_{k+1}=A\x_k/\norm{A\x_k}$ converges to the dominant eigenvector at rate $|\lambda_2/\lambda_1|$. Inverse power method: apply it to $(A-\alpha I)^{-1}$.
-\end{itemize}
-
-\section{Orthogonality and least squares (Lay ch.\ 6)}
-\begin{itemize}
-\item $(\Row A)^\perp=\Nul A$, $(\Col A)^\perp=\Nul A^T$. Every $\y$ splits uniquely as $\hat\y+\mathbf z$ with $\hat\y\in W$, $\mathbf z\in W^\perp$.
-\item Orthogonal projection onto $W$ with orthonormal basis $\{\uu_i\}$ (columns of $U$): $\hat\y=\sum(\y\cdot\uu_i)\uu_i=UU^T\y$. \textbf{Best approximation}: $\hat\y$ is the closest point of $W$ to $\y$.
-\item \textbf{Gram--Schmidt} and \textbf{QR}: $A=QR$ with $Q^TQ=I$ and $R$ upper triangular invertible (when $A$ has independent columns).
-\item \textbf{Least squares}: $\hat\x$ minimizes $\norm{A\x-\bb}$ iff $A^TA\hat\x=A^T\bb$ iff $A\hat\x=\proj_{\Col A}\bb$. Unique iff $A$ has independent columns; then $\hat\x=(A^TA)^{-1}A^T\bb=R^{-1}Q^T\bb$.
-\item General inner products ($\ip fg=\int fg$, weighted dot products) give the same geometry; Cauchy--Schwarz and the triangle inequality hold in all of them.
-\item Orthogonal matrices: $U^TU=I$, preserve lengths and angles.
-\end{itemize}
-
-\section{Symmetric matrices, quadratic forms, SVD (Lay ch.\ 7)}
-\begin{itemize}
-\item \textbf{Spectral theorem}: $A$ is symmetric iff $A=PDP^T$ with $P$ orthogonal. Then $A=\sum\lambda_i\uu_i\uu_i^T$, eigenvalues are real, eigenspaces are mutually orthogonal.
-\item A quadratic form $Q(\x)=\x^TA\x$ ($A$ symmetric) is positive definite iff all $\lambda_i>0$. The change of variable $\x=P\y$ gives $Q=\sum\lambda_iy_i^2$ (principal axes).
-\item \textbf{Constrained extrema}: $\max_{\norm\x=1}\x^TA\x=\lambda_{\max}$ at its eigenvector; with the extra constraint $\x\perp\uu_1$, the max is $\lambda_2$, and so on.
-\item \textbf{SVD}: every $m\times n$ $A$ is $U\Sigma V^T$, $\sigma_1\ge\cdots\ge\sigma_r>0$. $\vv_i$ are eigenvectors of $A^TA$, $\sigma_i^2$ its eigenvalues, $\uu_i=A\vv_i/\sigma_i$.
-  $\{\uu_1..\uu_r\}$, $\{\uu_{r+1}..\uu_m\}$, $\{\vv_1..\vv_r\}$, $\{\vv_{r+1}..\vv_n\}$ are orthonormal bases of $\Col A$, $\Nul A^T$, $\Row A$, $\Nul A$.
-\item $A=\sum_{i=1}^r\sigma_i\uu_i\vv_i^T$. $\max_{\norm\x=1}\norm{A\x}=\sigma_1$. Pseudoinverse $A^+=V_r\Sigma_r^{-1}U_r^T$; $A^+\bb$ is the minimum-norm least-squares solution.
-\item \textbf{PCA}: for centered data $X$ ($p\times N$), the covariance is $S=XX^T/(N-1)$; principal directions are the left singular vectors of $X$, variances $\sigma_i^2/(N-1)$.
-\end{itemize}
+\input{part1}
 
 %=====================================================================
 \part{Beyond Lay chapters 1--7}
