@@ -5,7 +5,7 @@ and aimed at what the winter plan uses: control and MPC, system identification (
 
 - `problems.pdf` / `problems.tex`: problem sheets, no solutions. Sheets 1–7 follow Lay ch. 1–7; Sheet 8 covers topics outside Lay ch. 1–7.
   Problems are tagged [core], [control], [sys-id], [proof], [numeric]. Answers get sent in for correction.
-- `review-notes.pdf` / `review-notes.tex` (+ `part1.tex`): review notes, 27 pages. Part I (R1–R7) covers every concept of Lay ch. 1–7 in detail, with proofs; Part II (R8–R21) explains the topics
+- `review-notes.pdf` / `review-notes.tex` (+ `part1.tex`): review notes, 31 pages. Part I (R1–R7) covers every concept of Lay ch. 1–7 in detail, with proofs and 14 TikZ figures for the geometry (`figures.tex`); Part II (R8–R21) explains the topics
   Lay does not cover (Jordan form, matrix exponential and discretization, Cayley–Hamilton, controllability/observability/Gramians,
   Kronecker products and Lyapunov equations, norms and conditioning, Woodbury and RLS, Schur complements, eigenvalue perturbation,
   matrix calculus and QPs, Eckart–Young/POD/DMD, Hankel realization, numerical factorizations, Riccati/LQR).

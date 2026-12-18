@@ -1,0 +1,310 @@
+% TikZ figures for Part I of the review notes. Each \figX command places one figure.
+\usetikzlibrary{arrows.meta,calc,patterns}
+\tikzset{
+  vec/.style={-{Stealth[length=2.2mm]},thick},
+  axis/.style={-{Stealth[length=1.6mm]},gray},
+  faint/.style={gray!30,very thin},
+  lab/.style={font=\small},
+}
+\newcommand{\axes}[4]{\draw[axis] (#1,0)--(#2,0); \draw[axis] (0,#3)--(0,#4);}
+
+%--- R1: column picture of Ax = b
+\newcommand{\figColumnPicture}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[faint] (-1.5,-0.5) grid (3.5,3.5);
+  \axes{-1.5}{3.7}{-0.5}{3.7}
+  \draw[vec,blue] (0,0)--(2,1) node[below right,lab]{$\mathbf a_1$};
+  \draw[vec,red] (0,0)--(-1,1.5) node[left,lab]{$\mathbf a_2$};
+  \draw[vec,blue,dashed] (0,0)--(3,1.5) node[right,lab]{$1.5\,\mathbf a_1$};
+  \draw[vec,red,dashed] (3,1.5)--(2,3);
+  \draw[vec,black,very thick] (0,0)--(2,3) node[above,lab]{$\mathbf b$};
+  \fill (0,0) circle (1.2pt);
+\end{tikzpicture}
+\caption{Column picture of $A\x=\bb$: solving means finding weights with $x_1\mathbf a_1+x_2\mathbf a_2=\bb$. Here $\x=(1.5,1)$. If $\mathbf a_1,\mathbf a_2$ were parallel, only $\bb$ on that line could be reached: that is ``$\bb\in\Col A$''.}
+\label{fig:colpic}
+\end{figure}}
+
+%--- R1: solution set of Ax=b is a translate of Nul A
+\newcommand{\figSolutionSets}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.9]
+  \axes{-2.5}{3.5}{-1.5}{3}
+  \draw[thick,blue] (-2.4,-1.2)--(3.2,1.6) node[right,lab]{$\Nul A=\{A\x=\0\}$};
+  \draw[thick,red] (-2.4,0.3)--(2.6,2.8) node[right,lab]{$\{A\x=\bb\}=\mathbf p+\Nul A$};
+  \draw[vec] (0,0)--(0,1.5) node[midway,left,lab]{$\mathbf p$};
+  \draw[vec,blue] (0,0)--(1.2,0.6) node[below right,lab]{$\vv_h$};
+  \draw[vec,red,dashed] (0,1.5)--(1.2,2.1);
+  \draw[vec,dashed] (0,0)--(1.2,2.1) node[above left,lab]{$\mathbf p+\vv_h$};
+\end{tikzpicture}
+\caption{The solution set of $A\x=\bb$ is the solution set of $A\x=\0$ shifted by any one particular solution $\mathbf p$. Parallel lines (or planes): the free variables move you along $\Nul A$, and $\bb$ only decides which parallel copy.}
+\end{figure}}
+
+%--- R1: transformations of the unit square
+\newcommand{\unitsq}[1]{% #1 = cm matrix entries a,b,c,d meaning (x,y) -> (a x + c y, b x + d y)
+  \draw[gray,dashed] (0,0) rectangle (1,1);
+  \begin{scope}[cm={#1,(0,0)}]
+    \fill[blue!15] (0,0) rectangle (1,1); \draw[blue] (0,0) rectangle (1,1);
+    \draw[vec,red] (0,0)--(1,0); \draw[vec,ForestGreen] (0,0)--(0,1);
+  \end{scope}}
+\newcommand{\figTransforms}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.3]
+  \begin{scope}
+    \axes{-0.6}{2}{-0.3}{1.5}\unitsq{1,0,0.8,1}
+    \node[lab] at (0.7,-0.55) {shear $\begin{bmatrix}1&0.8\\0&1\end{bmatrix}$};
+  \end{scope}
+  \begin{scope}[xshift=3cm]
+    \axes{-0.9}{1.4}{-0.3}{1.5}\unitsq{0.866,0.5,-0.5,0.866}
+    \node[lab] at (0.3,-0.55) {rotation by $30^\circ$};
+  \end{scope}
+  \begin{scope}[xshift=5.7cm]
+    \axes{-0.3}{1.4}{-0.3}{1.5}\unitsq{0,1,1,0}
+    \draw[gray,dotted] (-0.2,-0.2)--(1.3,1.3);
+    \node[lab] at (0.6,-0.55) {reflection in $x_2=x_1$};
+  \end{scope}
+  \begin{scope}[xshift=8.4cm]
+    \axes{-0.3}{1.4}{-0.3}{1.5}\draw[gray,dashed] (0,0) rectangle (1,1);
+    \draw[blue,line width=2pt] (0,0)--(1,0); \draw[vec,red] (0,0)--(1,0); \fill[ForestGreen] (0,0) circle (1.5pt);
+    \node[lab] at (0.6,-0.55) {projection onto $x_1$-axis};
+  \end{scope}
+\end{tikzpicture}
+\caption{A linear map is determined by where it sends $\e_1$ (red) and $\e_2$ (green): those images are the columns of its standard matrix, and the unit square (dashed) goes to the parallelogram they span. The projection squashes the square to a segment: it is neither one-to-one nor onto.}
+\end{figure}}
+
+%--- R3: determinant as area
+\newcommand{\figDetArea}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.85]
+  \begin{scope}
+    \draw[faint] (-0.5,-0.5) grid (1.5,2.5); \axes{-0.5}{1.8}{-0.5}{2.6}
+    \fill[blue!15] (0,0) rectangle (1,1); \draw[blue] (0,0) rectangle (1,1);
+    \draw[vec,red] (0,0)--(1,0) node[below,lab]{$\e_1$};
+    \draw[vec,ForestGreen] (0,0)--(0,1) node[left,lab]{$\e_2$};
+    \node[lab] at (0.5,0.5){$1$};
+  \end{scope}
+  \draw[-{Stealth},thick] (2.2,1)--(3.4,1) node[midway,above,lab]{$\x\mapsto A\x$};
+  \begin{scope}[xshift=4.2cm]
+    \draw[faint] (-0.5,-0.5) grid (4.5,3.5); \axes{-0.5}{4.6}{-0.5}{3.6}
+    \fill[blue!15] (0,0)--(3,1)--(4,3)--(1,2)--cycle; \draw[blue] (0,0)--(3,1)--(4,3)--(1,2)--cycle;
+    \draw[vec,red] (0,0)--(3,1) node[below right,lab]{$\mathbf a_1=(3,1)$};
+    \draw[vec,ForestGreen] (0,0)--(1,2) node[above left,lab]{$\mathbf a_2=(1,2)$};
+    \node[lab] at (2,1.5){$|\det A|=5$};
+  \end{scope}
+\end{tikzpicture}
+\caption{$|\det A|$ is the area of the parallelogram spanned by the columns, so every region's area is multiplied by $|\det A|$. $\det A=0$ means the parallelogram is flat (the columns are dependent). A negative sign means the order of $\mathbf a_1,\mathbf a_2$ is clockwise (orientation reversed).}
+\end{figure}}
+
+%--- R4: change of basis grid
+\newcommand{\figChangeBasis}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.85]
+  \clip (-3.2,-2.2) rectangle (4.2,3.6);
+  \draw[faint] (-4,-3) grid (5,4);
+  \begin{scope}[cm={2,1,-1,1,(0,0)}]
+    \foreach \i in {-4,...,4} {\draw[orange!50] (\i,-4)--(\i,4); \draw[orange!50] (-4,\i)--(4,\i);}
+    \draw[vec,orange!80!black] (0,0)--(1,0); \draw[vec,orange!80!black] (0,0)--(0,1);
+  \end{scope}
+  \axes{-3.2}{4.2}{-2.2}{3.6}
+  \node[lab,orange!80!black,below right] at (2,1){$\mathbf b_1$};
+  \node[lab,orange!80!black,left] at (-1,1){$\mathbf b_2$};
+  \draw[dashed,orange!80!black] (2,1)--(1,2);
+  \fill (1,2) circle (2pt) node[above left,lab,fill=white,inner sep=1pt]{$\x=(1,2)$, $[\x]_{\mathcal B}=(1,1)$};
+\end{tikzpicture}
+\caption{The same point in two coordinate systems. The standard grid (gray) is built from $\e_1,\e_2$; the $\mathcal B$-grid (orange) from $\mathbf b_1=(2,1)$, $\mathbf b_2=(-1,1)$. $[\x]_{\mathcal B}$ counts steps along the orange grid: $\x=1\mathbf b_1+1\mathbf b_2$. The matrix $P_{\mathcal B}=[\mathbf b_1\ \mathbf b_2]$ converts orange coordinates to gray ones.}
+\end{figure}}
+
+%--- R5: eigenvectors keep their direction
+\newcommand{\figEigen}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.95]
+  \axes{-3}{3.2}{-2.4}{3.2}
+  \draw[blue!50,dashed] (-2.4,-2.4)--(3,3); \draw[ForestGreen!60,dashed] (-2,2)--(2.3,-2.3);
+  \draw[gray] (0,0) circle (1);
+  \begin{scope}[cm={2,1,1,2,(0,0)}] \draw[thick,purple] (0,0) circle (1); \end{scope}
+  \draw[vec,blue] (0,0)--(0.707,0.707) node[left=2pt,lab]{$\vv_1$};
+  \draw[vec,blue!60,dashed] (0.707,0.707)--(2.121,2.121) node[right,lab]{$A\vv_1=3\vv_1$};
+  \draw[vec,ForestGreen] (0,0)--(0.707,-0.707) node[below right,lab]{$\vv_2=A\vv_2$};
+  \draw[vec,gray] (0,0)--(1,0) node[below right,lab]{$\x$};
+  \draw[vec,red] (0,0)--(2,1) node[right,lab]{$A\x$};
+  \node[lab,purple] at (-2.4,-0.9){image of};\node[lab,purple] at (-2.4,-1.25){unit circle};
+\end{tikzpicture}
+\caption{$A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ maps the unit circle (gray) to an ellipse (purple). A generic $\x$ is turned off its line ($\x=\e_1$, $A\x=(2,1)$). Eigenvectors stay on their own lines and are only stretched, by $\lambda_1=3$ along $(1,1)$ and $\lambda_2=1$ along $(1,-1)$. Because $A$ is symmetric, the eigenvector lines are the ellipse's axes (R7).}
+\end{figure}}
+
+%--- R5: phase portraits
+\newcommand{\figPhase}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.8]
+  % attractor
+  \begin{scope}
+    \draw[axis] (-2.2,0)--(2.3,0) node[right,lab]{$\vv_1$}; \draw[axis] (0,-2.2)--(0,2.3) node[above,lab]{$\vv_2$};
+    \foreach \cA/\cB/\col in {2/2/blue,-2/1.5/red,1.8/-2/ForestGreen,-1/-2/orange} {
+      \foreach \k in {0,...,10} \fill[\col] ({\cA*pow(0.8,\k)},{\cB*pow(0.5,\k)}) circle (1.6pt);
+      \draw[\col,thin] plot[domain=0:10,samples=40] ({\cA*pow(0.8,\x)},{\cB*pow(0.5,\x)});}
+    \node[lab,align=center] at (0,-2.9){attractor\\$\lambda_1=0.8,\ \lambda_2=0.5$};
+  \end{scope}
+  % saddle
+  \begin{scope}[xshift=5.6cm]
+    \draw[axis] (-2.2,0)--(2.3,0) node[right,lab]{$\vv_1$}; \draw[axis] (0,-2.2)--(0,2.3) node[above,lab]{$\vv_2$};
+    \foreach \cA/\cB/\col in {0.2/2/blue,-0.2/2/red,0.25/-2/ForestGreen,-0.25/-2/orange} {
+      \foreach \k in {0,...,6} \fill[\col] ({\cA*pow(1.4,\k)},{\cB*pow(0.6,\k)}) circle (1.6pt);
+      \draw[\col,thin] plot[domain=0:6,samples=40] ({\cA*pow(1.4,\x)},{\cB*pow(0.6,\x)});}
+    \foreach \k in {0,...,6} \fill[black] (0,{2*pow(0.6,\k)}) circle (1.3pt);
+    \node[lab,align=center] at (0,-2.9){saddle\\$\lambda_1=1.4,\ \lambda_2=0.6$};
+  \end{scope}
+  % spiral
+  \begin{scope}[xshift=11.2cm]
+    \axes{-2.2}{2.3}{-2.2}{2.3}
+    \foreach \k in {0,...,24} \fill[purple] ({2*pow(0.9,\k)*cos(30*\k)},{1.3*pow(0.9,\k)*sin(30*\k)}) circle (1.5pt);
+    \draw[purple,thin] plot[domain=0:24,samples=200] ({2*pow(0.9,\x)*cos(30*\x)},{1.3*pow(0.9,\x)*sin(30*\x)});
+    \node[lab,align=center] at (0,-2.9){spiral in\\$\lambda=0.9e^{\pm i\pi/6}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Trajectories of $\x_{k+1}=A\x_k$ drawn in eigenvector coordinates (dots are the iterates). Attractor: both $|\lambda|<1$; the component along $\vv_2$ dies faster, so orbits come in tangent to $\vv_1$. Saddle: only orbits starting exactly on the $\vv_2$ line (black) reach $\0$; the rest escape along $\vv_1$. Complex pair: each step rotates by $\arg\lambda=30^\circ$ and scales by $|\lambda|=0.9$, so orbits spiral in on ellipses. The continuous-time pictures look the same with $e^{\lambda t}$ in place of $\lambda^k$.}
+\end{figure}}
+
+%--- R6: four fundamental subspaces
+\newcommand{\figFourSubspaces}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.9]
+  \begin{scope}[rotate=20]
+    \draw[fill=blue!10] (0,0) rectangle (2.6,1.8); \node[lab,align=center,rotate=20] at (1.3,0.9){$\Row A$\\dim $r$};
+    \draw[fill=gray!15] (0,0) rectangle (-2.2,-2.2); \node[lab,align=center,rotate=20] at (-1.1,-1.1){$\Nul A$\\dim $n-r$};
+  \end{scope}
+  \begin{scope}[xshift=9cm,rotate=-20]
+    \draw[fill=blue!10] (0,0) rectangle (-2.6,1.8); \node[lab,align=center,rotate=-20] at (-1.3,0.9){$\Col A$\\dim $r$};
+    \draw[fill=gray!15] (0,0) rectangle (2.2,-2.2); \node[lab,align=center,rotate=-20] at (1.1,-1.1){$\Nul A^T$\\dim $m-r$};
+  \end{scope}
+  \node[lab] at (-1.2,1.2){$\R^n$}; \node[lab] at (10.2,1.2){$\R^m$};
+  \fill (0,0) circle (1.5pt); \fill (9,0) circle (1.5pt);
+  \draw[-{Stealth},thick,blue] (2.3,2.0) to[bend left=10] node[midway,above,lab]{$A\x_r=A\x$} (6.7,2.0);
+  \draw[-{Stealth},thick,gray] (0.2,-1.9) .. controls (3.5,-3.2) and (7,-2) .. (8.9,-0.1) node[pos=0.45,below,lab]{$A\x_n=\0$};
+  \node[lab] at (4.5,0.4){$\x=\x_r+\x_n$};
+\end{tikzpicture}
+\caption{The four fundamental subspaces. $\Row A\perp\Nul A$ in $\R^n$ and $\Col A\perp\Nul A^T$ in $\R^m$ (the right angles at the origins). Every $\x$ splits as $\x_r+\x_n$ with $\x_r\in\Row A$, $\x_n\in\Nul A$; $A$ maps the row-space part one-to-one onto $\Col A$ and sends the null-space part to $\0$. The SVD (R7) supplies orthonormal bases for all four.}
+\end{figure}}
+
+%--- R6: orthogonal projection / least squares
+\newcommand{\figProjection}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.1]
+  \fill[blue!8] (-0.8,-0.6)--(4.2,-0.6)--(5.4,1.6)--(0.4,1.6)--cycle;
+  \draw[blue!50] (-0.8,-0.6)--(4.2,-0.6)--(5.4,1.6)--(0.4,1.6)--cycle;
+  \node[lab,blue] at (4.6,-0.35){$W=\Col A$};
+  \coordinate (O) at (0.6,0); \coordinate (Y) at (3.2,3.1); \coordinate (H) at (3.2,0.8); \coordinate (V) at (1.6,1.15);
+  \fill (O) circle (1.3pt) node[below,lab]{$\0$};
+  \draw[vec] (O)--(Y) node[above,lab]{$\y$ \ (or $\bb$)};
+  \draw[vec,blue] (O)--(H) node[below right,lab]{$\hat\y=\proj_W\y$ \ ($=A\hat\x$)};
+  \draw[vec,red,dashed] (H)--(Y) node[midway,right,lab]{$\mathbf z=\y-\hat\y\ \in W^\perp$};
+  \draw ($(H)+(0,0.22)$)--($(H)+(-0.21,0.16)$)--($(H)+(-0.21,-0.06)$);
+  \fill[gray] (V) circle (1.3pt) node[above left,lab]{$\vv$ ($=A\x$)};
+  \draw[gray,dotted,thick] (V)--(Y);
+\end{tikzpicture}
+\caption{Orthogonal projection and least squares are the same picture. $\hat\y$ is the point of the plane $W$ closest to $\y$, characterized by $\y-\hat\y\perp W$. Any other $\vv\in W$ is farther (dotted), by Pythagoras. In least squares $W=\Col A$, the candidates are $A\x$, the closest is $A\hat\x$, and ``residual $\perp\Col A$'' is $A^T(\bb-A\hat\x)=\0$, the normal equations.}\label{fig:proj}
+\end{figure}}
+
+%--- R6: Gram-Schmidt
+\newcommand{\figGramSchmidt}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.1]
+  \axes{-0.4}{3.8}{-0.4}{2.6}
+  \draw[vec,blue] (0,0)--(3,0) node[below,lab]{$\x_1=\vv_1$};
+  \draw[vec] (0,0)--(2,2) node[above right,lab]{$\x_2$};
+  \draw[vec,blue!60,dashed] (0,0)--(2,0) node[below left,lab]{$\proj_{\vv_1}\x_2$};
+  \draw[vec,red] (2,0)--(2,2);
+  \draw[vec,red] (0,0)--(0,2) node[left,lab]{$\vv_2=\x_2-\proj_{\vv_1}\x_2$};
+  \draw[red!50,dotted] (0,2)--(2,2);
+  \draw (2,0.18)--(1.82,0.18)--(1.82,0);
+\end{tikzpicture}
+\caption{One Gram--Schmidt step: subtract from $\x_2$ its shadow on $\vv_1$; what remains (red) is orthogonal to $\vv_1$ and still spans, together with $\vv_1$, the same plane. In $\R^3$ the next step subtracts the shadow of $\x_3$ on the plane $\Span\{\vv_1,\vv_2\}$.}
+\end{figure}}
+
+%--- R6: least-squares line
+\newcommand{\figLSLine}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1]
+  \draw[faint] (-0.3,-0.3) grid (4.5,3.5);
+  \draw[axis] (-0.3,0)--(4.7,0) node[right,lab]{$x$}; \draw[axis] (0,-0.3)--(0,3.6) node[above,lab]{$y$};
+  \draw[thick,blue,domain=-0.2:4.5] plot (\x,{0.8+0.6*\x}) node[right,lab]{$y=\hat\beta_0+\hat\beta_1x$};
+  \foreach \px/\py in {0/0.5,1/2,2/1.5,3/3,4/3} {
+    \draw[red,thick] (\px,\py)--(\px,{0.8+0.6*\px});
+    \fill (\px,\py) circle (2pt);}
+  \node[lab,red] at (2.9,0.9){residuals $\epsilon_i=y_i-\hat y_i$};
+\end{tikzpicture}
+\caption{Least-squares line: the vertical residuals (red) are what is minimized, $\sum\epsilon_i^2=\norm{\y-X\boldsymbol\beta}^2$. This is the data-space view; Figure~\ref{fig:proj} is the same problem viewed in $\R^N$, where $\y$ is one point and $\Col X$ is a plane.}
+\end{figure}}
+
+%--- R7: quadratic forms
+\newcommand{\figQuadForm}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.15]
+  \begin{scope}
+    \axes{-1.8}{1.9}{-1.8}{1.9}
+    \foreach \c in {0.5,1,1.5} \draw[blue,rotate=26.565] (0,0) ellipse ({0.408*\c} and {\c});
+    \draw[vec,red] (0,0)--(0.894,0.447) node[right,lab]{$\uu_1$ ($\lambda=6$)};
+    \draw[vec,ForestGreen] (0,0)--(-0.447,0.894) node[left=6pt,lab]{$\uu_2$ ($\lambda=1$)};
+    \node[lab,align=center] at (0,-2.3){$Q=5x_1^2+4x_1x_2+2x_2^2$\\positive definite};
+  \end{scope}
+  \begin{scope}[xshift=5.8cm]
+    \axes{-1.8}{1.9}{-1.8}{1.9}
+    \begin{scope}[rotate=30]
+      \draw[gray,dashed] (-1.6,-1.6)--(1.6,1.6); \draw[gray,dashed] (-1.6,1.6)--(1.6,-1.6);
+      \foreach \s in {1,-1} {
+        \draw[blue] plot[domain=-1.05:1.05,samples=40] ({\s*0.7*cosh(\x)},{0.7*sinh(\x)});
+        \draw[orange] plot[domain=-1.05:1.05,samples=40] ({0.7*sinh(\x)},{\s*0.7*cosh(\x)});}
+      \draw[vec,red] (0,0)--(1,0) node[right,lab]{$\uu_1$};
+      \draw[vec,ForestGreen] (0,0)--(0,1) node[above,lab]{$\uu_2$};
+    \end{scope}
+    \node[lab,align=center] at (0,-2.3){indefinite\\$Q=y_1^2-y_2^2$ in principal axes};
+  \end{scope}
+\end{tikzpicture}
+\caption{Level sets $Q(\x)=c$. Left: positive definite, nested ellipses whose axes are the eigenvectors; the semi-axis along $\uu_i$ is $\sqrt{c/\lambda_i}$, so the large eigenvalue gives the short axis (steep direction). Right: indefinite, hyperbolas $Q=+c$ (blue) and $Q=-c$ (orange) with the eigenvectors as symmetry axes. In optimization these are the contours of a function near a minimum (left) or saddle (right).}
+\end{figure}}
+
+%--- R7: SVD
+\newcommand{\figSVD}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.82]
+  \begin{scope}
+    \axes{-1.5}{1.6}{-1.5}{1.6}\draw[thick] (0,0) circle (1);
+    \draw[vec,red] (0,0)--(30:1) node[right,lab]{$\vv_1$}; \draw[vec,blue] (0,0)--(120:1) node[above left,lab]{$\vv_2$};
+  \end{scope}
+  \draw[-{Stealth},thick] (1.8,0)--(2.8,0) node[midway,above,lab]{$V^T$};
+  \begin{scope}[xshift=4.3cm]
+    \axes{-1.5}{1.6}{-1.5}{1.6}\draw[thick] (0,0) circle (1);
+    \draw[vec,red] (0,0)--(1,0) node[below right,lab]{$\e_1$}; \draw[vec,blue] (0,0)--(0,1) node[above left,lab]{$\e_2$};
+    \node[lab] at (0,-1.9){rotate};
+  \end{scope}
+  \draw[-{Stealth},thick] (6.1,0)--(7.1,0) node[midway,above,lab]{$\Sigma$};
+  \begin{scope}[xshift=9.4cm]
+    \axes{-2.3}{2.4}{-1.5}{1.6}\draw[thick] (0,0) ellipse (2 and 0.8);
+    \draw[vec,red] (0,0)--(2,0) node[below right,lab]{$\sigma_1\e_1$}; \draw[vec,blue] (0,0)--(0,0.8) node[above left,lab]{$\sigma_2\e_2$};
+    \node[lab] at (0,-1.9){stretch axes};
+  \end{scope}
+  \draw[-{Stealth},thick] (11.9,0)--(12.9,0) node[midway,above,lab]{$U$};
+  \begin{scope}[xshift=15cm]
+    \axes{-1.8}{1.8}{-1.9}{1.9}\draw[thick,rotate=60] (0,0) ellipse (2 and 0.8);
+    \draw[vec,red] (0,0)--(60:2) node[right,lab]{$\sigma_1\uu_1=A\vv_1$}; \draw[vec,blue] (0,0)--(150:0.8) node[left,lab]{$\sigma_2\uu_2$};
+    \node[lab] at (0,-2.3){rotate};
+  \end{scope}
+  \draw[-{Stealth},thick,purple] (0.2,2.0) to[bend left=12] node[midway,above,lab]{$A=U\Sigma V^T$} (14.6,2.4);
+\end{tikzpicture}
+\caption{Every matrix is a rotation (or reflection), then an axis-aligned stretch, then another rotation. The unit circle becomes an ellipse whose semi-axes are $\sigma_i\uu_i$; the input directions that land on those axes are the $\vv_i$. So $\sigma_1=\max_{\norm\x=1}\norm{A\x}$, and $\sigma_2/\sigma_1$ says how flat the ellipse is. A zero singular value flattens a direction completely ($\vv_i\in\Nul A$). The best rank-1 approximation keeps only the long axis.}
+\end{figure}}
+
+%--- R7: PCA
+\newcommand{\figPCA}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.2]
+  \axes{-2.8}{2.9}{-1.9}{2.0}
+  \begin{scope}[rotate=30]
+    \foreach \p/\q in {-2.1/0.3,-1.8/-0.4,-1.5/0.1,-1.2/0.5,-1.0/-0.3,-0.7/0.2,-0.5/-0.5,-0.2/0.4,0/-0.1,0.3/0.3,0.5/-0.4,0.8/0.1,1.0/0.5,1.3/-0.2,1.6/0.2,1.9/-0.3,2.2/0.1,-0.3/-0.2,0.6/0.6,-1.4/-0.6}
+      \fill[gray] (\p,\q) circle (1.6pt);
+    \draw[vec,red] (0,0)--(2.4,0) node[right,lab]{PC1: $\uu_1$, variance $\lambda_1$};
+    \draw[vec,blue] (0,0)--(0,0.8) node[above left,lab]{PC2: $\uu_2$, variance $\lambda_2$};
+    \draw[red!40,dashed] (-2.6,0)--(0,0);
+  \end{scope}
+\end{tikzpicture}
+\caption{PCA on centered data. The first principal component is the direction of maximum spread (the long axis of the covariance ellipse); the second is orthogonal to it. Projecting onto PC1 alone keeps the fraction $\lambda_1/(\lambda_1+\lambda_2)$ of the variance. POD does exactly this with snapshot vectors in place of data points.}
+\end{figure}}

@@ -30,6 +30,7 @@ $\Span\{\vv_1,\dots,\vv_p\}$ is the set of all linear combinations $c_1\vv_1+\cd
 The product $A\x$ is defined as the combination of the columns of $A$ with weights from $\x$:
 \[A\x=[\mathbf a_1\ \cdots\ \mathbf a_n]\begin{bmatrix}x_1\\\vdots\\x_n\end{bmatrix}=x_1\mathbf a_1+\cdots+x_n\mathbf a_n.\]
 Equivalently, entry $i$ of $A\x$ is (row $i$ of $A$)$\cdot\x$. Both views matter: the column view says what $A$ can produce, the row view says what constraints $\x$ meets.
+\figColumnPicture
 
 Three equivalent statements: the matrix equation $A\x=\bb$, the vector equation $x_1\mathbf a_1+\cdots+x_n\mathbf a_n=\bb$, and the system with augmented matrix $[A\ \bb]$ have the same solutions. In particular,
 \[A\x=\bb\text{ is consistent}\iff\bb\in\Span\{\mathbf a_1,\dots,\mathbf a_n\}=\Col A.\]
@@ -52,6 +53,7 @@ If $A\x=\bb$ is consistent and $\mathbf p$ is one solution, the solution set is 
 \end{theorem}
 \emph{Proof}: if $A\x=\bb$ then $A(\x-\mathbf p)=\bb-\bb=\0$; conversely $A(\mathbf p+\vv_h)=\bb+\0$.
 Geometrically, the solution set of $A\x=\bb$ is the solution set of $A\x=\0$ translated by $\mathbf p$: parallel lines or planes, not through $\0$ unless $\bb=\0$.
+\figSolutionSets
 
 \subsection{Linear independence}
 $\{\vv_1,\dots,\vv_p\}$ is \textbf{linearly independent} if $c_1\vv_1+\cdots+c_p\vv_p=\0$ forces all $c_i=0$; otherwise it is \textbf{dependent}, and an equation with some $c_i\neq0$ is a \textbf{linear dependence relation}.
@@ -70,6 +72,7 @@ Every linear $T:\R^n\to\R^m$ is $T(\x)=A\x$ for the unique \textbf{standard matr
 \emph{Proof}: $\x=\sum x_j\e_j$, so $T(\x)=\sum x_jT(\e_j)=A\x$.
 
 Examples in $\R^2$: rotation by $\varphi$, $\begin{bmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{bmatrix}$; reflection across $x_2=x_1$, $\begin{bmatrix}0&1\\1&0\end{bmatrix}$; horizontal shear, $\begin{bmatrix}1&k\\0&1\end{bmatrix}$; projection onto the $x_1$-axis, $\begin{bmatrix}1&0\\0&0\end{bmatrix}$.
+\figTransforms
 
 $T$ is \textbf{onto} if every $\bb\in\R^m$ is some $T(\x)$, and \textbf{one-to-one} if every $\bb$ is the image of at most one $\x$.
 \begin{theorem}
@@ -206,6 +209,7 @@ Both are for theory (dependence of $\x$ on parameters), not computation.
 For $2\times2$ $A$, $|\det A|$ is the area of the parallelogram spanned by the columns; for $3\times3$, the volume of the parallelepiped. If $T(\x)=A\x$ and $S$ is any region of finite area/volume,
 \[\operatorname{area}(T(S))=|\det A|\cdot\operatorname{area}(S).\]
 The sign of $\det A$ says whether $T$ preserves ($+$) or reverses ($-$) orientation. This is why $|\det J|$ (the Jacobian) appears in change of variables in integrals and in normalizing flows.
+\figDetArea
 
 \emph{Where it shows up later}: poles are roots of $\det(sI-A)$; $(sI-A)^{-1}=\operatorname{adj}(sI-A)/\det(sI-A)$ explains why transfer functions are rational; $\log\det$ appears in Gaussian likelihoods and experiment design; Vandermonde determinants decide whether polynomial fits are unique.
 
@@ -272,6 +276,7 @@ For bases $\mathcal B,\mathcal C$ of $V$ there is a unique matrix $\underset{\ma
 \[[\x]_{\mathcal C}=\underset{\mathcal C\leftarrow\mathcal B}{P}[\x]_{\mathcal B},\qquad\Big(\underset{\mathcal C\leftarrow\mathcal B}{P}\Big)^{-1}=\underset{\mathcal B\leftarrow\mathcal C}{P}.\]
 In $\R^n$: row reduce $[\mathbf c_1\ \cdots\ \mathbf c_n\ \mid\ \mathbf b_1\ \cdots\ \mathbf b_n]$ to $[I\mid\underset{\mathcal C\leftarrow\mathcal B}{P}]$; equivalently $\underset{\mathcal C\leftarrow\mathcal B}{P}=P_{\mathcal C}^{-1}P_{\mathcal B}$.
 This is the mechanism behind similarity: a linear map with standard matrix $A$ has matrix $P^{-1}AP$ in the basis given by the columns of $P$ (R5).
+\figChangeBasis
 
 \subsection{Difference equations and the signal space (Lay 4.8)}
 Signals $\{y_k\}$ form a vector space $\mathbb S$. Signals $\{u_k\},\{v_k\},\{w_k\}$ are independent if the \textbf{Casorati matrix} $\begin{bmatrix}u_k&v_k&w_k\\u_{k+1}&v_{k+1}&w_{k+1}\\u_{k+2}&v_{k+2}&w_{k+2}\end{bmatrix}$ is invertible for some $k$.
@@ -300,6 +305,7 @@ $\x\neq\0$ is an \textbf{eigenvector} of $A$ ($n\times n$) with \textbf{eigenval
 \item Triangular matrices: the eigenvalues are the diagonal entries.
 \item $0$ is an eigenvalue iff $A$ is not invertible.
 \end{itemize}
+\figEigen
 \begin{theorem}
 Eigenvectors $\vv_1,\dots,\vv_r$ for distinct eigenvalues $\lambda_1,\dots,\lambda_r$ are linearly independent.
 \end{theorem}
@@ -352,6 +358,7 @@ a \textbf{saddle} if $|\lambda_1|>1>|\lambda_2|$ (only $\x_0$ on the stable eige
 Long-run behavior is dominated by the eigenvalue of largest modulus: $\x_k\approx c_1\lambda_1^k\vv_1$ if $|\lambda_1|$ is strictly largest and $c_1\neq0$.
 A change of variable $\x_k=P\y_k$ \textbf{decouples} the system: $\y_{k+1}=D\y_k$.
 Lay's predator--prey and spotted owl examples show how a single eigenvalue crossing $|\lambda|=1$ (e.g.\ as a parameter varies) changes extinction into growth: a bifurcation in miniature.
+\figPhase
 
 \subsection{Applications to differential equations}
 For $\dot\x=A\x$, each eigenpair gives a solution $\x(t)=e^{\lambda t}\vv$ (check: $\dot\x=\lambda e^{\lambda t}\vv=Ae^{\lambda t}\vv$). The solutions form an $n$-dimensional space (\textbf{fundamental set}); for diagonalizable $A$,
@@ -382,6 +389,7 @@ $(\Row A)^\perp=\Nul A$ and $(\Col A)^\perp=\Nul A^T$.
 \end{theorem}
 \emph{Proof}: $A\x=\0$ says exactly that $\x$ is orthogonal to every row of $A$. Apply this to $A^T$ for the second.
 With the Rank Theorem this gives the \textbf{four fundamental subspaces}: $\R^n=\Row A\oplus\Nul A$ (dimensions $r$ and $n-r$), $\R^m=\Col A\oplus\Nul A^T$ (dimensions $r$ and $m-r$), and $A$ maps $\Row A$ one-to-one onto $\Col A$. Also $\dim W+\dim W^\perp=n$.
+\figFourSubspaces
 
 \subsection{Orthogonal sets and orthogonal matrices}
 An \textbf{orthogonal set} of nonzero vectors is linearly independent (dot a dependence relation with $\uu_j$). In an \textbf{orthogonal basis} coordinates are free:
@@ -403,6 +411,7 @@ The formula does not depend on which orthogonal basis is used. If $\y\in W$ then
 $\hat\y=\proj_W\y$ is the closest point of $W$ to $\y$: $\norm{\y-\hat\y}<\norm{\y-\vv}$ for all $\vv\in W$, $\vv\neq\hat\y$.
 \end{theorem}
 \emph{Proof}: $\y-\vv=(\y-\hat\y)+(\hat\y-\vv)$ with the first term in $W^\perp$ and the second in $W$; Pythagoras gives $\norm{\y-\vv}^2=\norm{\y-\hat\y}^2+\norm{\hat\y-\vv}^2$.
+\figProjection
 
 With an orthonormal basis as the columns of $U$: $\proj_W\y=UU^T\y$. The matrix $UU^T$ is the \textbf{projection matrix}: symmetric and idempotent. (Note $U^TU=I_p$ but $UU^T\neq I_n$ unless $p=n$.)
 
@@ -411,6 +420,7 @@ Given a basis $\x_1,\dots,\x_p$ of $W$:
 \[\vv_1=\x_1,\qquad\vv_k=\x_k-\sum_{j<k}\frac{\x_k\cdot\vv_j}{\vv_j\cdot\vv_j}\vv_j\quad(k=2,\dots,p).\]
 Then $\{\vv_1,\dots,\vv_p\}$ is an orthogonal basis of $W$, and $\Span\{\vv_1..\vv_k\}=\Span\{\x_1..\x_k\}$ for each $k$. Normalize to get an orthonormal basis.
 In words: $\vv_k$ is $\x_k$ minus its projection onto the span of the earlier vectors.
+\figGramSchmidt
 
 \begin{theorem}[QR factorization]
 If $A$ ($m\times n$) has independent columns, $A=QR$ where $Q$ ($m\times n$) has orthonormal columns spanning $\Col A$ and $R$ ($n\times n$) is upper triangular, invertible, with positive diagonal. $R=Q^TA$.
@@ -418,7 +428,7 @@ If $A$ ($m\times n$) has independent columns, $A=QR$ where $Q$ ($m\times n$) has
 $R$ is triangular because $\x_k$ only involves $\uu_1,\dots,\uu_k$. Classical Gram--Schmidt loses orthogonality in floating point; software uses modified Gram--Schmidt or Householder reflections (R20).
 
 \subsection{Least-squares problems}
-If $A\x=\bb$ is inconsistent, a \textbf{least-squares solution} $\hat\x$ minimizes $\norm{\bb-A\x}$. By Best Approximation, $A\hat\x=\hat\bb=\proj_{\Col A}\bb$, so $\bb-A\hat\x\perp\Col A$, i.e.\ $A^T(\bb-A\hat\x)=\0$:
+If $A\x=\bb$ is inconsistent, a \textbf{least-squares solution} $\hat\x$ minimizes $\norm{\bb-A\x}$. By Best Approximation, $A\hat\x=\hat\bb=\proj_{\Col A}\bb$, so $\bb-A\hat\x\perp\Col A$ (Figure~\ref{fig:proj}), i.e.\ $A^T(\bb-A\hat\x)=\0$:
 \[\boxed{A^TA\hat\x=A^T\bb}\qquad\text{(normal equations).}\]
 \begin{theorem}
 The set of least-squares solutions equals the (nonempty) solution set of the normal equations. The following are equivalent: (a) the least-squares solution is unique for every $\bb$; (b) the columns of $A$ are independent; (c) $A^TA$ is invertible. Then
@@ -435,6 +445,7 @@ Statistics notation: $X\boldsymbol\beta=\y$ with \textbf{design matrix} $X$, \te
 \item \textbf{Polynomial and general curve fitting}: $y=\beta_0f_0(x)+\cdots+\beta_kf_k(x)$ is \emph{linear in the parameters}, so rows are $[f_0(x_i)\ \cdots\ f_k(x_i)]$. This is exactly a SINDy library regression.
 \item \textbf{Multiple regression}: $y=\beta_0+\beta_1u+\beta_2v$, least-squares plane; rows $[1\ \ u_i\ \ v_i]$.
 \end{itemize}
+\figLSLine
 Under the Gauss--Markov assumptions (zero-mean, uncorrelated, equal-variance noise), $\hat{\boldsymbol\beta}$ is the best linear unbiased estimator, with covariance $\sigma^2(X^TX)^{-1}$; correlated or unequal noise leads to weighted least squares, $X^TWX\hat{\boldsymbol\beta}=X^TW\y$.
 
 \subsection{Inner product spaces}
@@ -483,6 +494,7 @@ A \textbf{quadratic form} is $Q(\x)=\x^TA\x$ with $A$ symmetric. The coefficient
 With $A=PDP^T$ and the change of variable $\x=P\y$, $Q=\y^TD\y=\lambda_1y_1^2+\cdots+\lambda_ny_n^2$ (no cross terms). The columns of $P$ are the \textbf{principal axes}.
 \end{theorem}
 Geometry in $\R^2$: $\x^TA\x=c$ is an ellipse (both $\lambda>0$), a hyperbola (opposite signs), or degenerate; the semi-axes have lengths $\sqrt{c/\lambda_i}$ along $\uu_i$.
+\figQuadForm
 
 \textbf{Classification}: $Q$ (and $A$) is
 \begin{itemize}
@@ -521,6 +533,7 @@ $A=U\Sigma V^T$ with $U$ ($m\times m$) and $V$ ($n\times n$) orthogonal and $\Si
 \item \textbf{Pseudoinverse}: $A^+=V_rD^{-1}U_r^T$. Then $\hat\x=A^+\bb$ is a least-squares solution, $A\hat\x=U_rU_r^T\bb=\proj_{\Col A}\bb$, and $\hat\x\in\Row A$ makes it the least-squares solution of \emph{minimum length}.
 \item The IMT gains: $A$ ($n\times n$) is invertible iff $\sigma_n>0$, iff $(\Col A)^\perp=\{\0\}$, iff $\Row A=\R^n$.
 \end{itemize}
+\figSVD
 Numerical rank: with rounding, compute the SVD and count singular values above a tolerance; row reduction can misjudge rank.
 
 \subsection{Principal component analysis}
@@ -529,6 +542,7 @@ For observations $\x_1,\dots,\x_N\in\R^p$, the \textbf{mean-deviation form} is $
 $s_{jj}$ is the variance of variable $j$; $s_{ij}$ is the covariance of variables $i,j$; $\tr S$ is the \textbf{total variance}.
 \textbf{PCA}: with $S=PDP^T$, $\lambda_1\ge\cdots\ge\lambda_p\ge0$, the \textbf{principal components} are the columns $\uu_i$ of $P$. The change of variable $\y=P^T\hat\x$ gives new variables $y_i=\uu_i^T\hat\x$ that are uncorrelated with variances $\lambda_i$. The first principal component is the direction of maximum variance (by the constrained-optimization theorem above: $\max_{\norm\uu=1}\uu^TS\uu=\lambda_1$).
 Fraction of variance explained by the first $k$ components: $(\lambda_1+\cdots+\lambda_k)/\tr S$.
+\figPCA
 \textbf{Via the SVD}: if $B=U\Sigma V^T$, then $S=U\frac{\Sigma\Sigma^T}{N-1}U^T$: the principal components are the left singular vectors of $B$ and $\lambda_i=\sigma_i^2/(N-1)$. Computing the SVD of $B$ directly is more accurate than forming $S$.
 PCA requires sensible scaling of the variables (standardize if units differ).
 
