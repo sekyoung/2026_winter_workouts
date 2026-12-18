@@ -1,0 +1,186 @@
+% TikZ figures for Part II of the review notes (uses styles from figures.tex).
+
+%--- R8: transient growth of a Jordan block
+\newcommand{\figJordan}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[xscale=0.36,yscale=1.6]
+  \draw[axis] (0,0)--(26,0) node[right,lab]{$k$}; \draw[axis] (0,0)--(0,2.4) node[above,lab]{$\norm{\x_k}$};
+  \foreach \y in {1,2} \draw[gray] (-0.3,\y)--(0.3,\y) node[left=4pt,lab]{$\y$};
+  \foreach \k in {0,5,...,25} \draw[gray] (\k,-0.04)--(\k,0.04) node[below=3pt,lab]{$\k$};
+  \foreach \k in {0,...,25} {
+    \node[circle,fill=red,inner sep=1.3pt] at (\k,{sqrt((\k*pow(0.8,\k-1))^2+pow(0.8,2*\k))}) {};
+    \node[circle,fill=blue,inner sep=1.3pt] at (\k,{pow(0.8,\k)}) {};}
+  \node[lab,red,right] at (11.5,2.2){Jordan block $\begin{bmatrix}0.8&1\\0&0.8\end{bmatrix}$: $\norm{\x_k}\sim k\,0.8^{k-1}$};
+  \node[lab,blue,right] at (11.5,1.65){diagonal $\diag(0.8,0.8)$: $\norm{\x_k}=0.8^k$};
+\end{tikzpicture}
+\caption{Same eigenvalues, different behavior. Both systems $\x_{k+1}=A\x_k$ start at $\x_0=\e_2$ and both have $\lambda=0.8$ (twice), so both go to $\0$. The defective (Jordan) one first grows by a factor of about 2, because of the $k\lambda^{k-1}$ term. Eigenvalues decide the long-run fate; the eigenvector structure decides the transient. Nearly defective matrices (nearly parallel eigenvectors) behave the same way.}
+\end{figure}}
+
+%--- R9: s-plane to z-plane
+\newcommand{\figSZ}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1]
+  \begin{scope}
+    \fill[blue!10] (-2.6,-2.4) rectangle (0,2.4);
+    \draw[axis] (-2.6,0)--(1.2,0) node[right,lab]{$\operatorname{Re}s$}; \draw[axis] (0,-2.4)--(0,2.6) node[above,lab]{$\operatorname{Im}s$};
+    \draw[thick,blue] (0,-2.4)--(0,2.4);
+    \foreach \px/\py/\col in {-1/0/ForestGreen,-0.5/2/red,-0.5/-2/red,0.3/0/orange} \node[\col,font=\large] at (\px,\py){$\times$};
+    \node[lab,align=center] at (-1.3,-2.9){$s$-plane: stable $\iff\operatorname{Re}s<0$};
+  \end{scope}
+  \draw[-{Stealth},thick] (1.7,0.6)--(3.4,0.6) node[midway,above,lab]{$z=e^{sh}$} node[midway,below,lab]{$h=0.5$};
+  \begin{scope}[xshift=5.8cm,scale=1.6]
+    \fill[blue!10] (0,0) circle (1); \draw[thick,blue] (0,0) circle (1);
+    \draw[axis] (-1.4,0)--(1.5,0) node[right,lab]{$\operatorname{Re}z$}; \draw[axis] (0,-1.4)--(0,1.5) node[above,lab]{$\operatorname{Im}z$};
+    \node[ForestGreen,font=\large] at (0.607,0){$\times$};
+    \node[red,font=\large] at (0.421,0.655){$\times$}; \node[red,font=\large] at (0.421,-0.655){$\times$};
+    \node[orange,font=\large] at (1.162,0){$\times$};
+    \node[lab] at (1.02,1.02){$|z|=1$};
+    \node[lab,align=center] at (0,-1.8){$z$-plane: stable $\iff|z|<1$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Exact discretization maps each continuous eigenvalue $s$ to $z=e^{sh}$. The left half-plane goes inside the unit disk and the imaginary axis onto the unit circle, because $|e^{sh}|=e^{h\operatorname{Re}s}$. Oscillation frequency becomes the angle: $\arg z=h\operatorname{Im}s$. (Imaginary parts that differ by $2\pi/h$ land on the same $z$: aliasing.) DMD uses the inverse map $s=\log z/h$.}
+\end{figure}}
+
+%--- R9: Euler vs exact
+\newcommand{\figEuler}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.15]
+  \axes{-2.6}{2.7}{-2.6}{2.7}
+  \draw[blue,thick] (0,0) circle (1);
+  \foreach \k in {0,...,20} \fill[blue] ({cos(-17.19*\k)},{sin(-17.19*\k)}) circle (1.5pt);
+  \draw[red,thin] plot[domain=0:20,samples=200] ({pow(1.0440,\x)*cos(-16.70*\x)},{pow(1.0440,\x)*sin(-16.70*\x)});
+  \foreach \k in {0,...,20} \fill[red] ({pow(1.0440,\k)*cos(-16.70*\k)},{pow(1.0440,\k)*sin(-16.70*\k)}) circle (1.5pt);
+  \node[lab,blue] at (0.15,0.4){exact $e^{Ah}$};
+  \node[lab,red,right] at (1.4,2.3){Euler $I+hA$};
+\end{tikzpicture}
+\caption{$\dot\x=\begin{bmatrix}0&1\\-1&0\end{bmatrix}\x$ (an undamped oscillator), 20 steps of size $h=0.3$ from $(1,0)$. The exact map $e^{Ah}$ is a rotation and stays on the circle. Forward Euler multiplies the radius by $|1\pm ih|=\sqrt{1+h^2}$ every step and spirals out: its eigenvalues are outside the unit circle for every $h>0$. A model trained with an Euler step on oscillatory data has to learn this error away.}
+\end{figure}}
+
+%--- R11: Gramian ellipse
+\newcommand{\figGramian}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.2]
+  \axes{-2.6}{2.7}{-1.9}{2.0}
+  \begin{scope}[rotate=30]
+    \fill[blue!10] (0,0) ellipse (2.2 and 0.45); \draw[blue,thick] (0,0) ellipse (2.2 and 0.45);
+    \draw[blue!40] (0,0) ellipse (1.1 and 0.225);
+    \draw[vec,red] (0,0)--(2.2,0); \draw[vec,ForestGreen] (0,0)--(0,0.45);
+  \end{scope}
+  \node[lab,red,align=left,right] at (2.0,1.0){$\sqrt{\lambda_1(W_c)}\,\w_1$\\easy direction};
+  \node[lab,ForestGreen,align=right,left] at (-0.5,0.9){$\sqrt{\lambda_2(W_c)}\,\w_2$\\hard direction};
+  \draw[ForestGreen!60,thin] (-0.55,0.8)--(-0.2,0.4);
+  \fill (-1.6,1.7) circle (1.5pt) node[right,lab,fill=white,inner sep=1pt]{$\x_f$: needs energy $\x_f^TW_c^{-1}\x_f>1$};
+\end{tikzpicture}
+\caption{The states reachable with input energy $\sum\norm{\mathbf u_k}^2\le1$ form the ellipsoid $\{\x:\x^TW_c^{-1}\x\le1\}$. Its semi-axes are $\sqrt{\lambda_i(W_c)}$ along the eigenvectors $\w_i$ of $W_c$; energy $E$ scales it by $\sqrt E$ (inner ellipse: $E=1/4$). A thin ellipse means some directions are technically controllable but cost a lot of input; if an eigenvalue is $0$, that direction is uncontrollable. The observability Gramian gives the same picture for how much output energy each initial state produces.}
+\end{figure}}
+
+%--- R12: Lyapunov level sets
+\newcommand{\figLyap}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.15]
+  \axes{-1.5}{1.6}{-2.3}{2.4}
+  \foreach \c in {1,0.79,0.5} \draw[blue!60] (0,0) ellipse ({\c} and {2*\c});
+  \draw[red,thick] plot[domain=0:15,samples=400] ({exp(-0.2*\x)*cos(2*\x r)},{-2*exp(-0.2*\x)*sin(2*\x r)});
+  \fill[red] (1,0) circle (1.6pt) node[below right,lab]{$\x(0)$};
+  \node[lab,blue,right] at (0.9,1.8){$V(\x)=4x_1^2+x_2^2=c$};
+\end{tikzpicture}
+\caption{A Lyapunov function as a bowl. For $A=\begin{bmatrix}-0.2&1\\-4&-0.2\end{bmatrix}$, $V=\x^TP\x$ with $P=\diag(4,1)$ gives $\dot V=-1.6x_1^2-0.4x_2^2<0$. So every trajectory (red) crosses each level ellipse inward and never comes back out: it must reach $\0$. Solving $A^TP+PA=-Q$ produces such a $P$ for any stable $A$. Note the trajectory is not the gradient of $V$; it only needs to point inward.}
+\end{figure}}
+
+%--- R13: unit balls of norms
+\newcommand{\figNormBalls}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.4]
+  \axes{-1.5}{1.6}{-1.4}{1.5}
+  \draw[thick,ForestGreen] (1,1)--(-1,1)--(-1,-1)--(1,-1)--cycle;
+  \draw[thick,blue] (0,0) circle (1);
+  \draw[thick,red] (1,0)--(0,1)--(-1,0)--(0,-1)--cycle;
+  \node[lab,red,fill=white,inner sep=1pt] at (0,-0.45){$\norm\x_1\le1$};
+  \node[lab,blue,fill=white,inner sep=1pt] at (0.72,-0.9){$\norm\x_2\le1$};
+  \node[lab,ForestGreen,right] at (1.05,1.1){$\norm\x_\infty\le1$};
+\end{tikzpicture}
+\caption{Unit balls of the $1$-, $2$- and $\infty$-norms in $\R^2$. They are nested: $\norm\x_\infty\le\norm\x_2\le\norm\x_1$. The corners of the $1$-ball sit on the axes, which is why $\ell_1$ penalties (LASSO, sparse SINDy) produce coefficients that are exactly zero: an expanding least-squares ellipse usually first touches the diamond at a corner.}
+\end{figure}}
+
+%--- R16: Gershgorin discs
+\newcommand{\figGershgorin}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1]
+  \draw[axis] (-3.6,0)--(5.6,0) node[right,lab]{$\operatorname{Re}$}; \draw[axis] (0,-1.5)--(0,1.6) node[above,lab]{$\operatorname{Im}$};
+  \foreach \c/\r/\col in {4/1/red,-2/1/blue,1/0.5/ForestGreen} {
+    \fill[\col!15] (\c,0) circle (\r); \draw[\col,thick] (\c,0) circle (\r); \fill[\col] (\c,0) circle (1.3pt);}
+  \node[lab,red] at (4,-1.3){center $4$, radius $1+0$};
+  \node[lab,blue] at (-2,-1.3){center $-2$, radius $0.5+0.5$};
+  \node[lab,ForestGreen] at (1.2,0.8){center $1$, radius $0.3+0.2$};
+\end{tikzpicture}
+\caption{Gershgorin discs for $\begin{bmatrix}4&1&0\\0.5&-2&0.5\\0.3&0.2&1\end{bmatrix}$: center $a_{ii}$, radius the sum of the other $|a_{ij}|$ in row $i$. Every eigenvalue lies in the union, and since the three discs are disjoint, each holds exactly one. No disc contains $0$, so the matrix is invertible; one disc lies in the left half-plane and two in the right, so $\dot\x=A\x$ is unstable. All of this without computing anything.}
+\end{figure}}
+
+%--- R17: equality-constrained QP
+\newcommand{\figQP}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.3]
+  \axes{-0.6}{4.2}{-0.6}{3.3}
+  \foreach \c in {0.5,1.5,2.667,4.5} \draw[blue!60] (2,1.5) ellipse ({sqrt(\c)} and {sqrt(\c/2)});
+  \draw[blue,thick] (2,1.5) ellipse ({sqrt(2.667)} and {sqrt(1.3335)});
+  \fill[blue] (2,1.5) circle (1.4pt) node[above right,lab]{unconstrained min $-H^{-1}\mathbf g$};
+  \draw[thick,orange] (-0.5,2)--(2.1,-0.6) node[below right,lab]{$E\x=\mathbf f$};
+  \fill[red] (0.667,0.833) circle (1.8pt) node[above left,lab]{$\x^*$};
+  \draw[vec,red] (0.667,0.833)--(0.067,0.233) node[left,lab]{$\nabla f(\x^*)$};
+  \draw[vec,orange] (0.667,0.833)--(1.167,1.333) node[right,lab]{$E^T$};
+\end{tikzpicture}
+\caption{Equality-constrained QP: minimize $f=(x_1-2)^2+2(x_2-1.5)^2$ on the line $x_1+x_2=1.5$. The optimum is where a level ellipse just touches the line, so $\nabla f(\x^*)$ is perpendicular to the line, i.e.\ parallel to $E^T$: $\nabla f(\x^*)+E^T\boldsymbol\nu=\0$. That is the first block row of the KKT system. With inequality constraints (input limits in MPC), the active ones play the role of $E$.}
+\end{figure}}
+
+%--- R18: Eckart-Young singular value spectrum
+\newcommand{\figEY}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[xscale=0.7,yscale=0.9]
+  \draw[axis] (0,0)--(11,0) node[right,lab]{$k$}; \draw[axis] (0,0)--(0,6.6) node[above,lab]{$\sigma_k$};
+  \foreach \k/\s in {1/5,2/3.2,3/2.1,4/1.2} {\fill[blue!50] ({\k-0.35},0) rectangle ({\k+0.35},\s); \node[lab,below] at (\k,0){\k};}
+  \foreach \k/\s in {5/0.35,6/0.3,7/0.26,8/0.22,9/0.2,10/0.18} {\fill[gray!50] ({\k-0.35},0) rectangle ({\k+0.35},\s); \node[lab,below] at (\k,0){\k};}
+  \draw[red,dashed,thick] (4.5,-0.2)--(4.5,6.2) node[above,lab]{$r=4$};
+  \node[lab,blue,align=center] at (2.4,5.8){kept\\$X_r=\sum_{k\le r}\sigma_k\uu_k\vv_k^T$};
+  \node[lab,gray!60!black,align=center] at (7.7,1.6){discarded (noise floor)\\$\norm{X-X_r}_2=\sigma_5$\\$\norm{X-X_r}_F^2=\sum_{k>4}\sigma_k^2$};
+\end{tikzpicture}
+\caption{Choosing the rank. Signal singular values decay and then flatten onto a noise floor; truncating at the gap ($r=4$ here) keeps the structure and throws away mostly noise. Eckart--Young says no other rank-4 matrix is closer to $X$, in either norm. POD keeps $\uu_1,\dots,\uu_4$ as modes, and DMD fits its $4\times4$ $\tilde A$ in their span.}
+\end{figure}}
+
+%--- R19: Hankel structure
+\newcommand{\figHankel}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.85]
+  \foreach \i in {1,...,4} \foreach \j in {1,...,4} {
+    \pgfmathtruncatemacro{\n}{\i+\j-1}
+    \pgfmathsetmacro{\shade}{100-12*\n}
+    \fill[orange!\shade!blue!30] (\j-1,-\i+1) rectangle (\j,-\i);
+    \draw[white,thick] (\j-1,-\i+1) rectangle (\j,-\i);
+    \node[lab] at (\j-0.5,-\i+0.5){$h_{\n}$};}
+  \node[lab] at (2,0.45){$H$ (constant along anti-diagonals)};
+  \node[lab] at (5.0,-2){$=$};
+  \begin{scope}[xshift=5.9cm]
+    \draw[fill=blue!10] (0,0) rectangle (1.2,-4);
+    \foreach \r/\t in {1/C,2/CA,3/CA^2,4/CA^3} \node[lab] at (0.6,-\r+0.5){$\t$};
+    \node[lab] at (0.6,-4.4){$\mathcal O$};
+    \draw[fill=red!10] (1.5,0) rectangle (5.9,-1);
+    \foreach \c/\t in {1/B,2/AB,3/A^2B,4/A^3B} \node[lab] at (1.5+1.1*\c-0.55,-0.5){$\t$};
+    \node[lab] at (6.3,-0.5){$\mathcal C$};
+    \node[lab,align=left,right] at (1.5,-2.3){$h_{i+j-1}=(CA^{i-1})(A^{j-1}B)$\\$\rank H\le n$ (inner dimension)};
+  \end{scope}
+\end{tikzpicture}
+\caption{A Hankel matrix of Markov parameters factors as (observability matrix)(controllability matrix). The factorization passes through the $n$-dimensional state, so $\rank H$ reveals the state dimension, and the SVD of $H$ produces the two factors and hence $(A,B,C)$ (Ho--Kalman, ERA). Delay embeddings in Hankel DMD and HAVOK stack data in exactly this pattern.}
+\end{figure}}
+
+%--- R20: Householder reflection
+\newcommand{\figHouseholder}{%
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.1]
+  \axes{-0.6}{3.8}{-0.6}{2.9}
+  \draw[gray,dashed,thick] (-0.5,-0.24)--(3.6,1.73) node[right,lab]{mirror $\w^\perp$};
+  \draw[vec] (0,0)--(2,2.5) node[above,lab]{$\x$};
+  \draw[vec,blue] (0,0)--(3.2,0) node[below,lab]{$H\x=\norm\x\e_1$};
+  \draw[vec,red] (3.2,0)--(2,2.5) node[midway,right,lab]{$\x-\norm\x\e_1\ \propto\w$};
+  \draw[blue!40,dotted] (2,2.5) arc (51.3:0:3.2);
+\end{tikzpicture}
+\caption{A Householder reflection $H=I-2\w\w^T$ ($\norm\w=1$) mirrors space across the hyperplane $\w^\perp$. Choosing $\w$ along $\x-\norm\x\e_1$ sends $\x$ to $\norm\x\e_1$, zeroing every entry below the first. Applying one such reflection per column turns $A$ into $R$ in $A=QR$. Reflections are orthogonal, so they never amplify rounding errors; that is why Householder QR is backward stable.}
+\end{figure}}

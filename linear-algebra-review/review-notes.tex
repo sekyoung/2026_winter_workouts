@@ -3,6 +3,7 @@
 \usepackage{tocloft}\setlength{\cftsecnumwidth}{2.8em}\setlength{\cftsubsecnumwidth}{3.4em}
 \usepackage{tikz,float}
 \input{figures}
+\input{figures2}
 \pagestyle{fancy}\fancyhf{}\lhead{Linear algebra review notes}\rhead{Lay ch.\ 1--7 and beyond}\cfoot{\thepage}
 
 \begin{document}
@@ -48,6 +49,7 @@ So a defective eigenvalue produces terms $k\lambda^{k-1}$ (discrete) or $te^{\la
 \begin{remark}
 Jordan form is unstable numerically (an arbitrarily small perturbation makes eigenvalues distinct). Software uses the Schur form (R20) instead. Jordan form is a tool for \emph{understanding}, not computing.
 \end{remark}
+\figJordan
 \emph{Where it shows up}: repeated poles, the double integrator ($A=N$), deadbeat control ($A-BK$ nilpotent), why stability needs $|\lambda|<1$ strictly.
 
 \section{The matrix exponential and discretization}
@@ -76,6 +78,8 @@ Forward Euler, $A_d\approx I+hA$, is the first-order truncation and does not pre
 \begin{keybox}[Stability, continuous vs discrete]
 $\operatorname{Re}\lambda(A)<0$ for all eigenvalues $\iff$ $|\lambda(e^{Ah})|<1$ for all eigenvalues, because $|e^{\lambda h}|=e^{h\operatorname{Re}\lambda}$.
 \end{keybox}
+\figSZ
+\figEuler
 \emph{Where it shows up}: every simulator, MPC prediction model, neural ODE solver; Koopman operators $\mathcal K^t$ of linear systems are $e^{At}$.
 
 \section{Cayley--Hamilton and the minimal polynomial}
@@ -113,6 +117,7 @@ They solve the Lyapunov equations $AW_cA^T-W_c+BB^T=0$ and $A^TW_oA-W_o+C^TC=0$.
 The minimum input energy to reach $\x_f$ (in infinitely many steps from $\0$) is $\x_f^TW_c^{-1}\x_f$: eigenvectors of $W_c$ with small eigenvalues are hard to reach.
 Continuous analogs: $W_c=\int_0^\infty e^{At}BB^Te^{A^Tt}dt$, with $AW_c+W_cA^T+BB^T=0$.
 
+\figGramian
 \paragraph{Balanced truncation} (model reduction) finds coordinates where $W_c=W_o=\diag(\sigma_i)$ (the Hankel singular values) and drops states with small $\sigma_i$. Balanced POD and ERA are its data-driven versions.
 
 \emph{Where it shows up}: whether MPC can steer the state at all, observer and Kalman filter design, model reduction, and identifiability (an unobservable state cannot be identified from outputs).
@@ -135,11 +140,13 @@ $A$ is stable ($\operatorname{Re}\lambda<0$) iff for some (equivalently every) $
 \end{theorem}
 Discrete version: $A$ is Schur stable ($|\lambda|<1$) iff $A^TPA-P=-Q$ has $P\succ0$; $V(\x_{k+1})-V(\x_k)=-\x_k^TQ\x_k$.
 
+\figLyap
 \emph{Where it shows up}: Gramians, stability certificates, terminal costs in MPC, vectorizing least-squares problems for $A$ in $X'\approx AX$ (it becomes $(X^T\otimes I)\vecop A\approx\vecop X'$).
 
 \section{Norms and conditioning}
 \paragraph{Vector norms.} $\norm\x_1=\sum|x_i|$, $\norm\x_2=\sqrt{\x^T\x}$, $\norm\x_\infty=\max|x_i|$. All norms on $\R^n$ are equivalent (within constant factors).
 
+\figNormBalls
 \paragraph{Induced matrix norms.} $\norm A=\max_{\x\neq\0}\norm{A\x}/\norm\x$. Then $\norm{AB}\le\norm A\norm B$ and:
 \[\norm A_1=\max_j\sum_i|a_{ij}|,\qquad\norm A_\infty=\max_i\sum_j|a_{ij}|,\qquad\norm A_2=\sigma_1(A).\]
 The \textbf{Frobenius norm} $\norm A_F=\sqrt{\sum a_{ij}^2}=\sqrt{\tr A^TA}=\sqrt{\sum\sigma_i^2}$ is not induced but is submultiplicative. The nuclear norm $\norm A_*=\sum\sigma_i$ is the convex surrogate for rank.
@@ -202,6 +209,7 @@ For non-symmetric $A$ even eigenvalues can be very sensitive (Bauer--Fike: $|\de
 \begin{theorem}[Gershgorin]
 Every eigenvalue of $A$ lies in some disc $\{z:|z-a_{ii}|\le\sum_{j\neq i}|a_{ij}|\}$. A union of $k$ discs disjoint from the rest contains exactly $k$ eigenvalues.
 \end{theorem}
+\figGershgorin
 \emph{Where it shows up}: robustness of identified models to noise, choosing the truncation rank by spectral gaps, quick stability checks (diagonal dominance), PCA stability.
 
 \section{Matrix calculus and quadratic programs}
@@ -223,6 +231,7 @@ The Hessian of $\tfrac12\x^TH\x+\mathbf g^T\x$ is $H$ (for symmetric $H$). It is
 \[\begin{bmatrix}H&E^T\\E&0\end{bmatrix}\begin{bmatrix}\x\\\boldsymbol\nu\end{bmatrix}=\begin{bmatrix}-\mathbf g\\\mathbf f\end{bmatrix}.\]
 It is invertible if $H\succ0$ on $\Nul E$ and $E$ has full row rank. Inequality constraints (input limits in MPC) add complementarity conditions and are handled by active-set or interior-point methods.
 
+\figQP
 \paragraph{Condensed MPC.} With horizon $N$, $\mathbf X=(\x_1..\x_N)=\mathcal A\x_0+\mathcal BU$, where
 $\mathcal A=\begin{bmatrix}A\\A^2\\\vdots\\A^N\end{bmatrix}$ and $\mathcal B$ is block lower triangular with $(i,j)$ block $A^{i-j}B$ for $i\ge j$.
 The cost $\mathbf X^T\bar Q\mathbf X+U^T\bar RU$ becomes a QP in $U$ with $H=\mathcal B^T\bar Q\mathcal B+\bar R\succ0$ and $\mathbf g=\mathcal B^T\bar Q\mathcal A\x_0$, so without constraints $U^*=-H^{-1}\mathbf g$ is linear in $\x_0$.
@@ -238,6 +247,7 @@ Let $A=\sum_i\sigma_i\uu_i\vv_i^T$ and $A_k=\sum_{i\le k}\sigma_i\uu_i\vv_i^T$. 
 
 \paragraph{POD (proper orthogonal decomposition).} For a snapshot matrix $X$ (each column a state), the first $r$ left singular vectors give the $r$-dimensional subspace that best captures the snapshots in the least-squares sense. The ``energy'' kept is $\sum_{i\le r}\sigma_i^2/\sum\sigma_i^2$. Galerkin projection of the dynamics onto that subspace gives a reduced-order model.
 
+\figEY
 \paragraph{Choosing $r$.} Look for a gap in the singular values, or use an energy threshold, or the optimal hard threshold of Gavish--Donoho ($\tau\approx2.858\,\sigma_{\text{median}}$ for square matrices with unknown noise).
 
 \paragraph{DMD in one paragraph.} Fit $X'\approx AX$ in the rank-$r$ POD subspace: $X\approx U_r\Sigma_rV_r^T$, $\tilde A=U_r^TX'V_r\Sigma_r^{-1}$, eigen-decompose $\tilde AW=W\Lambda$, modes $\Phi=X'V_r\Sigma_r^{-1}W$. Then $\x_k\approx\Phi\Lambda^k\mathbf b$, and continuous-time eigenvalues are $\omega=\log\lambda/\Delta t$.
@@ -247,6 +257,7 @@ For $\x_{k+1}=A\x_k+B\mathbf u_k$, $\y_k=C\x_k+D\mathbf u_k$, the impulse respon
 \[H=\begin{bmatrix}h_1&h_2&\cdots&h_q\\h_2&h_3&\cdots&h_{q+1}\\\vdots&&&\vdots\\h_p&h_{p+1}&\cdots&h_{p+q-1}\end{bmatrix}=\mathcal O_p\,\mathcal C_q.\]
 So $\rank H\le n$, with equality for $p,q\ge n$ iff the system is controllable and observable (minimal).
 
+\figHankel
 \paragraph{Ho--Kalman / ERA.} Take the SVD $H=U_n\Sigma_nV_n^T$ (truncated at rank $n$). Set $\mathcal O=U_n\Sigma_n^{1/2}$, $\mathcal C=\Sigma_n^{1/2}V_n^T$. Read $C$ from the first block row of $\mathcal O$, $B$ from the first block column of $\mathcal C$, and get $A$ from the shifted Hankel matrix $H^{\uparrow}=\mathcal OA\,\mathcal C$:
 $A=\Sigma_n^{-1/2}U_n^TH^{\uparrow}V_n\Sigma_n^{-1/2}$.
 With noisy data $H$ is full rank, and the singular value gap picks $n$. This is the root of subspace identification (N4SID, MOESP) and is closely related to DMD with time-delay embeddings (Hankel DMD, HAVOK).
@@ -263,6 +274,7 @@ With noisy data $H$ is full rank, and the singular value gap picks $n$. This is 
 \item Never form $A^{-1}$ to solve $A\x=\bb$; factor and substitute.
 \end{itemize}
 
+\figHouseholder
 \section{Generalized eigenproblems and the Riccati equation}
 \paragraph{Generalized eigenproblem.} $K\vv=\lambda M\vv$ with $K$ symmetric and $M\succ0$. With $M=LL^T$, set $\w=L^T\vv$: $L^{-1}KL^{-T}\w=\lambda\w$, a symmetric problem. Hence real eigenvalues and $M$-orthogonal eigenvectors ($\vv_i^TM\vv_j=0$). Used for vibration modes ($M\ddot\x+K\x=0$), Fisher discriminant analysis, and canonical correlation.
 
