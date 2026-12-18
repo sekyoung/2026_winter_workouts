@@ -1,0 +1,60 @@
+% Shared preamble for the linear algebra review documents.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\hypersetup{colorlinks=true,linkcolor=NavyBlue,urlcolor=NavyBlue}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\Col}{\operatorname{Col}}
+\newcommand{\Row}{\operatorname{Row}}
+\newcommand{\Nul}{\operatorname{Nul}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\vecop}{\operatorname{vec}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\x}{\mathbf{x}}
+\newcommand{\y}{\mathbf{y}}
+\newcommand{\bb}{\mathbf{b}}
+\newcommand{\uu}{\mathbf{u}}
+\newcommand{\vv}{\mathbf{v}}
+\newcommand{\w}{\mathbf{w}}
+\newcommand{\e}{\mathbf{e}}
+\newcommand{\0}{\mathbf{0}}
+
+% Tags on problems
+\newcommand{\core}{\textcolor{NavyBlue}{\textsf{[core]}}}
+\newcommand{\ctrl}{\textcolor{BrickRed}{\textsf{[control]}}}
+\newcommand{\sysid}{\textcolor{ForestGreen}{\textsf{[sys-id]}}}
+\newcommand{\prf}{\textcolor{Plum}{\textsf{[proof]}}}
+\newcommand{\num}{\textcolor{Bittersweet}{\textsf{[numeric]}}}
+
+\newcounter{prob}[section]
+\renewcommand{\theprob}{\thesection.\arabic{prob}}
+\newenvironment{problem}[1][]{\refstepcounter{prob}\par\medskip\noindent\textbf{Problem \theprob}\ #1\quad}{\par}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\tcbset{keybox/.style={colback=NavyBlue!4,colframe=NavyBlue!60,boxrule=0.5pt,arc=2pt,left=4pt,right=4pt,top=3pt,bottom=3pt}}
+\newenvironment{keybox}[1][]{\begin{tcolorbox}[keybox,title={#1}]}{\end{tcolorbox}}

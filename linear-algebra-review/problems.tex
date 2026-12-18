@@ -1,0 +1,530 @@
+\input{preamble}
+\pagestyle{fancy}\fancyhf{}\lhead{Linear algebra review: problem sheets}\rhead{Lay ch.\ 1--7 and beyond}\cfoot{\thepage}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Linear Algebra Review: Problem Sheets}\\[4pt]
+{\large Lay, \emph{Linear Algebra and Its Applications}, ch.\ 1--7, aimed at control, system identification and physical AI}\\[4pt]
+Winter 2026--27
+\end{center}
+
+\section*{How to use these sheets}
+Sheets 1--7 follow Lay's chapters. Sheet 8 covers material Lay ch.\ 1--7 does not (or only touches); the companion
+\texttt{review-notes.pdf} explains everything Sheet 8 needs. No solutions are included: write your answers up and send
+them in for correction.
+
+Tags: \core\ the concept itself; \ctrl\ how it shows up in control and MPC; \sysid\ how it shows up in system identification
+(SINDy, DMD, Koopman, regression); \prf\ write a proof; \num\ compute by hand (a calculator for arithmetic is fine).
+
+Notation follows Lay: $\Col A$, $\Nul A$, $\Row A$, $\rank A$; $\x_k$ is the state at step $k$, $\dot\x$ is $d\x/dt$.
+
+\tableofcontents
+\newpage
+
+%=====================================================================
+\section{Linear equations (Lay ch.\ 1)}
+
+\begin{problem}[\core\num]
+For which $h,k$ does the system with augmented matrix
+\[\begin{bmatrix}1&2&-1&3\\2&5&1&8\\3&7&h&k\end{bmatrix}\]
+have (a) no solution, (b) a unique solution, (c) infinitely many solutions? Justify with the echelon form.
+\end{problem}
+
+\begin{problem}[\core\num]
+Let $A=\begin{bmatrix}1&2&0&3\\2&4&1&8\\-1&-2&1&-1\end{bmatrix}$ and $\bb=\begin{bmatrix}1\\3\\0\end{bmatrix}$.
+\begin{enumerate}[label=(\alph*)]
+\item Write the solution set of $A\x=\0$ in parametric vector form.
+\item Write the solution set of $A\x=\bb$ in parametric vector form and describe it geometrically as a translate of (a).
+\item Which variables are pivot variables and which are free? How many free variables, and why does that number not depend on $\bb$ (when the system is consistent)?
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[\core\num]
+Let $A=\begin{bmatrix}1&-2&-1\\-2&5&4\\3&-7&-5\end{bmatrix}$. Find the condition on $b_1,b_2,b_3$ for $A\x=\bb$ to be consistent.
+Describe $\Span\{\mathbf a_1,\mathbf a_2,\mathbf a_3\}$ geometrically. Do the columns of $A$ span $\R^3$?
+\end{problem}
+
+\begin{problem}[\core\num]
+For which $h$ are $\vv_1=(1,-1,4)$, $\vv_2=(3,-5,7)$, $\vv_3=(-1,5,h)$ linearly dependent? For that $h$, find an explicit dependence relation.
+\end{problem}
+
+\begin{problem}[\core]
+Let $T:\R^2\to\R^2$ first rotate by $\pi/3$ counterclockwise and then reflect across the line $x_2=x_1$.
+Find the standard matrix of $T$. Is $T$ one-to-one? Onto? Is $T$ itself a rotation or a reflection? (Hint: compute the determinant later in Sheet 3, or look at what $T$ does to a basis.)
+\end{problem}
+
+\begin{problem}[\prf]
+Let $A$ be $m\times n$ and $T(\x)=A\x$. Prove: (a) if $m<n$ then $T$ is not one-to-one; (b) if $m>n$ then $T$ is not onto.
+\end{problem}
+
+\begin{problem}[\prf]
+Prove that $A\x=\bb$ has at most one solution for every $\bb$ if and only if $A\x=\0$ has only the trivial solution.
+\end{problem}
+
+\begin{problem}[\prf]
+Suppose $\{\vv_1,\vv_2,\vv_3\}$ is linearly independent and $\w\notin\Span\{\vv_1,\vv_2,\vv_3\}$. Prove that $\{\vv_1,\vv_2,\vv_3,\w\}$ is linearly independent.
+\end{problem}
+
+\begin{problem}[\ctrl\num]
+A discrete-time linear system is $\x_{k+1}=A\x_k+B u_k$ with $\x_0=\0$.
+\begin{enumerate}[label=(\alph*)]
+\item Show that $\x_n=\begin{bmatrix}B & AB & \cdots & A^{n-1}B\end{bmatrix}\begin{bmatrix}u_{n-1}\\ \vdots\\ u_0\end{bmatrix}$.
+So the set of states reachable in $n$ steps is a column space. Which one?
+\item Take $A=\begin{bmatrix}0&1\\0&0\end{bmatrix}$, $B=\begin{bmatrix}0\\1\end{bmatrix}$. Find $u_0,u_1$ that give $\x_2=(3,-1)$.
+\item Now take $B=\begin{bmatrix}1\\0\end{bmatrix}$ with the same $A$. Show that $(3,-1)$ cannot be reached in any number of steps. What is the reachable set?
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[\sysid\num]
+A scalar system obeys $x_{k+1}=a x_k+b u_k$ with unknown $a,b$. You measure
+$x_0=1,\ u_0=1,\ x_1=3,\ u_1=2,\ x_2=8$.
+\begin{enumerate}[label=(\alph*)]
+\item Write the two equations for $(a,b)$ as a linear system $\Phi\theta=\y$ and solve it.
+\item A third sample arrives: $u_2=-1$, $x_3=14$. Add the row. Is the $3\times2$ system consistent? What does that tell you about the data? (Sheet 6 returns to this.)
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[\core]
+True or false, with a reason or counterexample: (a) If $A\x=\bb$ is consistent for some $\bb$, it is consistent for all $\bb$. (b) A set of 4 vectors in $\R^3$ is always dependent. (c) If $\x_p$ solves $A\x=\bb$ and $\x_h$ solves $A\x=\0$, then $\x_p+\x_h$ solves $A\x=\bb$. (d) The columns of a $5\times3$ matrix can span $\R^5$.
+\end{problem}
+
+%=====================================================================
+\section{Matrix algebra (Lay ch.\ 2)}
+
+\begin{problem}[\core\prf]
+(a) Find $2\times2$ matrices with $AB\ne BA$, and with $AB=0$ but $A\ne0$, $B\ne0$.
+(b) Prove $(AB)^T=B^TA^T$ and $(AB)^{-1}=B^{-1}A^{-1}$.
+(c) Prove the column--row expansion $AB=\sum_{k}\operatorname{col}_k(A)\operatorname{row}_k(B)$ (a sum of rank-one matrices). This is the identity behind the SVD and low-rank approximation.
+\end{problem}
+
+\begin{problem}[\core\num]
+Find the inverse of $A=\begin{bmatrix}1&0&-2\\-3&1&4\\2&-3&4\end{bmatrix}$ by row reducing $[A\ I]$. Check $\det A$ against your work.
+\end{problem}
+
+\begin{problem}[\core\num]
+Let $A=\begin{bmatrix}2&4&-1\\-4&-5&3\\2&-5&-2\end{bmatrix}$.
+\begin{enumerate}[label=(\alph*)]
+\item Find an LU factorization $A=LU$ ($L$ unit lower triangular).
+\item Use it to solve $A\x=(5,-6,-5)$ by forward and back substitution.
+\item Count operations: why is LU better than computing $A^{-1}$ when you must solve $A\x=\bb$ for many $\bb$ (as in an MPC solver at every time step)?
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[\core\num]
+For $A$ from Problem 1.2, find bases for $\Col A$, $\Nul A$, and $\Row A$. State $\rank A$ and $\dim\Nul A$ and check the Rank Theorem.
+\end{problem}
+
+\begin{problem}[\prf]
+Prove that for square $A,B$: if $AB=I$ then $BA=I$. (Use the Invertible Matrix Theorem: show $B\x=\0\Rightarrow\x=\0$ first.)
+\end{problem}
+
+\begin{problem}[\core\prf]
+Let $M=\begin{bmatrix}A&B\\0&D\end{bmatrix}$ with $A$ ($p\times p$) and $D$ ($q\times q$) invertible.
+(a) Find $M^{-1}$ in block form.
+(b) Now let $M=\begin{bmatrix}A&B\\C&D\end{bmatrix}$ with $A$ invertible. Find block matrices so that
+\[\begin{bmatrix}I&0\\-CA^{-1}&I\end{bmatrix}\begin{bmatrix}A&B\\C&D\end{bmatrix}\begin{bmatrix}I&-A^{-1}B\\0&I\end{bmatrix}=\begin{bmatrix}A&0\\0&S\end{bmatrix}.\]
+Identify $S$ (the \emph{Schur complement}) and conclude: $M$ is invertible iff $S$ is.
+\end{problem}
+
+\begin{problem}[\prf]
+(a) Prove $\rank(AB)\le\min(\rank A,\rank B)$.
+(b) Prove $\Nul(A^TA)=\Nul A$ and conclude $\rank(A^TA)=\rank A$. (Hint: if $A^TA\x=\0$, look at $\x^TA^TA\x$.) This is why the normal equations of least squares have a unique solution exactly when $A$ has independent columns.
+\end{problem}
+
+\begin{problem}[\prf]
+(a) If $A^3=0$, show $I-A$ is invertible with $(I-A)^{-1}=I+A+A^2$.
+(b) If $A^k\to0$ as $k\to\infty$, show $(I-A)^{-1}=\sum_{k\ge0}A^k$. (Lay uses this for the Leontief model; in control it gives the steady state of $\x_{k+1}=A\x_k+\bb$.)
+\end{problem}
+
+\begin{problem}[\ctrl\num]
+A continuous-time state-space model is $\dot\x=A\x+Bu$, $y=C\x+Du$. Taking Laplace transforms with $\x(0)=\0$ gives the transfer function $G(s)=C(sI-A)^{-1}B+D$.
+For $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$, $B=\begin{bmatrix}0\\1\end{bmatrix}$, $C=\begin{bmatrix}1&0\end{bmatrix}$, $D=0$, compute $G(s)$ using the $2\times2$ inverse formula. What are its poles, and how are they related to $A$?
+\end{problem}
+
+\begin{problem}[\sysid\num]
+A 2-state linear system $\x_{k+1}=A\x_k$ (unknown $A$) is observed from $\x_0=(0,1)$:
+\[\x_1=(1,\,0.8),\qquad \x_2=(1.3,\,0.64).\]
+\begin{enumerate}[label=(\alph*)]
+\item Form $X=[\x_0\ \x_1]$ and $X'=[\x_1\ \x_2]$. Explain why $X'=AX$ and recover $A=X'X^{-1}$.
+\item Suppose instead you started at $\x_0=(1,0)$ and observed $\x_1=(0.5,0)$, $\x_2=(0.25,0)$. Show $X$ is singular, so $A$ cannot be identified. What property of $(1,0)$ caused this? (This is the idea of \emph{persistent excitation}.)
+\end{enumerate}
+\end{problem}
+
+%=====================================================================
+\section{Determinants (Lay ch.\ 3)}
+
+\begin{problem}[\core\num]
+Compute $\det\begin{bmatrix}1&-2&5&2\\0&0&3&0\\2&-6&-7&5\\5&0&4&4\end{bmatrix}$ by cofactor expansion along the best row or column.
+\end{problem}
+
+\begin{problem}[\core]
+Let $A$ be $n\times n$ with $\det A=3$. Find $\det(2A)$, $\det(A^{-1})$, $\det(A^T)$, $\det(A^4)$, $\det(P^{-1}AP)$. Which row operations change the determinant, and how?
+\end{problem}
+
+\begin{problem}[\prf]
+Using $\det(AB)=\det A\det B$, prove: (a) $A$ is invertible iff $\det A\ne0$ implies $\det(A^{-1})=1/\det A$; (b) similar matrices have equal determinants; (c) if $Q^TQ=I$ then $\det Q=\pm1$.
+\end{problem}
+
+\begin{problem}[\sysid\prf]
+Show $\det\begin{bmatrix}1&a&a^2\\1&b&b^2\\1&c&c^2\end{bmatrix}=(b-a)(c-a)(c-b)$.
+Conclude that through 3 points with distinct $x$-values there is exactly one quadratic. What does this say about fitting a polynomial library to data sampled at repeated $x$ values?
+\end{problem}
+
+\begin{problem}[\ctrl\num]
+Use Cramer's rule to solve $(sI-A)\x=\bb$ for $x_1$ as a function of $s$, where $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$, $\bb=(0,1)$. Compare with $G(s)$ in Problem 2.9.
+\end{problem}
+
+\begin{problem}[\core]
+Find the area of the parallelogram spanned by $(3,1)$ and $(1,4)$, and the area of its image under $T(\x)=\begin{bmatrix}2&1\\0&-1\end{bmatrix}\x$. What does the sign of $\det$ mean geometrically? Find $\det$ of the map in Problem 1.5.
+\end{problem}
+
+\begin{problem}[\ctrl\prf]
+(a) Show $\det\begin{bmatrix}A&B\\0&D\end{bmatrix}=\det A\det D$ for square blocks $A,D$.
+(b) Using Problem 2.6(b), show $\det\begin{bmatrix}A&B\\C&D\end{bmatrix}=\det A\,\det(D-CA^{-1}B)$.
+(c) Deduce the \emph{matrix determinant lemma} $\det(I+\uu\vv^T)=1+\vv^T\uu$. (Take the block matrix $\begin{bmatrix}1&-\vv^T\\ \uu&I\end{bmatrix}$ and expand it two ways.)
+\end{problem}
+
+\begin{problem}[\ctrl]
+Show the companion matrix $A=\begin{bmatrix}0&1&0\\0&0&1\\-a_0&-a_1&-a_2\end{bmatrix}$ has $\det(\lambda I-A)=\lambda^3+a_2\lambda^2+a_1\lambda+a_0$.
+Why does this mean any monic polynomial is the characteristic polynomial of some matrix? How does this connect a scalar ODE $y'''+a_2y''+a_1y'+a_0y=u$ to state space?
+\end{problem}
+
+%=====================================================================
+\section{Vector spaces (Lay ch.\ 4)}
+
+\begin{problem}[\core]
+Which are subspaces? Prove or give a counterexample.
+(a) $\{p\in\mathbb P_3: p(1)=0\}$. (b) The $2\times2$ symmetric matrices. (c) $\{\x\in\R^2: x_1x_2\ge0\}$. (d) $\{f\in C[0,1]: f(0)=1\}$. (e) The solutions of $y''+y=0$.
+\end{problem}
+
+\begin{problem}[\core\num]
+Find a basis and the dimension of $W=\{p\in\mathbb P_3:\ p(1)=0,\ p'(1)=0\}$.
+\end{problem}
+
+\begin{problem}[\core\num]
+Let $\mathcal B=\{1,\ 1+t,\ 1+t+t^2\}$, a basis of $\mathbb P_2$. Find $[3-2t+t^2]_{\mathcal B}$ and the change-of-coordinates matrix $P_{\mathcal B}$ from $\mathcal B$ to the standard basis $\{1,t,t^2\}$.
+\end{problem}
+
+\begin{problem}[\core\num]
+In $\R^2$ let $\mathcal B=\{(1,1),(1,-1)\}$ and $\mathcal C=\{(1,0),(1,2)\}$. Find $\underset{\mathcal C\leftarrow\mathcal B}{P}$ and $\underset{\mathcal B\leftarrow\mathcal C}{P}$, and check they are inverses. Use one of them to convert $[\x]_{\mathcal B}=(2,3)$ to $\mathcal C$-coordinates.
+\end{problem}
+
+\begin{problem}[\core\num]
+Let $T:\mathbb P_2\to\R^2$, $T(p)=(p(0),p(1))$. Show $T$ is linear, find a basis for its kernel, and decide whether it is onto. Check rank--nullity.
+\end{problem}
+
+\begin{problem}[\core\num]
+Let $D:\mathbb P_3\to\mathbb P_3$ be differentiation. Find its matrix in the basis $\{1,t,t^2,t^3\}$. Compute $D^4$. Find all eigenvalues and eigenvectors of $D$. Is $D$ diagonalizable?
+\end{problem}
+
+\begin{problem}[\prf]
+(a) Prove that if $\dim V=n$, any $n$ linearly independent vectors in $V$ form a basis.
+(b) Prove that row operations do not change $\Row A$, but they can change $\Col A$; give an example of the second.
+\end{problem}
+
+\begin{problem}[\ctrl\num]
+Consider $y_{k+3}-2y_{k+2}-y_{k+1}+2y_k=0$.
+\begin{enumerate}[label=(\alph*)]
+\item Show the solution set is a vector space and find its dimension.
+\item Find a basis of the form $r^k$.
+\item With $\x_k=(y_k,y_{k+1},y_{k+2})$, write the recurrence as $\x_{k+1}=A\x_k$. Compare $A$ with the companion matrix of Problem 3.8.
+\item Is the zero solution stable (do all solutions go to 0)? Why not?
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[\sysid]
+SINDy models $\dot x=\Theta(x)\,\xi$, where the columns of $\Theta$ are candidate functions (a ``library'') evaluated on data.
+\begin{enumerate}[label=(\alph*)]
+\item Show $\{1,\ t,\ t^2,\ \sin t,\ \cos t\}$ is linearly independent in $C(\R)$. (Hint: evaluate a dependence relation at well-chosen points, or differentiate.)
+\item Show $\{1,\ \sin^2 t,\ \cos^2 t\}$ is dependent. If your library contains all three, why can the regression coefficients not be unique?
+\item Give a condition on the sample points $t_1,\dots,t_m$ under which the $m\times5$ matrix $\Theta$ from (a) has independent columns.
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[\core\num]
+A Markov chain has transition matrix $P=\begin{bmatrix}0.9&0.2\\0.1&0.8\end{bmatrix}$. Find the steady-state vector $\mathbf q$ and explain why $P^k\x_0\to\mathbf q$ for every probability vector $\x_0$ (you may use eigenvalues from Sheet 5).
+\end{problem}
+
+%=====================================================================
+\section{Eigenvalues and eigenvectors (Lay ch.\ 5)}
+
+\begin{problem}[\core\num]
+Let $A=\begin{bmatrix}4&1\\2&3\end{bmatrix}$. Find the eigenvalues and eigenvectors, write $A=PDP^{-1}$, and give a closed form for $A^k$. What is $\lim_{k\to\infty}A^k/5^k$?
+\end{problem}
+
+\begin{problem}[\core\num]
+Let $A=\begin{bmatrix}5&0&-3\\3&2&-3\\6&0&-4\end{bmatrix}$ and $B=\begin{bmatrix}6&1&-4\\3&2&-3\\7&1&-5\end{bmatrix}$.
+\begin{enumerate}[label=(\alph*)]
+\item Show $A$ and $B$ have the same characteristic polynomial.
+\item Diagonalize $A$ if possible. Diagonalize $B$ if possible.
+\item Explain the difference using algebraic versus geometric multiplicity. Are $A$ and $B$ similar?
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[\core\num]
+Let $A=\begin{bmatrix}1&-2\\1&3\end{bmatrix}$. Find the complex eigenvalues and an eigenvector. Find $P$ with $A=PCP^{-1}$, $C=\begin{bmatrix}a&-b\\b&a\end{bmatrix}$. Write $C$ as a scaling times a rotation, and describe the trajectories of $\x_{k+1}=A\x_k$.
+\end{problem}
+
+\begin{problem}[\core\num]
+Let $A=\begin{bmatrix}0.85&0.35\\0.35&0.85\end{bmatrix}$ and $\x_{k+1}=A\x_k$.
+Find the eigen decomposition and the general solution. Classify the origin (attractor, repeller, saddle). For which $\x_0$ does $\x_k\to\0$? Sketch a few trajectories.
+\end{problem}
+
+\begin{problem}[\core\num]
+Solve $\dot\x=A\x$ with $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$ and $\x(0)=(1,0)$ by diagonalizing $A$. Is the origin stable? Relate the eigenvalues to the poles in Problem 2.9.
+\end{problem}
+
+\begin{problem}[\prf]
+Prove that eigenvectors for distinct eigenvalues are linearly independent. Conclude that an $n\times n$ matrix with $n$ distinct eigenvalues is diagonalizable.
+\end{problem}
+
+\begin{problem}[\prf]
+(a) Prove similar matrices have the same characteristic polynomial.
+(b) Prove $\tr A=\sum_i\lambda_i$ and $\det A=\prod_i\lambda_i$ (with algebraic multiplicity). (Hint: compare coefficients of $\det(\lambda I-A)=\prod(\lambda-\lambda_i)$.)
+(c) If $A\vv=\lambda\vv$, show $A^k\vv=\lambda^k\vv$, $A^{-1}\vv=\lambda^{-1}\vv$ (when $A$ is invertible), and $p(A)\vv=p(\lambda)\vv$ for any polynomial $p$.
+\end{problem}
+
+\begin{problem}[\ctrl\num]
+(a) For diagonalizable $A$, use $\x_k=\sum c_i\lambda_i^k\vv_i$ to show $\x_{k+1}=A\x_k$ has $\x_k\to\0$ for all $\x_0$ iff every $|\lambda_i|<1$. State the continuous-time analog for $\dot\x=A\x$.
+(b) For the damped oscillator $A=\begin{bmatrix}0&1\\-k&-c\end{bmatrix}$, find the region of $(k,c)$ for which $\dot\x=A\x$ is asymptotically stable.
+(c) Forward Euler with step $h$ gives $\x_{k+1}=(I+hA)\x_k$. For $k=1$, $c=0$ (undamped), find the eigenvalues of $I+hA$ and show the discrete system is unstable for every $h>0$. What does this say about simulating (or training a neural ODE on) oscillatory systems with Euler?
+\end{problem}
+
+\begin{problem}[\ctrl\num]
+Let $\x_{k+1}=A\x_k+Bu_k$ with $A=\begin{bmatrix}1&1\\0&1\end{bmatrix}$ (a discretized double integrator), $B=\begin{bmatrix}0\\1\end{bmatrix}$, and state feedback $u_k=-K\x_k$, $K=[k_1\ k_2]$.
+Find the characteristic polynomial of $A-BK$. Choose $K$ so both closed-loop eigenvalues are $0$ (deadbeat control), and verify $(A-BK)^2=0$. What does that mean for $\x_2$?
+\end{problem}
+
+\begin{problem}[\core\num]
+Run 4 steps of the power method on $A=\begin{bmatrix}4&1\\2&3\end{bmatrix}$ from $\x_0=(1,0)$, scaling each step. Track the ratio estimate and the Rayleigh quotient $\x^TA\x/\x^T\x$. Which converges faster here, and what controls the rate?
+\end{problem}
+
+\begin{problem}[\sysid\num]
+(a) A scalar signal is $y_k=1,3,7,15,31,\dots$ Assume $y_{k+2}=a\,y_{k+1}+b\,y_k$. Find $a,b$ from the first four values, find the roots of $r^2-ar-b$, and write $y_k$ in closed form. (This is what DMD and Prony's method do with many more channels.)
+(b) \emph{Koopman}: consider $\dot x_1=\mu x_1$, $\dot x_2=\lambda(x_2-x_1^2)$. With $\y=(x_1,x_2,x_1^2)$, show $\dot\y=K\y$ for a constant $3\times3$ matrix $K$. Find $K$ and its eigenvalues. Why is this remarkable for a nonlinear system?
+\end{problem}
+
+%=====================================================================
+\section{Orthogonality and least squares (Lay ch.\ 6)}
+
+\begin{problem}[\prf]
+Prove $(\Row A)^\perp=\Nul A$ and $(\Col A)^\perp=\Nul A^T$. Draw the four fundamental subspaces of an $m\times n$ matrix with their dimensions.
+\end{problem}
+
+\begin{problem}[\core\num]
+Let $\uu_1=(1,1,1,1)$, $\uu_2=(1,-1,1,-1)$, $W=\Span\{\uu_1,\uu_2\}$ and $\y=(3,1,5,1)$.
+Find $\proj_W\y$, the distance from $\y$ to $W$, and a basis for $W^\perp$. Write the projection matrix onto $W$.
+\end{problem}
+
+\begin{problem}[\core\num]
+Apply Gram--Schmidt to the columns of $A=\begin{bmatrix}1&3&4\\1&1&0\\1&3&2\\1&1&2\end{bmatrix}$ and write $A=QR$.
+\end{problem}
+
+\begin{problem}[\core\num]
+Fit $y=\beta_0+\beta_1x$ to the data $(0,1),(1,1),(2,2),(3,2)$ by least squares. Give the design matrix, the normal equations, $\hat\beta$, the residual vector, and check the residual is orthogonal to $\Col X$.
+\end{problem}
+
+\begin{problem}[\core\num]
+Use the QR factorization from Problem 6.3 to find the least-squares solution of $A\x=\bb$, $\bb=(1,2,3,4)$, by solving $R\hat\x=Q^T\bb$. Why is this numerically better than forming $A^TA$? (Hint: compare condition numbers in Sheet 8.)
+\end{problem}
+
+\begin{problem}[\prf]
+(a) Derive the normal equations $A^TA\hat\x=A^T\bb$ from the orthogonality of the residual.
+(b) If $A$ has independent columns, show $P=A(A^TA)^{-1}A^T$ satisfies $P^2=P$, $P^T=P$, and $P\bb=\proj_{\Col A}\bb$. What is $I-P$?
+\end{problem}
+
+\begin{problem}[\sysid\num]
+Return to Problem 1.10. With all three rows (data $x=(1,3,8,14)$, $u=(1,2,-1)$), find the least-squares estimate of $(a,b)$. Compare with the exact answer from the first two rows. What is the residual?
+\end{problem}
+
+\begin{problem}[\sysid\num]
+You suspect $\dot x=\xi_1x+\xi_2x^2$. Measured pairs $(x,\dot x)$ are
+$(1,0)$, $(2,-2)$, $(-1,-2)$, $(0.5,0.25)$.
+Build $\Theta=[x\ \ x^2]$, solve the normal equations for $\xi$, and identify the ODE. Then perturb the last measurement to $\dot x=0.35$ and re-solve. (This is SINDy without the sparsity step.)
+\end{problem}
+
+\begin{problem}[\prf]
+(a) Weighted least squares: minimize $(A\x-\bb)^TW(A\x-\bb)$ with $W$ symmetric positive definite. Derive $A^TWA\hat\x=A^TW\bb$.
+(b) Ridge regression: minimize $\norm{A\x-\bb}^2+\lambda\norm{\x}^2$, $\lambda>0$. Derive $(A^TA+\lambda I)\hat\x=A^T\bb$ and prove $A^TA+\lambda I$ is always invertible, even when $A$ has dependent columns.
+\end{problem}
+
+\begin{problem}[\core\num]
+On $\mathbb P_3$ use $\ip fg=\int_{-1}^1f(t)g(t)\,dt$.
+(a) Apply Gram--Schmidt to $1,t,t^2$ (the result is proportional to the Legendre polynomials).
+(b) Find the best approximation of $t^3$ by a polynomial in $\mathbb P_2$ in this inner product.
+\end{problem}
+
+\begin{problem}[\prf]
+Prove the Cauchy--Schwarz inequality $|\ip\uu\vv|\le\norm\uu\norm\vv$ in a general inner product space, and use it to prove the triangle inequality.
+\end{problem}
+
+\begin{problem}[\prf]
+Let $U$ be $n\times n$ with $U^TU=I$. Prove $\norm{U\x}=\norm\x$, $(U\x)\cdot(U\y)=\x\cdot\y$, $\det U=\pm1$, and every (complex) eigenvalue has $|\lambda|=1$.
+\end{problem}
+
+%=====================================================================
+\section{Symmetric matrices, quadratic forms, SVD (Lay ch.\ 7)}
+
+\begin{problem}[\core\num]
+Orthogonally diagonalize $A=\begin{bmatrix}2&1&1\\1&2&1\\1&1&2\end{bmatrix}$. (The repeated eigenvalue needs Gram--Schmidt inside its eigenspace.)
+\end{problem}
+
+\begin{problem}[\core\num]
+Write the spectral decomposition $A=\sum\lambda_i\uu_i\uu_i^T$ for $A=\begin{bmatrix}3&1\\1&3\end{bmatrix}$ and check each $\uu_i\uu_i^T$ is a projection matrix.
+\end{problem}
+
+\begin{problem}[\core\num]
+Let $Q(\x)=5x_1^2+4x_1x_2+2x_2^2$. Find its matrix, the principal axes, and a change of variable $\x=P\y$ that removes the cross term. Classify $Q$ and sketch $Q(\x)=1$.
+\end{problem}
+
+\begin{problem}[\core\num]
+Classify as positive definite, positive semidefinite, negative definite, or indefinite:
+(a) $\begin{bmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{bmatrix}$, (b) $\begin{bmatrix}1&2\\2&1\end{bmatrix}$, (c) $\begin{bmatrix}1&1\\1&1\end{bmatrix}$.
+For (a), use both the eigenvalues and the leading principal minors (Sylvester's criterion, Sheet 8).
+\end{problem}
+
+\begin{problem}[\core\num]
+For $A$ from Problem 7.1, find the max and min of $\x^TA\x$ over $\norm\x=1$ and where they occur. Find the max subject to $\norm\x=1$ and $\x\perp\uu_1$ (the first maximizer).
+\end{problem}
+
+\begin{problem}[\prf]
+Let $A$ be real symmetric. Prove (a) every eigenvalue is real; (b) eigenvectors for distinct eigenvalues are orthogonal; (c) $A$ is positive definite iff all eigenvalues are positive.
+\end{problem}
+
+\begin{problem}[\core\num]
+Find the SVD $A=U\Sigma V^T$ of $A=\begin{bmatrix}1&1\\0&1\\1&0\end{bmatrix}$ (full $U$, $3\times3$). Read off orthonormal bases for all four fundamental subspaces.
+\end{problem}
+
+\begin{problem}[\core\num]
+For $A$ in Problem 7.7 and $\bb=(1,2,3)$:
+(a) compute the pseudoinverse $A^+=V\Sigma^+U^T$;
+(b) compute $\hat\x=A^+\bb$ and check it equals $(A^TA)^{-1}A^T\bb$;
+(c) explain why $A^+\bb$ is the minimum-norm least-squares solution when $A$ has dependent columns.
+\end{problem}
+
+\begin{problem}[\core\num]
+Let $A=\begin{bmatrix}3&0\\4&5\end{bmatrix}$. Find its singular values and SVD. Form the best rank-1 approximation $A_1=\sigma_1\uu_1\vv_1^T$, and verify $\norm{A-A_1}_F=\sigma_2$ and $\norm{A-A_1}_2=\sigma_2$. Find the condition number $\sigma_1/\sigma_2$.
+\end{problem}
+
+\begin{problem}[\sysid\num]
+Centered 2-D data points: $(2,2),(-2,-2),(1,-1),(-1,1)$.
+Compute the sample covariance matrix $S$, the principal components, and the fraction of variance in the first one. Then compute the SVD of the $2\times4$ data matrix and show how its singular values and vectors give the same answer.
+\end{problem}
+
+\begin{problem}[\prf]
+Prove $\max_{\norm\x=1}\norm{A\x}=\sigma_1$ and, for square invertible $A$, $\min_{\norm\x=1}\norm{A\x}=\sigma_n$. Explain why $\sigma_1/\sigma_n$ measures how much relative error in $\bb$ can grow in $\x=A^{-1}\bb$.
+\end{problem}
+
+\begin{problem}[\ctrl\num]
+For $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$, find the symmetric $P$ solving the Lyapunov equation $A^TP+PA=-I$ and check $P$ is positive definite. Show $V(\x)=\x^TP\x$ satisfies $\dot V=-\norm\x^2$ along $\dot\x=A\x$, and explain why that proves stability. (Background in the review notes.)
+\end{problem}
+
+\begin{problem}[\sysid]
+\emph{Exact DMD.} Given snapshots $X=[\x_0\cdots\x_{m-1}]$, $X'=[\x_1\cdots\x_m]$, take the reduced SVD $X=U_r\Sigma_rV_r^T$ and set $\tilde A=U_r^TX'V_r\Sigma_r^{-1}$.
+(a) Show $\tilde A=U_r^T A_{\mathrm{LS}}U_r$, where $A_{\mathrm{LS}}=X'X^+$ is the least-squares fit of $X'\approx AX$.
+(b) If $\tilde A\w=\lambda\w$, show $\boldsymbol\phi=X'V_r\Sigma_r^{-1}\w$ satisfies $A_{\mathrm{LS}}\boldsymbol\phi=\lambda\boldsymbol\phi$ (when $\lambda\neq0$).
+(c) Apply this to the data in Problem 2.10(a) with $r=2$ and confirm you recover the eigenvalues of $A$.
+\end{problem}
+
+%=====================================================================
+\section{Beyond Lay ch.\ 1--7 (see the review notes)}
+Each problem names the section of \texttt{review-notes.pdf} it relies on.
+
+\begin{problem}[\core\num\ (R8)]
+Find the Jordan form $J$ and a matrix $P$ with $B=PJP^{-1}$ for $B$ from Problem 5.2. Then compute $B^k$ in closed form using $J^k$.
+\end{problem}
+
+\begin{problem}[\ctrl\num\ (R9)]
+Compute $e^{At}$ for (a) $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$ (by diagonalization), (b) $A=\begin{bmatrix}\lambda&1\\0&\lambda\end{bmatrix}$ (by the series, using $A=\lambda I+N$, $N^2=0$), (c) $A=\begin{bmatrix}0&-\omega\\ \omega&0\end{bmatrix}$.
+Verify $\frac{d}{dt}e^{At}=Ae^{At}$ in (b).
+\end{problem}
+
+\begin{problem}[\ctrl\num\ (R9)]
+\emph{Exact discretization.} With zero-order-hold input, $\dot\x=A\x+Bu$ becomes $\x_{k+1}=A_d\x_k+B_du_k$ with $A_d=e^{Ah}$, $B_d=\int_0^he^{A\tau}d\tau\,B$.
+For the double integrator $A=\begin{bmatrix}0&1\\0&0\end{bmatrix}$, $B=\begin{bmatrix}0\\1\end{bmatrix}$, compute $A_d$ and $B_d$. Compare with forward Euler.
+Show that if $\lambda$ is an eigenvalue of $A$, then $e^{\lambda h}$ is an eigenvalue of $A_d$, and conclude that $\operatorname{Re}\lambda<0\iff|e^{\lambda h}|<1$.
+\end{problem}
+
+\begin{problem}[\core\prf\ (R10)]
+Verify Cayley--Hamilton for $A=\begin{bmatrix}4&1\\2&3\end{bmatrix}$. Use it to express $A^{-1}$ and $A^5$ as $\alpha I+\beta A$. Then prove, using Cayley--Hamilton, that $\Col[B\ AB\ \cdots\ A^{k}B]$ stops growing at $k=n-1$.
+\end{problem}
+
+\begin{problem}[\ctrl\num\ (R11)]
+Determine controllability of $(A,B)$ and observability of $(A,C)$:
+(a) $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$, $B=\begin{bmatrix}0\\1\end{bmatrix}$, $C=\begin{bmatrix}1&0\end{bmatrix}$;
+(b) $A=\begin{bmatrix}-1&0\\0&-2\end{bmatrix}$, $B=\begin{bmatrix}1\\0\end{bmatrix}$, $C=\begin{bmatrix}1&1\end{bmatrix}$.
+For (b), use the PBH test as well: find an eigenvector $\vv$ of $A^T$ with $B^T\vv=0$.
+\end{problem}
+
+\begin{problem}[\ctrl\num\ (R11)]
+For $A=\diag(0.5,\,0.9)$ and $B=(1,1)$, compute the discrete controllability Gramian $W=\sum_{k\ge0}A^kBB^T(A^T)^k$ in closed form, and verify it solves $AWA^T-W+BB^T=0$. Which state direction is ``hardest'' to reach (needs the most input energy), and how do you read that off $W$?
+\end{problem}
+
+\begin{problem}[\core\num\ (R12)]
+(a) Compute $\vecop(AXB)$ for $2\times2$ matrices and check $\vecop(AXB)=(B^T\otimes A)\vecop X$.
+(b) Rewrite the Lyapunov equation of Problem 7.12 as a $4\times4$ linear system $(I\otimes A^T+A^T\otimes I)\vecop P=-\vecop I$ and confirm your $P$ solves it.
+(c) When does $AX-XB=C$ have a unique solution? State the eigenvalue condition.
+\end{problem}
+
+\begin{problem}[\core\prf\ (R13)]
+(a) Show $\norm A_1$ is the maximum absolute column sum and $\norm A_\infty$ the maximum absolute row sum.
+(b) Prove $\norm A_2\le\norm A_F\le\sqrt r\,\norm A_2$, with $r=\rank A$.
+(c) Prove $\kappa_2(A^TA)=\kappa_2(A)^2$. Use it to explain Problem 6.5.
+(d) For $A=\begin{bmatrix}1&1\\1&1+\epsilon\end{bmatrix}$, compute $\kappa_2(A)$ approximately for small $\epsilon$, and show that changing $\bb=(2,2+\epsilon)$ by $\delta\bb=(0,\epsilon)$ changes the solution of $A\x=\bb$ by $O(1)$.
+\end{problem}
+
+\begin{problem}[\core\prf\ (R14)]
+(a) Prove the Woodbury identity $(A+UCV)^{-1}=A^{-1}-A^{-1}U(C^{-1}+VA^{-1}U)^{-1}VA^{-1}$ by multiplying out.
+(b) Specialize to Sherman--Morrison ($U=\uu$, $V=\vv^T$, $C=1$).
+(c) In recursive least squares, $P_k=(\Phi_k^T\Phi_k)^{-1}$ and a new regressor row $\boldsymbol\varphi^T$ arrives. Use (b) to update $P_{k+1}=(P_k^{-1}+\boldsymbol\varphi\boldsymbol\varphi^T)^{-1}$ without a matrix inverse.
+\end{problem}
+
+\begin{problem}[\core\prf\ (R15)]
+(a) Show $M=\begin{bmatrix}A&B\\B^T&C\end{bmatrix}\succ0$ iff $A\succ0$ and $C-B^TA^{-1}B\succ0$. (Use Problem 2.6(b).)
+(b) Use (a) to decide for which $t$ the matrix $\begin{bmatrix}2&1&t\\1&2&1\\t&1&2\end{bmatrix}$ is positive definite.
+(c) State and prove Sylvester's criterion for $2\times2$ matrices.
+\end{problem}
+
+\begin{problem}[\core\prf\ (R16)]
+(a) Courant--Fischer: for symmetric $A$ with eigenvalues $\lambda_1\ge\cdots\ge\lambda_n$, explain why $\lambda_2=\max_{\x\perp\uu_1,\norm\x=1}\x^TA\x$ (Lay 7.3 proves this) and why also $\lambda_2=\min_{\dim S=n-1}\max_{\x\in S,\norm\x=1}\x^TA\x$.
+(b) Weyl: show $|\lambda_i(A+E)-\lambda_i(A)|\le\norm E_2$ for symmetric $A,E$.
+(c) Gershgorin: locate the eigenvalues of $\begin{bmatrix}10&1&0.5\\0.2&5&0.3\\0.1&0.1&1\end{bmatrix}$ in discs without computing them. Can you conclude the matrix is invertible?
+\end{problem}
+
+\begin{problem}[\core\num\ (R17)]
+Compute gradients with respect to $\x$ (or $X$): (a) $\mathbf a^T\x$; (b) $\x^TA\x$ (general $A$, then symmetric); (c) $\norm{A\x-\bb}^2$; (d) $\tr(AX)$; (e) $\tr(X^TAX)$; (f) $\log\det X$ for $X\succ0$.
+Use (c) to rederive the normal equations and (b) to derive the unconstrained minimizer of $\tfrac12\x^TH\x+\mathbf g^T\x$ for $H\succ0$.
+\end{problem}
+
+\begin{problem}[\ctrl\num\ (R17)]
+\emph{One-step MPC as a QP.} With $\x_1=A\x_0+Bu_0$, minimize $J=\x_1^TQ\x_1+u_0^TRu_0$ over $u_0$, with $Q\succeq0$, $R\succ0$.
+(a) Write $J$ as $u_0^THu_0+2\mathbf g^Tu_0+c$ and identify $H,\mathbf g$.
+(b) Find the minimizer and show it has the form $u_0=-K\x_0$.
+(c) For a horizon $N$, stack $U=(u_0,\dots,u_{N-1})$ and show the predicted states satisfy $\mathbf X=\mathcal A\x_0+\mathcal BU$. Write $\mathcal A$ and $\mathcal B$ for $N=3$.
+\end{problem}
+
+\begin{problem}[\core\prf\ (R18)]
+(a) State the Eckart--Young theorem for $\norm\cdot_2$ and $\norm\cdot_F$.
+(b) A $100\times50$ snapshot matrix has singular values $\sigma_k=2^{-k}$. What rank $r$ keeps at least $99.9\%$ of $\norm X_F^2$? What is $\norm{X-X_r}_2$?
+(c) Explain how this is used in POD and in choosing the rank $r$ in DMD.
+\end{problem}
+
+\begin{problem}[\sysid\num\ (R19)]
+\emph{Hankel matrices and realization.} The impulse response of an unknown SISO system is $h_1=1$, $h_2=0.5$, $h_3=0.25$, $h_4=0.125$, $\dots$ (Markov parameters $h_k=CA^{k-1}B$).
+(a) Form the $3\times3$ Hankel matrix $H_{ij}=h_{i+j-1}$ and find its rank. What does the rank tell you about the state dimension?
+(b) Find a minimal realization $(A,B,C)$.
+(c) Why does noise make every Hankel matrix full rank, and how does the SVD fix this (Ho--Kalman / ERA)?
+\end{problem}
+
+\begin{problem}[\core\num\ (R20)]
+(a) Find the Schur decomposition $A=UTU^T$ of $A=\begin{bmatrix}1&1\\-2&4\end{bmatrix}$ with $U$ orthogonal and $T$ upper triangular, by starting from a unit eigenvector.
+(b) Find the Cholesky factor of $\begin{bmatrix}4&2\\2&5\end{bmatrix}$.
+(c) Explain why numerical libraries compute eigenvalues through the Schur form, not the characteristic polynomial.
+\end{problem}
+
+\begin{problem}[\ctrl\num\ (R21)]
+\emph{Generalized eigenproblems and LQR.} (a) Solve $\det(K-\lambda M)=0$ for $K=\begin{bmatrix}2&-1\\-1&2\end{bmatrix}$, $M=\begin{bmatrix}2&0\\0&1\end{bmatrix}$ (mass--spring normal modes), and show the eigenvectors are $M$-orthogonal.
+(b) For the scalar system $\x_{k+1}=a\x_k+bu_k$ with cost $\sum(qx_k^2+ru_k^2)$, the Riccati equation is $p=q+a^2p-\dfrac{a^2b^2p^2}{r+b^2p}$. Solve it for $a=b=q=r=1$ and find the optimal gain $K=\dfrac{abp}{r+b^2p}$ and the closed-loop pole $a-bK$.
+\end{problem}
+
+\end{document}

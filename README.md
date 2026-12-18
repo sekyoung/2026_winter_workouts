@@ -6,3 +6,7 @@ Flagship: data-driven F-16 dynamics (SINDy, Koopman, neural ODE) plus MPC, with 
 - `Open-source physics, control and physical AI - plan.md`: the full plan
 - `Winter Plan Tracker 2026-27 (two tracks).pdf`: printable weekly tracker
 - `make_tracker.py`: regenerates the tracker PDF (`pip install reportlab`; needs DejaVu fonts)
+
+## Folders
+
+- `linear-algebra-review/`: problem sheets and review notes for linear algebra (Lay ch. 1–7 plus control and system-ID topics beyond it)
