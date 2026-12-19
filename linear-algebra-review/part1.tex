@@ -1,6 +1,7 @@
 %=====================================================================
 % Part I: Lay ch. 1-7 in full detail. Included from review-notes.tex.
 %=====================================================================
+\newside
 \part{Lay chapters 1--7 in detail}
 
 \section{Linear systems (Lay ch.\ 1)}
@@ -89,6 +90,7 @@ Balancing chemical equations, network flow (flow in = flow out at each node), an
 \emph{Where it shows up later}: every identification problem ends as $\Phi\theta=\y$; whether $\theta$ is unique is ``are the columns of $\Phi$ independent'', and whether data are fit exactly is ``is $\y\in\Col\Phi$''. The reachable set of $\x_{k+1}=A\x_k+Bu_k$ is a span (Problem 1.9, R11).
 
 %---------------------------------------------------------------------
+\newside
 \section{Matrix algebra (Lay ch.\ 2)}
 
 \subsection{Operations}
@@ -171,6 +173,7 @@ If $\dim H=p$, any $p$ independent vectors in $H$ form a basis, and any $p$ vect
 \emph{Where it shows up later}: data matrices ($X'=AX$ in DMD), block-structured prediction matrices in MPC (R17), rank of Hankel matrices (R19), transfer functions $C(sI-A)^{-1}B$.
 
 %---------------------------------------------------------------------
+\newside
 \section{Determinants (Lay ch.\ 3)}
 
 \subsection{Definition by cofactor expansion}
@@ -214,6 +217,7 @@ The sign of $\det A$ says whether $T$ preserves ($+$) or reverses ($-$) orientat
 \emph{Where it shows up later}: poles are roots of $\det(sI-A)$; $(sI-A)^{-1}=\operatorname{adj}(sI-A)/\det(sI-A)$ explains why transfer functions are rational; $\log\det$ appears in Gaussian likelihoods and experiment design; Vandermonde determinants decide whether polynomial fits are unique.
 
 %---------------------------------------------------------------------
+\newside
 \section{Vector spaces (Lay ch.\ 4)}
 
 \subsection{Vector spaces and subspaces}
@@ -297,6 +301,7 @@ Eigenvalue view: $1$ is a simple eigenvalue and all others satisfy $|\lambda|<1$
 \emph{Where it shows up later}: SINDy and Koopman methods work in function spaces; a ``library'' is a spanning set, redundancy in it is linear dependence, and choosing observables is choosing coordinates. Changing state coordinates ($\x=T\mathbf z$) changes $(A,B,C)$ to $(T^{-1}AT,T^{-1}B,CT)$ without changing input--output behavior.
 
 %---------------------------------------------------------------------
+\newside
 \section{Eigenvalues and eigenvectors (Lay ch.\ 5)}
 
 \subsection{Definitions}
@@ -378,6 +383,7 @@ PageRank, the dominant mode of a Markov chain, and the dominant DMD mode are all
 \emph{Where it shows up later}: stability tests (discrete $|\lambda|<1$, continuous $\operatorname{Re}\lambda<0$), pole placement, modal analysis, DMD eigenvalues and modes, Koopman eigenfunctions, and transient growth when eigenvectors are nearly dependent.
 
 %---------------------------------------------------------------------
+\newside
 \section{Orthogonality and least squares (Lay ch.\ 6)}
 
 \subsection{Inner product, length, orthogonality}
@@ -468,6 +474,7 @@ $|\ip\uu\vv|\le\norm\uu\norm\vv$.
 \emph{Where it shows up later}: every regression in system identification (ARX, SINDy, DMD), Galerkin projection onto POD modes, Kalman filtering (orthogonality of the innovation), regularization (R13, Problem 6.9).
 
 %---------------------------------------------------------------------
+\newside
 \section{Symmetric matrices, quadratic forms, SVD (Lay ch.\ 7)}
 
 \subsection{Diagonalization of symmetric matrices}

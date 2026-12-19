@@ -19,9 +19,9 @@ Tags: \core\ the concept itself; \ctrl\ how it shows up in control and MPC; \sys
 Notation follows Lay: $\Col A$, $\Nul A$, $\Row A$, $\rank A$; $\x_k$ is the state at step $k$, $\dot\x$ is $d\x/dt$.
 
 \tableofcontents
-\newpage
 
 %=====================================================================
+\newside
 \section{Linear equations (Lay ch.\ 1)}
 
 \begin{problem}[\core\num]
@@ -89,6 +89,7 @@ True or false, with a reason or counterexample: (a) If $A\x=\bb$ is consistent f
 \end{problem}
 
 %=====================================================================
+\newside
 \section{Matrix algebra (Lay ch.\ 2)}
 
 \begin{problem}[\core\prf]
@@ -151,6 +152,7 @@ A 2-state linear system $\x_{k+1}=A\x_k$ (unknown $A$) is observed from $\x_0=(0
 \end{problem}
 
 %=====================================================================
+\newside
 \section{Determinants (Lay ch.\ 3)}
 
 \begin{problem}[\core\num]
@@ -190,6 +192,7 @@ Why does this mean any monic polynomial is the characteristic polynomial of some
 \end{problem}
 
 %=====================================================================
+\newside
 \section{Vector spaces (Lay ch.\ 4)}
 
 \begin{problem}[\core]
@@ -246,6 +249,7 @@ A Markov chain has transition matrix $P=\begin{bmatrix}0.9&0.2\\0.1&0.8\end{bmat
 \end{problem}
 
 %=====================================================================
+\newside
 \section{Eigenvalues and eigenvectors (Lay ch.\ 5)}
 
 \begin{problem}[\core\num]
@@ -305,6 +309,7 @@ Run 4 steps of the power method on $A=\begin{bmatrix}4&1\\2&3\end{bmatrix}$ from
 \end{problem}
 
 %=====================================================================
+\newside
 \section{Orthogonality and least squares (Lay ch.\ 6)}
 
 \begin{problem}[\prf]
@@ -363,6 +368,7 @@ Let $U$ be $n\times n$ with $U^TU=I$. Prove $\norm{U\x}=\norm\x$, $(U\x)\cdot(U\
 \end{problem}
 
 %=====================================================================
+\newside
 \section{Symmetric matrices, quadratic forms, SVD (Lay ch.\ 7)}
 
 \begin{problem}[\core\num]
@@ -427,6 +433,7 @@ For $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$, find the symmetric $P$ solving t
 \end{problem}
 
 %=====================================================================
+\newside
 \section{Beyond Lay ch.\ 1--7 (see the review notes)}
 Each problem names the section of \texttt{review-notes.pdf} it relies on.
 
@@ -527,4 +534,5 @@ Use (c) to rederive the normal equations and (b) to derive the unconstrained min
 (b) For the scalar system $\x_{k+1}=a\x_k+bu_k$ with cost $\sum(qx_k^2+ru_k^2)$, the Riccati equation is $p=q+a^2p-\dfrac{a^2b^2p^2}{r+b^2p}$. Solve it for $a=b=q=r=1$ and find the optimal gain $K=\dfrac{abp}{r+b^2p}$ and the closed-loop pole $a-bK$.
 \end{problem}
 
+\padsheets
 \end{document}

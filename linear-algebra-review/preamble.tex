@@ -58,3 +58,9 @@
 
 \tcbset{keybox/.style={colback=NavyBlue!4,colframe=NavyBlue!60,boxrule=0.5pt,arc=2pt,left=4pt,right=4pt,top=3pt,bottom=3pt}}
 \newenvironment{keybox}[1][]{\begin{tcolorbox}[keybox,title={#1}]}{\end{tcolorbox}}
+
+% Duplex 2-up printing: odd pages are the left half of a printed side.
+% \newside starts the next unit on an odd page; \padsheets pads the end to a multiple of 4 pages (whole sheets).
+\newcommand{\blankpage}{\thispagestyle{empty}\mbox{}\clearpage}
+\newcommand{\newside}{\clearpage\ifodd\value{page}\else\blankpage\fi}
+\newcommand{\padsheets}{\clearpage\loop\ifnum\numexpr\value{page}-4*((\value{page}-1)/4)\relax=1\else\blankpage\repeat}
