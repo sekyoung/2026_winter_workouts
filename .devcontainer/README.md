@@ -25,6 +25,26 @@ Both run `post-create.sh`: installs `afternoon-workbook/requirements.txt`, pre-c
 
 `chat.disableAIFeatures` is set in the container's settings. If VS Code applies it only from user settings in your version, make a VS Code **profile** called "Learning" (gear icon → Profiles), set `"chat.disableAIFeatures": true` in that profile's settings, and use that profile for learning sessions. Switching profiles is one click, and the practical setup keeps your normal profile.
 
-## Picking a setup in Coder
+## Running it in Coder
 
-The default `.devcontainer/devcontainer.json` is the learning one. For a practical workspace, open the folder in VS Code and choose "Reopen in Container" → "winter-workouts (practical)", or point the Coder template's dev container path at `.devcontainer/practical/devcontainer.json` (`ENVBUILDER_DEVCONTAINER_DIR` or the template's equivalent, depending on how it builds dev containers).
+Use Coder's built-in Dev Containers integration (Coder 2.24 or newer; check with `coder version`), not Envbuilder. Coder's official starter template for it is **docker-devcontainer**: [source on GitHub (release/2.40)](https://github.com/coder/coder/tree/release/2.40/examples/templates/docker-devcontainer). It clones a repo, runs Docker inside the workspace (`privileged = true`) and builds the repo's `.devcontainer/devcontainer.json`.
+
+**If the dashboard lists it** (Templates → Create Template → "Docker (Dev Containers)" / "Docker-in-Docker Dev Containers"): create it from there.
+
+**If it does not** (only "Docker Containers" is listed), fetch just that folder from Coder's repo and push it with the CLI:
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse -b release/2.40 https://github.com/coder/coder coder-src
+cd coder-src
+git sparse-checkout set examples/templates/docker-devcontainer
+cd examples/templates/docker-devcontainer
+# optional: make this repo the default "Git Repository" parameter
+sed -i 's#default      = "https://github.com/coder/coder"#default      = "https://github.com/sekyoung/2026_winter_workouts"#' main.tf
+coder templates push winter-devcontainer --directory .
+```
+
+(Use the `release/2.x` branch matching your Coder version if it is older than 2.40. `coder templates init --id docker-devcontainer` does the same download if your CLI version knows that starter.)
+
+Then create a workspace from `winter-devcontainer`, enter `https://github.com/sekyoung/2026_winter_workouts` as the Git Repository (if you did not change the default), and use **Open in VS Code Desktop** on the dev container's own agent, not on the outer workspace. Use **Rebuild** after changing `devcontainer.json`.
+
+That builds the default (learning) setup. For the practical one, open the folder in VS Code and use "Reopen in Container" → "winter-workouts (practical)".
