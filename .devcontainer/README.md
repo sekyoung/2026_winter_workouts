@@ -58,4 +58,25 @@ The template stays generic: it asks for a **Git Repository** URL each time you c
 
 **Rootless Podman hosts (like jinjuserver):** the starter's `scripts/init-docker-in-docker.sh` starts the inner Docker with `sudo service docker start`, whose init script fails on `ulimit` ("Operation not permitted"), so dockerd never starts. Before pushing, replace those `service docker start/restart` calls with a direct start, e.g. `sudo sh -c 'nohup dockerd >/tmp/dockerd.log 2>&1 &'` followed by a loop that waits for `docker info` (up to ~60 s). The overlayfs storage driver works without extra flags. jinjuserver's pushed template already has this change (uncommitted, in its `coder-src` sparse clone).
 
+**Browser VS Code (code-server):** jinjuserver's template also adds Coder's [code-server module](https://registry.coder.com/modules/coder/code-server) to the dev container, so the dev container shows VS Code Desktop, code-server and Terminal. Add to `main.tf`:
+
+```hcl
+module "code-server" {
+  count    = data.coder_workspace.me.start_count
+  source   = "registry.coder.com/coder/code-server/coder"
+  version  = "~> 1.6"
+  agent_id = coder_devcontainer.repo[0].subagent_id   # inside the dev container, not the outer workspace
+  folder   = "/workspaces/${module.git-clone[0].folder_name}"
+  # code-server installs from Open VSX: basedpyright instead of Pylance
+  extensions = ["ms-python.python", "ms-python.debugpy", "detachhead.basedpyright",
+                "charliermarsh.ruff", "ms-toolsai.jupyter", "mhutchie.git-graph"]
+  settings = {
+    "chat.disableAIFeatures"       = true
+    "editor.inlineSuggest.enabled" = false
+  }
+}
+```
+
+With Terraform-attached apps the dev container's agent is named after the resource, so its SSH host becomes `<workspace>.repo`.
+
 That builds the default (learning) setup. For the practical one, open the folder in VS Code and use "Reopen in Container" → "winter-workouts (practical)".
