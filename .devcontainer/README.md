@@ -45,4 +45,6 @@ coder templates push devcontainer --directory .
 
 The template stays generic: it asks for a **Git Repository** URL each time you create a workspace (its `git-clone` module clones it, and the dev container is built from that repo's `.devcontainer/`), so one template serves any repo. For this one, create a workspace from `devcontainer`, enter `https://github.com/sekyoung/2026_winter_workouts`, and use **Open in VS Code Desktop** on the dev container's own agent, not on the outer workspace. Use **Rebuild** after changing `devcontainer.json`.
 
+**Rootless Podman hosts (like jinjuserver):** the starter's `scripts/init-docker-in-docker.sh` starts the inner Docker with `sudo service docker start`, whose init script fails on `ulimit` ("Operation not permitted"), so dockerd never starts. Before pushing, replace those `service docker start/restart` calls with a direct start, e.g. `sudo sh -c 'nohup dockerd >/tmp/dockerd.log 2>&1 &'` followed by a loop that waits for `docker info` (up to ~60 s). The overlayfs storage driver works without extra flags. jinjuserver's pushed template already has this change (uncommitted, in its `coder-src` sparse clone).
+
 That builds the default (learning) setup. For the practical one, open the folder in VS Code and use "Reopen in Container" → "winter-workouts (practical)".
