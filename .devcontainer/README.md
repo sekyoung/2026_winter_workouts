@@ -9,7 +9,7 @@ Two setups for the same image (Python 3.12, git, GitHub CLI, the workbook's requ
 
 Both run `post-create.sh`: installs `afternoon-workbook/requirements.txt`, pre-commit, ruff, basedpyright (command-line type checker), ipykernel, and sets git defaults used in the drills (`pull.rebase`, `merge.conflictStyle zdiff3`).
 
-## Extensions (installed automatically when VS Code opens the container)
+## Extensions
 
 | Extension | Learning | Practical | Why |
 | --- | --- | --- | --- |
@@ -20,6 +20,17 @@ Both run `post-create.sh`: installs `afternoon-workbook/requirements.txt`, pre-c
 | `tamasfe.even-better-toml`, `redhat.vscode-yaml` | ✓ | ✓ | `pyproject.toml`, GitHub Actions and pre-commit files |
 | `github.copilot`, `github.copilot-chat` | | ✓ | inline suggestions and chat |
 | `github.vscode-pull-request-github`, `github.vscode-github-actions` | | ✓ | review PRs and CI runs from the editor |
+
+### How they get installed
+
+- **VS Code "Reopen in Container"** reads `customizations.vscode` itself.
+- **Coder (and any SSH connection)** does not. `post-create.sh` covers it: it writes the settings as VS Code *machine* settings (`~/.vscode-server/data/Machine/settings.json`) and starts a background watcher that installs the extensions as soon as VS Code first connects (log: `/tmp/vscode-extensions.log`). Reload the VS Code window once after the first connect.
+- To apply them by hand (e.g. in a container created before this existed), run in VS Code's terminal:
+  ```bash
+  python .devcontainer/apply-vscode-config.py settings .devcontainer/devcontainer.json
+  python .devcontainer/apply-vscode-config.py extensions .devcontainer/devcontainer.json
+  ```
+- Optional, on your own computer: VS Code's user setting `"remote.SSH.defaultExtensions": [...]` installs a list into every SSH remote you open.
 
 ## If AI features still show up in the learning container
 
