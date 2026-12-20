@@ -20,8 +20,8 @@
 
 ## Exercises
 
-- **Day 9 (≈3 h):** `snapshot_pairs`, `dmd`, `continuous_eigs`, `dmd_reconstruct`.
-- **Day 10 (≈3 h):** `delay_embed`, `dmdc`.
+- **Day 9 (≈2 h):** `snapshot_pairs`, `dmd`, `continuous_eigs`, `dmd_reconstruct`.
+- **Day 10 (≈2 h):** `delay_embed`, `dmdc`.
 
 ## Explore
 

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wbsim"
+version = "0.1.0"
+description = "Tiny simulation package built in the afternoon workbook (P11)"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+wbsim = "wbsim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

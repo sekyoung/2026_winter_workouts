@@ -28,8 +28,8 @@
 
 Fill in `exercises.py`. Run `pytest python/m01_numpy_linalg` from the `afternoon-workbook/` folder.
 
-- **Day 1 (≈3 h):** `outer_sum`, `pairwise_distances`, `rotation`, `is_orthogonal`, `rref`, `null_space_basis`.
-- **Day 2 (≈3 h):** `lu_partial_pivot`, `forward_sub`, `back_sub`, `solve_lu`, `modified_gram_schmidt`, `power_iteration`.
+- **Day 1 (≈2 h):** `outer_sum`, `pairwise_distances`, `rotation`, `is_orthogonal`, `rref`, `null_space_basis`.
+- **Day 2 (≈2 h):** `lu_partial_pivot`, `forward_sub`, `back_sub`, `solve_lu`, `modified_gram_schmidt`, `power_iteration`.
 
 ## Explore (no tests, put results in a notebook)
 

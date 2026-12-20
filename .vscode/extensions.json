@@ -1,0 +1,15 @@
+{
+  // VSCodium offers to install these when you open the folder (Extensions > Recommended).
+  // Same list as the learning dev container; all are on Open VSX.
+  "recommendations": [
+    "ms-python.python",
+    "ms-python.debugpy",
+    "detachhead.basedpyright",
+    "charliermarsh.ruff",
+    "ms-toolsai.jupyter",
+    "mhutchie.git-graph",
+    "tamasfe.even-better-toml",
+    "redhat.vscode-yaml"
+  ],
+  "unwantedRecommendations": ["ms-python.vscode-pylance", "github.copilot", "github.copilot-chat"]
+}

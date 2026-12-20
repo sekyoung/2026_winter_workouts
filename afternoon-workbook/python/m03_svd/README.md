@@ -18,8 +18,8 @@
 
 ## Exercises
 
-- **Day 5 (≈3 h):** `low_rank`, `truncation_errors`, `energy_rank`, `storage_ratio`, `compress_image`, `pinv_svd` (`sample_image` is given).
-- **Day 6 (≈3 h):** `pca`, `optimal_hard_threshold`; then the Explore tasks.
+- **Day 5 (≈2 h):** `low_rank`, `truncation_errors`, `energy_rank`, `storage_ratio`, `compress_image`, `pinv_svd` (`sample_image` is given).
+- **Day 6 (≈2 h):** `pca`, `optimal_hard_threshold`; then the Explore tasks.
 
 ## Explore
 

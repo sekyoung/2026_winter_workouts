@@ -1,15 +1,20 @@
 # Afternoon workbook
 
 Self-contained afternoon study material for the winter plan (Dec 26, 2026 to Mar 19, 2027), written to replace reading book chapters with short notes plus exercises you code and test.
-Each afternoon is about 4 hours: **3 hours of programming** that turns that morning's linear algebra into working code, and **1 hour of git and collaboration** practice. Evenings stay free.
+Each afternoon is about 4 hours. In weeks 1–2 (twelve workbook days) it is:
 
-Weeks 1–2 are twelve workbook days (one Python session plus one git drill per day). From week 3 the programming time goes to the flagship (data-driven F-16 dynamics with SINDy, Koopman and MPC), and the git hour becomes real upstream and PR work.
+- **13:30–14:30 pure Python (P01–P12):** the language itself, with extra weight on OOP: functions and closures, decorators, generators, classes, dunder methods, inheritance, ABCs, dataclasses, exceptions, packaging, type hints.
+- **14:30–16:30 math programming (M01–M06):** turns the morning's linear algebra into working NumPy code.
+- **16:30–17:30 git and collaboration (G01–G12).**
+
+From week 3 the whole 13:30–16:30 block goes to the flagship (data-driven F-16 dynamics with SINDy, Koopman and MPC), built as a proper package with the P-track skills, and the git hour becomes real upstream and PR work. Evenings stay free.
 
 ## What is here
 
 | Path | What it is |
 | --- | --- |
 | [`schedule.md`](schedule.md) | Day-by-day plan with dates and times (Seoul). `schedule.json` is the same data, used to fill the calendar |
+| `python/p01_core_types/` … `p12_typing_testing/` | Pure Python, one hour each: P01 core types and comprehensions, P02 functions and closures, P03 decorators, P04 iterators and generators, P05 classes, P06 dunder methods, P07 inheritance and composition, P08 ABCs and Protocols, P09 dataclasses and enums, P10 exceptions and context managers, P11 packaging and a CLI (you build a small package `wbsim`), P12 type hints and writing your own tests |
 | `python/m01_numpy_linalg/` | NumPy as a linear-algebra language: broadcasting, RREF, LU, Gram–Schmidt, power iteration |
 | `python/m02_least_squares/` | Three least-squares solvers, conditioning, ridge, ARX identification, recursive least squares |
 | `python/m03_svd/` | Low-rank approximation, image compression, pseudoinverse, PCA, optimal hard threshold |
@@ -19,7 +24,7 @@ Weeks 1–2 are twelve workbook days (one Python session plus one git drill per 
 | [`git-lab/`](git-lab/README.md) | Twelve one-hour git drills (commits to bisect, PR flow, fork/upstream, CI) and a sandbox script |
 | `tools/` | `make_stubs.py` regenerates `exercises.py` from `solutions.py`; `make_schedule.py` regenerates the schedule |
 
-Each Python module has:
+Each Python module (P and M) has:
 
 - `README.md`: the notes (theory mapped to code, pitfalls), the day split, open-ended **Explore** tasks and **Check yourself** questions
 - `exercises.py`: function stubs with docstrings. **This is where you work.**
@@ -29,6 +34,8 @@ Each Python module has:
 Modules M07 (EDMD and Koopman with control), M08 (neural ODE in PyTorch) and M09 (MPC as a QP) come later, ahead of weeks 5, 7 and 8.
 
 ## Set up (once)
+
+Easiest: open the repo in its dev container (see [`../.devcontainer/README.md`](../.devcontainer/README.md)); everything below is already installed. By hand:
 
 ```bash
 cd afternoon-workbook
@@ -40,10 +47,10 @@ WB_SOLUTIONS=1 pytest       # all pass: checks the tests against the reference s
 
 ## A workbook afternoon
 
-1. **13:30** Read the day's section of the module README (20–30 min). Keep the morning's notes open.
-2. Implement the day's functions in `exercises.py`. Run `pytest python/m0X_...` often; aim for green, not perfect.
-3. Do at least one **Explore** task in a notebook (`notebooks/` in the module folder) and save one figure.
-4. Answer the **Check yourself** questions in 2–3 lines each at the bottom of your notebook.
-5. **16:30** Git hour: the day's drill in [`git-lab/drills.md`](git-lab/drills.md). From day 7 (G07), commit the day's module work through an issue, branch and PR.
+1. **13:30 pure Python.** Read the P lesson's notes (15 min), fill in its `exercises.py`, run `pytest python/p0X_...` until green.
+2. **14:30 math.** Read the day's section of the M module README (about 20 min), with the morning's notes open. Implement the day's functions and run `pytest python/m0X_...` often.
+3. If time is left, do one **Explore** task in a notebook (`notebooks/` in the module folder) and save one figure. With 2 hours, Explore is optional; the tests are not.
+4. Answer the **Check yourself** questions in 2–3 lines each.
+5. **16:30 git hour:** the day's drill in [`git-lab/drills.md`](git-lab/drills.md). From day 7 (G07), commit the day's work through an issue, branch and PR.
 
-If a day runs over, carry the leftover into the next day rather than staying late. The Explore tasks are the part to cut first; the tests are the part to keep.
+If a day runs over, carry the leftover into the next day rather than staying late.

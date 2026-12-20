@@ -1,0 +1,41 @@
+// Learning setup (default). Use with VSCodium: no Copilot, no inline AI suggestions.
+// The practical setup for real PR work with VS Code + Copilot is in .devcontainer/practical/.
+{
+  "name": "winter-workouts (learning)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "customizations": {
+    "vscode": {
+      // All of these are on Open VSX, so VSCodium can install them too.
+      "extensions": [
+        "ms-python.python",
+        "ms-python.debugpy",
+        "detachhead.basedpyright",
+        "charliermarsh.ruff",
+        "ms-toolsai.jupyter",
+        "mhutchie.git-graph",
+        "tamasfe.even-better-toml",
+        "redhat.vscode-yaml"
+      ],
+      "settings": {
+        "editor.inlineSuggest.enabled": false,
+        "github.copilot.enable": { "*": false },
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.languageServer": "None",
+        "basedpyright.analysis.typeCheckingMode": "standard",
+        "python.testing.pytestEnabled": true,
+        "python.testing.unittestEnabled": false,
+        "python.testing.cwd": "${workspaceFolder}/afternoon-workbook",
+        "python.testing.pytestArgs": [],
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff",
+          "editor.formatOnSave": true
+        },
+        "files.exclude": { "**/__pycache__": true, "**/.pytest_cache": true }
+      }
+    }
+  }
+}

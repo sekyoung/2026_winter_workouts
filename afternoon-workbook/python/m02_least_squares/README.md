@@ -26,8 +26,8 @@ In practice: `np.linalg.lstsq` uses the SVD (LAPACK `gelsd`), and `scipy.linalg.
 
 ## Exercises
 
-- **Day 3 (≈3 h):** `lstsq_normal`, `lstsq_qr`, `lstsq_svd`, `residual_is_orthogonal`, `vandermonde`, `fit_poly`, `condition_number`, `ridge`.
-- **Day 4 (≈3 h):** `arx_regressors`, `fit_arx`, `rls_update` (`simulate_arx` is given).
+- **Day 3 (≈2 h):** `lstsq_normal`, `lstsq_qr`, `lstsq_svd`, `residual_is_orthogonal`, `vandermonde`, `fit_poly`, `condition_number`, `ridge`.
+- **Day 4 (≈2 h):** `arx_regressors`, `fit_arx`, `rls_update` (`simulate_arx` is given).
 
 ## Explore
 

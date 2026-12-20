@@ -32,8 +32,8 @@ Note that in 2.x `feature_names` is an argument of `fit`, not of `SINDy(...)`.
 
 ## Exercises
 
-- **Day 11 (≈3 h):** `poly_library`, `central_diff`.
-- **Day 12 (≈3 h):** `stlsq`, `sindy_fit`, `equations`; then compare with PySINDy.
+- **Day 11 (≈2 h):** `poly_library`, `central_diff`.
+- **Day 12 (≈2 h):** `stlsq`, `sindy_fit`, `equations`; then compare with PySINDy.
 
 ## Explore
 

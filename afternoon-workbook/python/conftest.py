@@ -20,3 +20,13 @@ def ex(request):
     spec.loader.exec_module(module)
     return module
 
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    """Report a test that hits an unimplemented exercise (NotImplementedError) as skipped, not failed."""
+    outcome = yield
+    report = outcome.get_result()
+    if call.when == "call" and call.excinfo is not None and call.excinfo.errisinstance(NotImplementedError):
+        report.outcome = "skipped"
+        report.longrepr = (str(item.path), item.location[1] or 0, "Skipped: exercise not implemented yet")

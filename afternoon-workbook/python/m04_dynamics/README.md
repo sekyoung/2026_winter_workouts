@@ -16,8 +16,8 @@
 
 ## Exercises
 
-- **Day 7 (≈3 h):** `rk4_step`, `simulate`, `convergence_order` (`pendulum` and `lorenz` are given).
-- **Day 8 (≈3 h):** `jacobians_fd`, `c2d_zoh`, `multisine`.
+- **Day 7 (≈2 h):** `rk4_step`, `simulate`, `convergence_order` (`pendulum` and `lorenz` are given).
+- **Day 8 (≈2 h):** `jacobians_fd`, `c2d_zoh`, `multisine`.
 
 ## Explore
 
