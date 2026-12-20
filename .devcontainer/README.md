@@ -38,13 +38,11 @@ git clone --depth 1 --filter=blob:none --sparse -b release/2.40 https://github.c
 cd coder-src
 git sparse-checkout set examples/templates/docker-devcontainer
 cd examples/templates/docker-devcontainer
-# optional: make this repo the default "Git Repository" parameter
-sed -i 's#default      = "https://github.com/coder/coder"#default      = "https://github.com/sekyoung/2026_winter_workouts"#' main.tf
-coder templates push winter-devcontainer --directory .
+coder templates push devcontainer --directory .
 ```
 
 (Use the `release/2.x` branch matching your Coder version if it is older than 2.40. `coder templates init --id docker-devcontainer` does the same download if your CLI version knows that starter.)
 
-Then create a workspace from `winter-devcontainer`, enter `https://github.com/sekyoung/2026_winter_workouts` as the Git Repository (if you did not change the default), and use **Open in VS Code Desktop** on the dev container's own agent, not on the outer workspace. Use **Rebuild** after changing `devcontainer.json`.
+The template stays generic: it asks for a **Git Repository** URL each time you create a workspace (its `git-clone` module clones it, and the dev container is built from that repo's `.devcontainer/`), so one template serves any repo. For this one, create a workspace from `devcontainer`, enter `https://github.com/sekyoung/2026_winter_workouts`, and use **Open in VS Code Desktop** on the dev container's own agent, not on the outer workspace. Use **Rebuild** after changing `devcontainer.json`.
 
 That builds the default (learning) setup. For the practical one, open the folder in VS Code and use "Reopen in Container" → "winter-workouts (practical)".
