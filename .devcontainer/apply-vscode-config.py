@@ -45,8 +45,6 @@ def write_settings(cfg):
 
 
 def find_code_cli():
-    if shutil.which("code"):
-        return shutil.which("code")
     home = str(Path.home())
     # code-server works without a running VS Code window (the remote-cli `code` does not)
     patterns = [
@@ -54,7 +52,10 @@ def find_code_cli():
         f"{home}/.vscode-server/bin/*/bin/code-server",
     ]
     hits = [h for p in patterns for h in glob.glob(p)]
-    return max(hits, key=os.path.getmtime) if hits else None
+    if hits:
+        return max(hits, key=os.path.getmtime)
+    # last resort only: the devcontainer image ships a `code` stub that just prints "not installed"
+    return shutil.which("code")
 
 
 def install_extensions(cfg):
