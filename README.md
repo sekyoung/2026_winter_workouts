@@ -11,4 +11,4 @@ Flagship: data-driven F-16 dynamics (SINDy, Koopman, neural ODE) plus MPC, with 
 
 - `linear-algebra-review/`: problem sheets and review notes for linear algebra (Lay ch. 1–7 plus control and system-ID topics beyond it)
 - `afternoon-workbook/`: afternoon study material: twelve pure-Python lessons (OOP, decorators, generators, packaging), six math-programming modules (NumPy linear algebra to SINDy), twelve git drills, and the day-by-day schedule
-- `.devcontainer/`: dev container configs: learning (VSCodium, no Copilot) and practical (VS Code with Copilot); see its README
+- `.devcontainer/`: dev container configs: learning (VS Code with AI features off) and practical (VS Code with Copilot); see its README

@@ -32,7 +32,7 @@ Accept general types (`Sequence`), return specific ones (`list`).
 
 1. In `exercises.py`, implement `mean`, `first`, `apply_all`, `Stack`, `load_points` **with full type hints**. `FlightPoint` is given.
 2. Write `python/p12_typing_testing/test_mine.py` with at least: one parametrized test for `mean`, one fixture that builds a filled `Stack`, and one `pytest.raises` test. Run it.
-3. Run the type checker: in VSCodium the basedpyright extension shows errors inline; on the command line `pip install basedpyright && basedpyright python/p12_typing_testing/exercises.py`. Then add a deliberate mistake (`mean(["a"])`) and see it flagged.
+3. Run the type checker: in VS Code, Pylance shows errors inline (type checking is set to "standard" in the dev container); on the command line run `basedpyright python/p12_typing_testing/exercises.py` (installed in the container). Then add a deliberate mistake (`mean(["a"])`) and see it flagged.
 
 ## Check yourself
 

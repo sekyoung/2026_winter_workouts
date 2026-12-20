@@ -1,4 +1,4 @@
-// Learning setup (default). Use with VSCodium: no Copilot, no inline AI suggestions.
+// Learning setup (default). Use with VS Code: all AI features off (no Copilot, no chat, no inline suggestions).
 // The practical setup for real PR work with VS Code + Copilot is in .devcontainer/practical/.
 {
   "name": "winter-workouts (learning)",
@@ -9,11 +9,10 @@
   "postCreateCommand": "bash .devcontainer/post-create.sh",
   "customizations": {
     "vscode": {
-      // All of these are on Open VSX, so VSCodium can install them too.
       "extensions": [
         "ms-python.python",
         "ms-python.debugpy",
-        "detachhead.basedpyright",
+        "ms-python.vscode-pylance",
         "charliermarsh.ruff",
         "ms-toolsai.jupyter",
         "mhutchie.git-graph",
@@ -21,11 +20,13 @@
         "redhat.vscode-yaml"
       ],
       "settings": {
+        "chat.disableAIFeatures": true,
         "editor.inlineSuggest.enabled": false,
         "github.copilot.enable": { "*": false },
+        "github.copilot.nextEditSuggestions.enabled": false,
         "python.defaultInterpreterPath": "/usr/local/bin/python",
-        "python.languageServer": "None",
-        "basedpyright.analysis.typeCheckingMode": "standard",
+        "python.languageServer": "Pylance",
+        "python.analysis.typeCheckingMode": "standard",
         "python.testing.pytestEnabled": true,
         "python.testing.unittestEnabled": false,
         "python.testing.cwd": "${workspaceFolder}/afternoon-workbook",
