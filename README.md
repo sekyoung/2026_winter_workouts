@@ -10,3 +10,4 @@ Flagship: data-driven F-16 dynamics (SINDy, Koopman, neural ODE) plus MPC, with 
 ## Folders
 
 - `linear-algebra-review/`: problem sheets and review notes for linear algebra (Lay ch. 1–7 plus control and system-ID topics beyond it)
+- `afternoon-workbook/`: afternoon study material: six tested Python modules (NumPy linear algebra to SINDy), twelve git drills, and the day-by-day schedule

@@ -1,0 +1,738 @@
+{
+ "slots": {
+  "morning": [
+   "09:00",
+   "11:30"
+  ],
+  "code": [
+   "13:30",
+   "16:30"
+  ],
+  "git": [
+   "16:30",
+   "17:30"
+  ]
+ },
+ "days": [
+  {
+   "date": "2026-12-26",
+   "weekday": "Sat",
+   "week": 1,
+   "morning": "Linear algebra: review notes Part II and problem sheet 8 (beyond Lay)",
+   "code": "M01 NumPy as a linear-algebra language, part 1: broadcasting, rref, null space",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m01_numpy_linalg",
+   "git": "G01 Commits that explain themselves",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
+  },
+  {
+   "date": "2026-12-28",
+   "weekday": "Mon",
+   "week": 1,
+   "morning": "Linear algebra: review notes Part II and problem sheet 8 (beyond Lay)",
+   "code": "M01 part 2: LU, modified Gram-Schmidt, power iteration",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m01_numpy_linalg",
+   "git": "G02 Looking at history and undoing safely",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
+  },
+  {
+   "date": "2026-12-29",
+   "weekday": "Tue",
+   "week": 1,
+   "morning": "Linear algebra: review notes Part II and problem sheet 8 (beyond Lay)",
+   "code": "M02 Least squares, part 1: three solvers, conditioning, ridge",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m02_least_squares",
+   "git": "G03 Branches and merging",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
+  },
+  {
+   "date": "2026-12-30",
+   "weekday": "Wed",
+   "week": 1,
+   "morning": "Linear algebra: review notes Part II and problem sheet 8 (beyond Lay)",
+   "code": "M02 part 2: ARX identification and recursive least squares",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m02_least_squares",
+   "git": "G04 Merge conflicts",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
+  },
+  {
+   "date": "2026-12-31",
+   "weekday": "Thu",
+   "week": 1,
+   "morning": "Linear algebra: review notes Part II and problem sheet 8 (beyond Lay)",
+   "code": "M03 SVD, part 1: low rank, compression, pseudoinverse",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m03_svd",
+   "git": "G05 Rebase and cleaning up history",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
+  },
+  {
+   "date": "2027-01-01",
+   "weekday": "Fri",
+   "week": 1,
+   "morning": "Linear algebra: review notes Part II and problem sheet 8 (beyond Lay)",
+   "code": "M03 part 2: PCA and choosing the rank (hard threshold)",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m03_svd",
+   "git": "G06 Remotes: fetch, pull, push",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
+  },
+  {
+   "date": "2027-01-02",
+   "weekday": "Sat",
+   "week": 2,
+   "morning": "Linear algebra: projections, eigen, SVD (MML ch. 3-4) and problem sheets",
+   "code": "M04 Dynamics, part 1: RK4 and convergence order",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m04_dynamics",
+   "git": "G07 Pull-request flow on your own repo",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
+  },
+  {
+   "date": "2027-01-04",
+   "weekday": "Mon",
+   "week": 2,
+   "morning": "Linear algebra: projections, eigen, SVD (MML ch. 3-4) and problem sheets",
+   "code": "M04 part 2: linearize, ZOH discretize, excitation; install AeroBenchVVPython",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m04_dynamics",
+   "git": "G08 Fork and upstream (PySINDy)",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
+  },
+  {
+   "date": "2027-01-05",
+   "weekday": "Tue",
+   "week": 2,
+   "morning": "Linear algebra: projections, eigen, SVD (MML ch. 3-4) and problem sheets",
+   "code": "M05 DMD, part 1: exact DMD, eigenvalues, reconstruction",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m05_dmd",
+   "git": "G09 Tests, linters, pre-commit, CI",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
+  },
+  {
+   "date": "2027-01-06",
+   "weekday": "Wed",
+   "week": 2,
+   "morning": "Linear algebra: projections, eigen, SVD (MML ch. 3-4) and problem sheets",
+   "code": "M05 part 2: delay embedding and DMD with control",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m05_dmd",
+   "git": "G10 Issues, READMEs, PR descriptions",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
+  },
+  {
+   "date": "2027-01-07",
+   "weekday": "Thu",
+   "week": 2,
+   "morning": "Linear algebra: projections, eigen, SVD (MML ch. 3-4) and problem sheets",
+   "code": "M06 SINDy, part 1: library and derivatives",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m06_sindy",
+   "git": "G11 Stash, cherry-pick, reflog",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
+  },
+  {
+   "date": "2027-01-08",
+   "weekday": "Fri",
+   "week": 2,
+   "morning": "Linear algebra: projections, eigen, SVD (MML ch. 3-4) and problem sheets",
+   "code": "M06 part 2: STLSQ, full pipeline, PySINDy comparison",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m06_sindy",
+   "git": "G12 Tags, releases, bisect",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
+  },
+  {
+   "date": "2027-01-09",
+   "weekday": "Sat",
+   "week": 3,
+   "morning": "Probability: rules, Bayes, covariance, multivariate Gaussian (MML ch. 6)",
+   "code": "Flagship: generate F-16 flight data with excitation inputs (AeroBenchVVPython + M04); first SINDy fits",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-01-11",
+   "weekday": "Mon",
+   "week": 3,
+   "morning": "Probability: rules, Bayes, covariance, multivariate Gaussian (MML ch. 6)",
+   "code": "Flagship: generate F-16 flight data with excitation inputs (AeroBenchVVPython + M04); first SINDy fits",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-01-12",
+   "weekday": "Tue",
+   "week": 3,
+   "morning": "Probability: rules, Bayes, covariance, multivariate Gaussian (MML ch. 6)",
+   "code": "Flagship: generate F-16 flight data with excitation inputs (AeroBenchVVPython + M04); first SINDy fits",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-01-13",
+   "weekday": "Wed",
+   "week": 3,
+   "morning": "Probability: rules, Bayes, covariance, multivariate Gaussian (MML ch. 6)",
+   "code": "Flagship: generate F-16 flight data with excitation inputs (AeroBenchVVPython + M04); first SINDy fits",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-01-14",
+   "weekday": "Thu",
+   "week": 3,
+   "morning": "Probability: rules, Bayes, covariance, multivariate Gaussian (MML ch. 6)",
+   "code": "Flagship: generate F-16 flight data with excitation inputs (AeroBenchVVPython + M04); first SINDy fits",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-01-15",
+   "weekday": "Fri",
+   "week": 3,
+   "morning": "Probability: rules, Bayes, covariance, multivariate Gaussian (MML ch. 6)",
+   "code": "Flagship: generate F-16 flight data with excitation inputs (AeroBenchVVPython + M04); first SINDy fits",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-01-16",
+   "weekday": "Sat",
+   "week": 4,
+   "morning": "MML ch. 8-9 (maximum likelihood, linear regression); Strogatz ch. 2-3",
+   "code": "Flagship: SINDy on F-16 longitudinal dynamics; submit first upstream PR",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-01-18",
+   "weekday": "Mon",
+   "week": 4,
+   "morning": "MML ch. 8-9 (maximum likelihood, linear regression); Strogatz ch. 2-3",
+   "code": "Flagship: SINDy on F-16 longitudinal dynamics; submit first upstream PR",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-01-19",
+   "weekday": "Tue",
+   "week": 4,
+   "morning": "MML ch. 8-9 (maximum likelihood, linear regression); Strogatz ch. 2-3",
+   "code": "Flagship: SINDy on F-16 longitudinal dynamics; submit first upstream PR",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-01-20",
+   "weekday": "Wed",
+   "week": 4,
+   "morning": "MML ch. 8-9 (maximum likelihood, linear regression); Strogatz ch. 2-3",
+   "code": "Flagship: SINDy on F-16 longitudinal dynamics; submit first upstream PR",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-01-21",
+   "weekday": "Thu",
+   "week": 4,
+   "morning": "MML ch. 8-9 (maximum likelihood, linear regression); Strogatz ch. 2-3",
+   "code": "Flagship: SINDy on F-16 longitudinal dynamics; submit first upstream PR",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-01-22",
+   "weekday": "Fri",
+   "week": 4,
+   "morning": "MML ch. 8-9 (maximum likelihood, linear regression); Strogatz ch. 2-3",
+   "code": "Flagship: SINDy on F-16 longitudinal dynamics; submit first upstream PR",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-01-23",
+   "weekday": "Sat",
+   "week": 5,
+   "morning": "Strogatz ch. 5-6 (linear systems, phase plane); MML ch. 7 optimization",
+   "code": "Flagship: SINDy validation on held-out manoeuvres; M07 EDMD/Koopman workbook",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-01-25",
+   "weekday": "Mon",
+   "week": 5,
+   "morning": "Strogatz ch. 5-6 (linear systems, phase plane); MML ch. 7 optimization",
+   "code": "Flagship: SINDy validation on held-out manoeuvres; M07 EDMD/Koopman workbook",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-01-26",
+   "weekday": "Tue",
+   "week": 5,
+   "morning": "Strogatz ch. 5-6 (linear systems, phase plane); MML ch. 7 optimization",
+   "code": "Flagship: SINDy validation on held-out manoeuvres; M07 EDMD/Koopman workbook",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-01-27",
+   "weekday": "Wed",
+   "week": 5,
+   "morning": "Strogatz ch. 5-6 (linear systems, phase plane); MML ch. 7 optimization",
+   "code": "Flagship: SINDy validation on held-out manoeuvres; M07 EDMD/Koopman workbook",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-01-28",
+   "weekday": "Thu",
+   "week": 5,
+   "morning": "Strogatz ch. 5-6 (linear systems, phase plane); MML ch. 7 optimization",
+   "code": "Flagship: SINDy validation on held-out manoeuvres; M07 EDMD/Koopman workbook",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-01-29",
+   "weekday": "Fri",
+   "week": 5,
+   "morning": "Strogatz ch. 5-6 (linear systems, phase plane); MML ch. 7 optimization",
+   "code": "Flagship: SINDy validation on held-out manoeuvres; M07 EDMD/Koopman workbook",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-01-30",
+   "weekday": "Sat",
+   "week": 6,
+   "morning": "Strogatz ch. 7-8 (limit cycles, bifurcations); Lagrange multipliers and KKT",
+   "code": "Flagship: EDMD with control on the F-16 (PyKoopman)",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-01",
+   "weekday": "Mon",
+   "week": 6,
+   "morning": "Strogatz ch. 7-8 (limit cycles, bifurcations); Lagrange multipliers and KKT",
+   "code": "Flagship: EDMD with control on the F-16 (PyKoopman)",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-02",
+   "weekday": "Tue",
+   "week": 6,
+   "morning": "Strogatz ch. 7-8 (limit cycles, bifurcations); Lagrange multipliers and KKT",
+   "code": "Flagship: EDMD with control on the F-16 (PyKoopman)",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-03",
+   "weekday": "Wed",
+   "week": 6,
+   "morning": "Strogatz ch. 7-8 (limit cycles, bifurcations); Lagrange multipliers and KKT",
+   "code": "Flagship: EDMD with control on the F-16 (PyKoopman)",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-04",
+   "weekday": "Thu",
+   "week": 6,
+   "morning": "Strogatz ch. 7-8 (limit cycles, bifurcations); Lagrange multipliers and KKT",
+   "code": "Flagship: EDMD with control on the F-16 (PyKoopman)",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-05",
+   "weekday": "Fri",
+   "week": 6,
+   "morning": "Strogatz ch. 7-8 (limit cycles, bifurcations); Lagrange multipliers and KKT",
+   "code": "Flagship: EDMD with control on the F-16 (PyKoopman)",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-06",
+   "weekday": "Sat",
+   "week": 7,
+   "morning": "Modern Robotics ch. 2-3 (configuration space, SO(3)/SE(3))",
+   "code": "Flagship: neural ODE baseline in PyTorch (M08 workbook); Gate 2",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-08",
+   "weekday": "Mon",
+   "week": 7,
+   "morning": "Modern Robotics ch. 2-3 (configuration space, SO(3)/SE(3))",
+   "code": "Flagship: neural ODE baseline in PyTorch (M08 workbook); Gate 2",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-09",
+   "weekday": "Tue",
+   "week": 7,
+   "morning": "Modern Robotics ch. 2-3 (configuration space, SO(3)/SE(3))",
+   "code": "Flagship: neural ODE baseline in PyTorch (M08 workbook); Gate 2",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-10",
+   "weekday": "Wed",
+   "week": 7,
+   "morning": "Modern Robotics ch. 2-3 (configuration space, SO(3)/SE(3))",
+   "code": "Flagship: neural ODE baseline in PyTorch (M08 workbook); Gate 2",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-11",
+   "weekday": "Thu",
+   "week": 7,
+   "morning": "Modern Robotics ch. 2-3 (configuration space, SO(3)/SE(3))",
+   "code": "Flagship: neural ODE baseline in PyTorch (M08 workbook); Gate 2",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-12",
+   "weekday": "Fri",
+   "week": 7,
+   "morning": "Modern Robotics ch. 2-3 (configuration space, SO(3)/SE(3))",
+   "code": "Flagship: neural ODE baseline in PyTorch (M08 workbook); Gate 2",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-13",
+   "weekday": "Sat",
+   "week": 8,
+   "morning": "Modern Robotics ch. 4; Lagrangian/Hamiltonian review",
+   "code": "Flagship: MPC on each identified model vs MPC on the true model (M09 workbook)",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-15",
+   "weekday": "Mon",
+   "week": 8,
+   "morning": "Modern Robotics ch. 4; Lagrangian/Hamiltonian review",
+   "code": "Flagship: MPC on each identified model vs MPC on the true model (M09 workbook)",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-16",
+   "weekday": "Tue",
+   "week": 8,
+   "morning": "Modern Robotics ch. 4; Lagrangian/Hamiltonian review",
+   "code": "Flagship: MPC on each identified model vs MPC on the true model (M09 workbook)",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-17",
+   "weekday": "Wed",
+   "week": 8,
+   "morning": "Modern Robotics ch. 4; Lagrangian/Hamiltonian review",
+   "code": "Flagship: MPC on each identified model vs MPC on the true model (M09 workbook)",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-18",
+   "weekday": "Thu",
+   "week": 8,
+   "morning": "Modern Robotics ch. 4; Lagrangian/Hamiltonian review",
+   "code": "Flagship: MPC on each identified model vs MPC on the true model (M09 workbook)",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-19",
+   "weekday": "Fri",
+   "week": 8,
+   "morning": "Modern Robotics ch. 4; Lagrangian/Hamiltonian review",
+   "code": "Flagship: MPC on each identified model vs MPC on the true model (M09 workbook)",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-20",
+   "weekday": "Sat",
+   "week": 9,
+   "morning": "Modern Robotics ch. 8 (dynamics of open chains)",
+   "code": "Flagship: robustness of each MPC under noise and model error; PR 2",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-22",
+   "weekday": "Mon",
+   "week": 9,
+   "morning": "Modern Robotics ch. 8 (dynamics of open chains)",
+   "code": "Flagship: robustness of each MPC under noise and model error; PR 2",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-23",
+   "weekday": "Tue",
+   "week": 9,
+   "morning": "Modern Robotics ch. 8 (dynamics of open chains)",
+   "code": "Flagship: robustness of each MPC under noise and model error; PR 2",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-24",
+   "weekday": "Wed",
+   "week": 9,
+   "morning": "Modern Robotics ch. 8 (dynamics of open chains)",
+   "code": "Flagship: robustness of each MPC under noise and model error; PR 2",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-25",
+   "weekday": "Thu",
+   "week": 9,
+   "morning": "Modern Robotics ch. 8 (dynamics of open chains)",
+   "code": "Flagship: robustness of each MPC under noise and model error; PR 2",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-26",
+   "weekday": "Fri",
+   "week": 9,
+   "morning": "Modern Robotics ch. 8 (dynamics of open chains)",
+   "code": "Flagship: robustness of each MPC under noise and model error; PR 2",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-02-27",
+   "weekday": "Sat",
+   "week": 10,
+   "morning": "Optional: Kalman filter (linear, extended, unscented)",
+   "code": "Flagship: final F-16 benchmark; PR 3",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-03-01",
+   "weekday": "Mon",
+   "week": 10,
+   "morning": "Optional: Kalman filter (linear, extended, unscented)",
+   "code": "Flagship: final F-16 benchmark; PR 3",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-03-02",
+   "weekday": "Tue",
+   "week": 10,
+   "morning": "Optional: Kalman filter (linear, extended, unscented)",
+   "code": "Flagship: final F-16 benchmark; PR 3",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-03-03",
+   "weekday": "Wed",
+   "week": 10,
+   "morning": "Optional: Kalman filter (linear, extended, unscented)",
+   "code": "Flagship: final F-16 benchmark; PR 3",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-03-04",
+   "weekday": "Thu",
+   "week": 10,
+   "morning": "Optional: Kalman filter (linear, extended, unscented)",
+   "code": "Flagship: final F-16 benchmark; PR 3",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-03-05",
+   "weekday": "Fri",
+   "week": 10,
+   "morning": "Optional: Kalman filter (linear, extended, unscented)",
+   "code": "Flagship: final F-16 benchmark; PR 3",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-03-06",
+   "weekday": "Sat",
+   "week": 11,
+   "morning": "Light: re-derive what the write-up needs",
+   "code": "Flagship: write-up, plots, upstream example notebooks",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-03-08",
+   "weekday": "Mon",
+   "week": 11,
+   "morning": "Light: re-derive what the write-up needs",
+   "code": "Flagship: write-up, plots, upstream example notebooks",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-03-09",
+   "weekday": "Tue",
+   "week": 11,
+   "morning": "Light: re-derive what the write-up needs",
+   "code": "Flagship: write-up, plots, upstream example notebooks",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-03-10",
+   "weekday": "Wed",
+   "week": 11,
+   "morning": "Light: re-derive what the write-up needs",
+   "code": "Flagship: write-up, plots, upstream example notebooks",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-03-11",
+   "weekday": "Thu",
+   "week": 11,
+   "morning": "Light: re-derive what the write-up needs",
+   "code": "Flagship: write-up, plots, upstream example notebooks",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-03-12",
+   "weekday": "Fri",
+   "week": 11,
+   "morning": "Light: re-derive what the write-up needs",
+   "code": "Flagship: write-up, plots, upstream example notebooks",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-03-13",
+   "weekday": "Sat",
+   "week": 12,
+   "morning": "Light: re-derive what the write-up needs",
+   "code": "Flagship: posts, CONTRIBUTIONS.md, tidy repos",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-03-15",
+   "weekday": "Mon",
+   "week": 12,
+   "morning": "Light: re-derive what the write-up needs",
+   "code": "Flagship: posts, CONTRIBUTIONS.md, tidy repos",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-03-16",
+   "weekday": "Tue",
+   "week": 12,
+   "morning": "Light: re-derive what the write-up needs",
+   "code": "Flagship: posts, CONTRIBUTIONS.md, tidy repos",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-03-17",
+   "weekday": "Wed",
+   "week": 12,
+   "morning": "Light: re-derive what the write-up needs",
+   "code": "Flagship: posts, CONTRIBUTIONS.md, tidy repos",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-03-18",
+   "weekday": "Thu",
+   "week": 12,
+   "morning": "Light: re-derive what the write-up needs",
+   "code": "Flagship: posts, CONTRIBUTIONS.md, tidy repos",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  },
+  {
+   "date": "2027-03-19",
+   "weekday": "Fri",
+   "week": 12,
+   "morning": "Light: re-derive what the write-up needs",
+   "code": "Flagship: posts, CONTRIBUTIONS.md, tidy repos",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
+   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+  }
+ ]
+}
