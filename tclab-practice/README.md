@@ -14,7 +14,7 @@ Everything here runs on the real kit or on the `tclab` simulator (same API), so 
 | Weeks | Dates | Topic | Ties to |
 | --- | --- | --- | --- |
 | 3–4 | Jan 11 – Jan 22 | System ID deep dive: both heaters (MIMO ARX), recursive least squares online, parameter uncertainty, PySINDy with control, validation on a fresh day | M02, M06, flagship SINDy weeks |
-| 5–6 | Jan 23 – Feb 5 | PID: IMC tuning from the identified FOPDT, anti-windup, set-point and disturbance tests (heater 2 as disturbance), sim vs real | Strogatz / linear systems mornings |
+| 5–6 | Jan 23 – Feb 4 (Feb 5 off) | PID: IMC tuning from the identified FOPDT, anti-windup, set-point and disturbance tests (heater 2 as disturbance), sim vs real | Strogatz / linear systems mornings |
 | 7 | Feb 10 – Feb 12 | State space: ZOH-discretize the energy-balance model, pole placement, LQR with integral action | M04, Seollal week (Feb 6, 8, 9 off) |
 | 8–9 | Feb 13 – Feb 26 | MPC as a QP with the identified model, input limits 0–100 %, then MPC with model mismatch (ARX vs SINDy model), both heaters | M09, flagship MPC weeks |
 | 10 | Feb 27 – Mar 5 | Kalman filter for the heater state, MPC + estimator (Mar 1 off) | optional Kalman mornings |

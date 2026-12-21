@@ -1,7 +1,7 @@
 # 2026 winter workouts
 
 Winter 2026-27 plan (Dec 26, 2026 to Mar 19, 2027): open-source physics, control and physical AI.
-Flagship: data-driven F-16 dynamics (SINDy, Koopman, neural ODE) plus MPC, with theory mornings and project afternoons. From Jan 2 the afternoon programming block ends with TCLab hardware practice. Korean public holidays are days off (Jan 1, Feb 6–9, Mar 1); the day-by-day schedule is `afternoon-workbook/schedule.md`.
+Flagship: data-driven F-16 dynamics (SINDy, Koopman, neural ODE) plus MPC, with theory mornings and project afternoons. From Jan 2 the afternoon programming block ends with TCLab hardware practice. Korean public holidays are days off (Jan 1, Feb 6–9, Mar 1), and Feb 5 is a personal day off; the day-by-day schedule is `afternoon-workbook/schedule.md`.
 
 - `Open-source physics, control and physical AI - plan.md`: the full plan
 - `Winter Plan Tracker 2026-27 (two tracks).pdf`: printable weekly tracker

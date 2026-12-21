@@ -23,7 +23,8 @@
   "2027-02-07": "Seollal",
   "2027-02-08": "Seollal holiday",
   "2027-02-09": "Seollal substitute holiday",
-  "2027-03-01": "Samiljeol (Independence Movement Day)"
+  "2027-03-01": "Samiljeol (Independence Movement Day)",
+  "2027-02-05": "personal day off"
  },
  "days": [
   {
@@ -776,30 +777,6 @@
   {
    "date": "2027-02-04",
    "weekday": "Thu",
-   "week": 6,
-   "morning": "Strogatz ch. 7-8 (limit cycles, bifurcations); Lagrange multipliers and KKT",
-   "python": null,
-   "python_link": null,
-   "code": "Flagship: EDMD with control on the F-16 (PyKoopman)",
-   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
-   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
-   "tclab": "PID: IMC tuning from the FOPDT, anti-windup, set-point and disturbance tests",
-   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
-   "times": {
-    "code": [
-     "13:30",
-     "15:30"
-    ],
-    "tclab": [
-     "15:30",
-     "16:30"
-    ]
-   }
-  },
-  {
-   "date": "2027-02-05",
-   "weekday": "Fri",
    "week": 6,
    "morning": "Strogatz ch. 7-8 (limit cycles, bifurcations); Lagrange multipliers and KKT",
    "python": null,
