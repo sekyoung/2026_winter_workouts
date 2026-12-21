@@ -17,6 +17,14 @@
    "17:30"
   ]
  },
+ "holidays": {
+  "2027-01-01": "New Year's Day",
+  "2027-02-06": "Seollal holiday",
+  "2027-02-07": "Seollal",
+  "2027-02-08": "Seollal holiday",
+  "2027-02-09": "Seollal substitute holiday",
+  "2027-03-01": "Samiljeol (Independence Movement Day)"
+ },
  "days": [
   {
    "date": "2026-12-26",
@@ -28,7 +36,10 @@
    "code": "M01 NumPy as a linear-algebra language, part 1: broadcasting, rref, null space",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m01_numpy_linalg",
    "git": "G01 Commits that explain themselves",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md",
+   "tclab": null,
+   "tclab_link": null,
+   "times": {}
   },
   {
    "date": "2026-12-28",
@@ -40,7 +51,10 @@
    "code": "M01 part 2: LU, modified Gram-Schmidt, power iteration",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m01_numpy_linalg",
    "git": "G02 Looking at history and undoing safely",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md",
+   "tclab": null,
+   "tclab_link": null,
+   "times": {}
   },
   {
    "date": "2026-12-29",
@@ -52,7 +66,10 @@
    "code": "M02 Least squares, part 1: three solvers, conditioning, ridge",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m02_least_squares",
    "git": "G03 Branches and merging",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md",
+   "tclab": null,
+   "tclab_link": null,
+   "times": {}
   },
   {
    "date": "2026-12-30",
@@ -64,7 +81,10 @@
    "code": "M02 part 2: ARX identification and recursive least squares",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m02_least_squares",
    "git": "G04 Merge conflicts",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md",
+   "tclab": null,
+   "tclab_link": null,
+   "times": {}
   },
   {
    "date": "2026-12-31",
@@ -76,23 +96,38 @@
    "code": "M03 SVD, part 1: low rank, compression, pseudoinverse",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m03_svd",
    "git": "G05 Rebase and cleaning up history",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md",
+   "tclab": null,
+   "tclab_link": null,
+   "times": {}
   },
   {
-   "date": "2027-01-01",
-   "weekday": "Fri",
-   "week": 1,
-   "morning": "Linear algebra: review notes Part II and problem sheet 8 (beyond Lay)",
+   "date": "2027-01-02",
+   "weekday": "Sat",
+   "week": 2,
+   "morning": "Linear algebra: projections, eigen, SVD (MML ch. 3-4) and problem sheets",
    "python": "P06 Dunder methods (Vector, Polynomial)",
    "python_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/p06_dunder",
    "code": "M03 part 2: PCA and choosing the rank (hard threshold)",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m03_svd",
    "git": "G06 Remotes: fetch, pull, push",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md",
+   "tclab": "L01 First contact: setup, LED, sensor noise, heater at 50 %",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "14:30",
+     "16:00"
+    ],
+    "tclab": [
+     "16:00",
+     "16:30"
+    ]
+   }
   },
   {
-   "date": "2027-01-02",
-   "weekday": "Sat",
+   "date": "2027-01-04",
+   "weekday": "Mon",
    "week": 2,
    "morning": "Linear algebra: projections, eigen, SVD (MML ch. 3-4) and problem sheets",
    "python": "P07 Inheritance, super(), composition",
@@ -100,11 +135,23 @@
    "code": "M04 Dynamics, part 1: RK4 and convergence order",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m04_dynamics",
    "git": "G07 Pull-request flow on your own repo",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md",
+   "tclab": "L02 Step test (20 min run, by-eye K, tau, theta)",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "14:30",
+     "16:00"
+    ],
+    "tclab": [
+     "16:00",
+     "16:30"
+    ]
+   }
   },
   {
-   "date": "2027-01-04",
-   "weekday": "Mon",
+   "date": "2027-01-05",
+   "weekday": "Tue",
    "week": 2,
    "morning": "Linear algebra: projections, eigen, SVD (MML ch. 3-4) and problem sheets",
    "python": "P08 Abstract base classes and Protocols",
@@ -112,11 +159,23 @@
    "code": "M04 part 2: linearize, ZOH discretize, excitation; install AeroBenchVVPython",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m04_dynamics",
    "git": "G08 Fork and upstream (PySINDy)",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md",
+   "tclab": "L03 FOPDT by least squares (ARX, M02/M04)",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "14:30",
+     "16:00"
+    ],
+    "tclab": [
+     "16:00",
+     "16:30"
+    ]
+   }
   },
   {
-   "date": "2027-01-05",
-   "weekday": "Tue",
+   "date": "2027-01-06",
+   "weekday": "Wed",
    "week": 2,
    "morning": "Linear algebra: projections, eigen, SVD (MML ch. 3-4) and problem sheets",
    "python": "P09 dataclasses and enums",
@@ -124,11 +183,23 @@
    "code": "M05 DMD, part 1: exact DMD, eigenvalues, reconstruction",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m05_dmd",
    "git": "G09 Tests, linters, pre-commit, CI",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md",
+   "tclab": "L04 Dead-time scan; same step on the simulator",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "14:30",
+     "16:00"
+    ],
+    "tclab": [
+     "16:00",
+     "16:30"
+    ]
+   }
   },
   {
-   "date": "2027-01-06",
-   "weekday": "Wed",
+   "date": "2027-01-07",
+   "weekday": "Thu",
    "week": 2,
    "morning": "Linear algebra: projections, eigen, SVD (MML ch. 3-4) and problem sheets",
    "python": "P10 Exceptions and context managers",
@@ -136,11 +207,23 @@
    "code": "M05 part 2: delay embedding and DMD with control",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m05_dmd",
    "git": "G10 Issues, READMEs, PR descriptions",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md",
+   "tclab": "L05 PRBS validation run; energy-balance fit",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "14:30",
+     "16:00"
+    ],
+    "tclab": [
+     "16:00",
+     "16:30"
+    ]
+   }
   },
   {
-   "date": "2027-01-07",
-   "weekday": "Thu",
+   "date": "2027-01-08",
+   "weekday": "Fri",
    "week": 2,
    "morning": "Linear algebra: projections, eigen, SVD (MML ch. 3-4) and problem sheets",
    "python": "P11 Packages, modules, command line",
@@ -148,31 +231,43 @@
    "code": "M06 SINDy, part 1: library and derivatives",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m06_sindy",
    "git": "G11 Stash, cherry-pick, reflog",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
-  },
-  {
-   "date": "2027-01-08",
-   "weekday": "Fri",
-   "week": 2,
-   "morning": "Linear algebra: projections, eigen, SVD (MML ch. 3-4) and problem sheets",
-   "python": "P12 Type hints and writing your own tests",
-   "python_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/p12_typing_testing",
-   "code": "M06 part 2: STLSQ, full pipeline, PySINDy comparison",
-   "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m06_sindy",
-   "git": "G12 Tags, releases, bisect",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md",
+   "tclab": "L06 SINDy on the logged data (M06)",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "14:30",
+     "16:00"
+    ],
+    "tclab": [
+     "16:00",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-01-09",
    "weekday": "Sat",
    "week": 3,
    "morning": "Probability: rules, Bayes, covariance, multivariate Gaussian (MML ch. 6)",
-   "python": null,
-   "python_link": null,
-   "code": "Flagship: generate F-16 flight data with excitation inputs (AeroBenchVVPython + M04); first SINDy fits",
-   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
-   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "python": "P12 Type hints and writing your own tests",
+   "python_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/p12_typing_testing",
+   "code": "M06 part 2: STLSQ, full pipeline, PySINDy comparison",
+   "code_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/python/m06_sindy",
+   "git": "G12 Tags, releases, bisect",
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md",
+   "tclab": "L07 Validate all models on the PRBS run; PR",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "14:30",
+     "16:00"
+    ],
+    "tclab": [
+     "16:00",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-01-11",
@@ -184,7 +279,19 @@
    "code": "Flagship: generate F-16 flight data with excitation inputs (AeroBenchVVPython + M04); first SINDy fits",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "System ID deep dive: both heaters, RLS online, PySINDy with control",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-01-12",
@@ -196,7 +303,19 @@
    "code": "Flagship: generate F-16 flight data with excitation inputs (AeroBenchVVPython + M04); first SINDy fits",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "System ID deep dive: both heaters, RLS online, PySINDy with control",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-01-13",
@@ -208,7 +327,19 @@
    "code": "Flagship: generate F-16 flight data with excitation inputs (AeroBenchVVPython + M04); first SINDy fits",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "System ID deep dive: both heaters, RLS online, PySINDy with control",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-01-14",
@@ -220,7 +351,19 @@
    "code": "Flagship: generate F-16 flight data with excitation inputs (AeroBenchVVPython + M04); first SINDy fits",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "System ID deep dive: both heaters, RLS online, PySINDy with control",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-01-15",
@@ -232,7 +375,19 @@
    "code": "Flagship: generate F-16 flight data with excitation inputs (AeroBenchVVPython + M04); first SINDy fits",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "System ID deep dive: both heaters, RLS online, PySINDy with control",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-01-16",
@@ -244,7 +399,19 @@
    "code": "Flagship: SINDy on F-16 longitudinal dynamics; submit first upstream PR",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "System ID deep dive: both heaters, RLS online, PySINDy with control",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-01-18",
@@ -256,7 +423,19 @@
    "code": "Flagship: SINDy on F-16 longitudinal dynamics; submit first upstream PR",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "System ID deep dive: both heaters, RLS online, PySINDy with control",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-01-19",
@@ -268,7 +447,19 @@
    "code": "Flagship: SINDy on F-16 longitudinal dynamics; submit first upstream PR",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "System ID deep dive: both heaters, RLS online, PySINDy with control",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-01-20",
@@ -280,7 +471,19 @@
    "code": "Flagship: SINDy on F-16 longitudinal dynamics; submit first upstream PR",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "System ID deep dive: both heaters, RLS online, PySINDy with control",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-01-21",
@@ -292,7 +495,19 @@
    "code": "Flagship: SINDy on F-16 longitudinal dynamics; submit first upstream PR",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "System ID deep dive: both heaters, RLS online, PySINDy with control",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-01-22",
@@ -304,7 +519,19 @@
    "code": "Flagship: SINDy on F-16 longitudinal dynamics; submit first upstream PR",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "System ID deep dive: both heaters, RLS online, PySINDy with control",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-01-23",
@@ -316,7 +543,19 @@
    "code": "Flagship: SINDy validation on held-out manoeuvres; M07 EDMD/Koopman workbook",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "PID: IMC tuning from the FOPDT, anti-windup, set-point and disturbance tests",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-01-25",
@@ -328,7 +567,19 @@
    "code": "Flagship: SINDy validation on held-out manoeuvres; M07 EDMD/Koopman workbook",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "PID: IMC tuning from the FOPDT, anti-windup, set-point and disturbance tests",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-01-26",
@@ -340,7 +591,19 @@
    "code": "Flagship: SINDy validation on held-out manoeuvres; M07 EDMD/Koopman workbook",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "PID: IMC tuning from the FOPDT, anti-windup, set-point and disturbance tests",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-01-27",
@@ -352,7 +615,19 @@
    "code": "Flagship: SINDy validation on held-out manoeuvres; M07 EDMD/Koopman workbook",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "PID: IMC tuning from the FOPDT, anti-windup, set-point and disturbance tests",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-01-28",
@@ -364,7 +639,19 @@
    "code": "Flagship: SINDy validation on held-out manoeuvres; M07 EDMD/Koopman workbook",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "PID: IMC tuning from the FOPDT, anti-windup, set-point and disturbance tests",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-01-29",
@@ -376,7 +663,19 @@
    "code": "Flagship: SINDy validation on held-out manoeuvres; M07 EDMD/Koopman workbook",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "PID: IMC tuning from the FOPDT, anti-windup, set-point and disturbance tests",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-01-30",
@@ -388,7 +687,19 @@
    "code": "Flagship: EDMD with control on the F-16 (PyKoopman)",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "PID: IMC tuning from the FOPDT, anti-windup, set-point and disturbance tests",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-02-01",
@@ -400,7 +711,19 @@
    "code": "Flagship: EDMD with control on the F-16 (PyKoopman)",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "PID: IMC tuning from the FOPDT, anti-windup, set-point and disturbance tests",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-02-02",
@@ -412,7 +735,19 @@
    "code": "Flagship: EDMD with control on the F-16 (PyKoopman)",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "PID: IMC tuning from the FOPDT, anti-windup, set-point and disturbance tests",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-02-03",
@@ -424,7 +759,19 @@
    "code": "Flagship: EDMD with control on the F-16 (PyKoopman)",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "PID: IMC tuning from the FOPDT, anti-windup, set-point and disturbance tests",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-02-04",
@@ -436,7 +783,19 @@
    "code": "Flagship: EDMD with control on the F-16 (PyKoopman)",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "PID: IMC tuning from the FOPDT, anti-windup, set-point and disturbance tests",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-02-05",
@@ -448,43 +807,19 @@
    "code": "Flagship: EDMD with control on the F-16 (PyKoopman)",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
-  },
-  {
-   "date": "2027-02-06",
-   "weekday": "Sat",
-   "week": 7,
-   "morning": "Modern Robotics ch. 2-3 (configuration space, SO(3)/SE(3))",
-   "python": null,
-   "python_link": null,
-   "code": "Flagship: neural ODE baseline in PyTorch (M08 workbook); Gate 2",
-   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
-   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
-  },
-  {
-   "date": "2027-02-08",
-   "weekday": "Mon",
-   "week": 7,
-   "morning": "Modern Robotics ch. 2-3 (configuration space, SO(3)/SE(3))",
-   "python": null,
-   "python_link": null,
-   "code": "Flagship: neural ODE baseline in PyTorch (M08 workbook); Gate 2",
-   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
-   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
-  },
-  {
-   "date": "2027-02-09",
-   "weekday": "Tue",
-   "week": 7,
-   "morning": "Modern Robotics ch. 2-3 (configuration space, SO(3)/SE(3))",
-   "python": null,
-   "python_link": null,
-   "code": "Flagship: neural ODE baseline in PyTorch (M08 workbook); Gate 2",
-   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
-   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "PID: IMC tuning from the FOPDT, anti-windup, set-point and disturbance tests",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-02-10",
@@ -496,7 +831,19 @@
    "code": "Flagship: neural ODE baseline in PyTorch (M08 workbook); Gate 2",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "State space: discretize, pole placement, LQR with integral action",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-02-11",
@@ -508,7 +855,19 @@
    "code": "Flagship: neural ODE baseline in PyTorch (M08 workbook); Gate 2",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "State space: discretize, pole placement, LQR with integral action",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-02-12",
@@ -520,7 +879,19 @@
    "code": "Flagship: neural ODE baseline in PyTorch (M08 workbook); Gate 2",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "State space: discretize, pole placement, LQR with integral action",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-02-13",
@@ -532,7 +903,19 @@
    "code": "Flagship: MPC on each identified model vs MPC on the true model (M09 workbook)",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "MPC as a QP with the identified model; then model mismatch, both heaters (M09)",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-02-15",
@@ -544,7 +927,19 @@
    "code": "Flagship: MPC on each identified model vs MPC on the true model (M09 workbook)",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "MPC as a QP with the identified model; then model mismatch, both heaters (M09)",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-02-16",
@@ -556,7 +951,19 @@
    "code": "Flagship: MPC on each identified model vs MPC on the true model (M09 workbook)",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "MPC as a QP with the identified model; then model mismatch, both heaters (M09)",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-02-17",
@@ -568,7 +975,19 @@
    "code": "Flagship: MPC on each identified model vs MPC on the true model (M09 workbook)",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "MPC as a QP with the identified model; then model mismatch, both heaters (M09)",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-02-18",
@@ -580,7 +999,19 @@
    "code": "Flagship: MPC on each identified model vs MPC on the true model (M09 workbook)",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "MPC as a QP with the identified model; then model mismatch, both heaters (M09)",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-02-19",
@@ -592,7 +1023,19 @@
    "code": "Flagship: MPC on each identified model vs MPC on the true model (M09 workbook)",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "MPC as a QP with the identified model; then model mismatch, both heaters (M09)",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-02-20",
@@ -604,7 +1047,19 @@
    "code": "Flagship: robustness of each MPC under noise and model error; PR 2",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "MPC as a QP with the identified model; then model mismatch, both heaters (M09)",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-02-22",
@@ -616,7 +1071,19 @@
    "code": "Flagship: robustness of each MPC under noise and model error; PR 2",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "MPC as a QP with the identified model; then model mismatch, both heaters (M09)",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-02-23",
@@ -628,7 +1095,19 @@
    "code": "Flagship: robustness of each MPC under noise and model error; PR 2",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "MPC as a QP with the identified model; then model mismatch, both heaters (M09)",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-02-24",
@@ -640,7 +1119,19 @@
    "code": "Flagship: robustness of each MPC under noise and model error; PR 2",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "MPC as a QP with the identified model; then model mismatch, both heaters (M09)",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-02-25",
@@ -652,7 +1143,19 @@
    "code": "Flagship: robustness of each MPC under noise and model error; PR 2",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "MPC as a QP with the identified model; then model mismatch, both heaters (M09)",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-02-26",
@@ -664,7 +1167,19 @@
    "code": "Flagship: robustness of each MPC under noise and model error; PR 2",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "MPC as a QP with the identified model; then model mismatch, both heaters (M09)",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-02-27",
@@ -676,19 +1191,19 @@
    "code": "Flagship: final F-16 benchmark; PR 3",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
-  },
-  {
-   "date": "2027-03-01",
-   "weekday": "Mon",
-   "week": 10,
-   "morning": "Optional: Kalman filter (linear, extended, unscented)",
-   "python": null,
-   "python_link": null,
-   "code": "Flagship: final F-16 benchmark; PR 3",
-   "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
-   "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "Kalman filter for the heater state; MPC + estimator",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-03-02",
@@ -700,7 +1215,19 @@
    "code": "Flagship: final F-16 benchmark; PR 3",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "Kalman filter for the heater state; MPC + estimator",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-03-03",
@@ -712,7 +1239,19 @@
    "code": "Flagship: final F-16 benchmark; PR 3",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "Kalman filter for the heater state; MPC + estimator",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-03-04",
@@ -724,7 +1263,19 @@
    "code": "Flagship: final F-16 benchmark; PR 3",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "Kalman filter for the heater state; MPC + estimator",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-03-05",
@@ -736,7 +1287,19 @@
    "code": "Flagship: final F-16 benchmark; PR 3",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "Kalman filter for the heater state; MPC + estimator",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-03-06",
@@ -748,7 +1311,19 @@
    "code": "Flagship: write-up, plots, upstream example notebooks",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "Write-up: compare identified models and controllers on real data",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-03-08",
@@ -760,7 +1335,19 @@
    "code": "Flagship: write-up, plots, upstream example notebooks",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "Write-up: compare identified models and controllers on real data",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-03-09",
@@ -772,7 +1359,19 @@
    "code": "Flagship: write-up, plots, upstream example notebooks",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "Write-up: compare identified models and controllers on real data",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-03-10",
@@ -784,7 +1383,19 @@
    "code": "Flagship: write-up, plots, upstream example notebooks",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "Write-up: compare identified models and controllers on real data",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-03-11",
@@ -796,7 +1407,19 @@
    "code": "Flagship: write-up, plots, upstream example notebooks",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "Write-up: compare identified models and controllers on real data",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-03-12",
@@ -808,7 +1431,19 @@
    "code": "Flagship: write-up, plots, upstream example notebooks",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "Write-up: compare identified models and controllers on real data",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-03-13",
@@ -820,7 +1455,19 @@
    "code": "Flagship: posts, CONTRIBUTIONS.md, tidy repos",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "Write-up: compare identified models and controllers on real data",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-03-15",
@@ -832,7 +1479,19 @@
    "code": "Flagship: posts, CONTRIBUTIONS.md, tidy repos",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "Write-up: compare identified models and controllers on real data",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-03-16",
@@ -844,7 +1503,19 @@
    "code": "Flagship: posts, CONTRIBUTIONS.md, tidy repos",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "Write-up: compare identified models and controllers on real data",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-03-17",
@@ -856,7 +1527,19 @@
    "code": "Flagship: posts, CONTRIBUTIONS.md, tidy repos",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "Write-up: compare identified models and controllers on real data",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-03-18",
@@ -868,7 +1551,19 @@
    "code": "Flagship: posts, CONTRIBUTIONS.md, tidy repos",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "Write-up: compare identified models and controllers on real data",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   },
   {
    "date": "2027-03-19",
@@ -880,7 +1575,19 @@
    "code": "Flagship: posts, CONTRIBUTIONS.md, tidy repos",
    "code_link": "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%20physics%2C%20control%20and%20physical%20AI%20-%20plan.md",
    "git": "Standing hour: upstream PR reviews, flagship PR flow, read one merged upstream PR",
-   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour"
+   "git_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/afternoon-workbook/git-lab/drills.md#weeks-312--the-standing-hour",
+   "tclab": "Write-up: compare identified models and controllers on real data",
+   "tclab_link": "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice",
+   "times": {
+    "code": [
+     "13:30",
+     "15:30"
+    ],
+    "tclab": [
+     "15:30",
+     "16:30"
+    ]
+   }
   }
  ]
 }

@@ -1,6 +1,8 @@
 """Write schedule.md (and schedule.json, used to fill the calendar) for the afternoon workbook.
 
 Study days are Monday to Saturday, Sunday off, from Sat Dec 26, 2026 to Fri Mar 19, 2027.
+Korean public holidays (red days) are days off too: see HOLIDAYS.
+TCLab practice (../tclab-practice) starts Sat Jan 2, 2027 and takes the end of the programming block.
 Plan weeks start on Saturday, as in the winter plan (week 1 = Dec 26).
 Edit the tables below and re-run:  python tools/make_schedule.py
 """
@@ -12,6 +14,44 @@ START, END = dt.date(2026, 12, 26), dt.date(2027, 3, 19)
 SLOTS = {"morning": ("09:00", "11:30"), "python": ("13:30", "14:30"), "code": ("14:30", "16:30"), "git": ("16:30", "17:30")}
 # From week 3 there is no separate Python hour: the code block runs 13:30-16:30.
 FLAGSHIP_CODE = ("13:30", "16:30")
+
+# Korean public holidays in the plan period (no study). Dec 25 falls before the start.
+HOLIDAYS = {
+    dt.date(2027, 1, 1): "New Year's Day",
+    dt.date(2027, 2, 6): "Seollal holiday",
+    dt.date(2027, 2, 7): "Seollal",
+    dt.date(2027, 2, 8): "Seollal holiday",
+    dt.date(2027, 2, 9): "Seollal substitute holiday",
+    dt.date(2027, 3, 1): "Samiljeol (Independence Movement Day)",
+}
+
+# TCLab hardware practice from Jan 2: last 30 min of the math block on workbook days,
+# last hour of the flagship block from week 3.
+TCLAB_START = dt.date(2027, 1, 2)
+TCLAB_WORKBOOK = {"code": ("14:30", "16:00"), "tclab": ("16:00", "16:30")}
+TCLAB_FLAGSHIP = {"code": ("13:30", "15:30"), "tclab": ("15:30", "16:30")}
+TCLAB_LABS = [  # workbook days on/after TCLAB_START, in order
+    "L01 First contact: setup, LED, sensor noise, heater at 50 %",
+    "L02 Step test (20 min run, by-eye K, tau, theta)",
+    "L03 FOPDT by least squares (ARX, M02/M04)",
+    "L04 Dead-time scan; same step on the simulator",
+    "L05 PRBS validation run; energy-balance fit",
+    "L06 SINDy on the logged data (M06)",
+    "L07 Validate all models on the PRBS run; PR",
+]
+TCLAB_WEEKS = {  # plan week -> TCLab topic (weeks 3-12)
+    3: "System ID deep dive: both heaters, RLS online, PySINDy with control",
+    4: "System ID deep dive: both heaters, RLS online, PySINDy with control",
+    5: "PID: IMC tuning from the FOPDT, anti-windup, set-point and disturbance tests",
+    6: "PID: IMC tuning from the FOPDT, anti-windup, set-point and disturbance tests",
+    7: "State space: discretize, pole placement, LQR with integral action",
+    8: "MPC as a QP with the identified model; then model mismatch, both heaters (M09)",
+    9: "MPC as a QP with the identified model; then model mismatch, both heaters (M09)",
+    10: "Kalman filter for the heater state; MPC + estimator",
+    11: "Write-up: compare identified models and controllers on real data",
+    12: "Write-up: compare identified models and controllers on real data",
+}
+TCLAB_LINK = "https://github.com/sekyoung/2026_winter_workouts/tree/main/tclab-practice"
 
 # Days 1-12: one workbook session per study day (math module, git drill, pure-Python lesson).
 DAILY = [
@@ -82,13 +122,14 @@ PLAN = "https://github.com/sekyoung/2026_winter_workouts/blob/main/Open-source%2
 def study_days():
     d = START
     while d <= END:
-        if d.weekday() != 6:  # Sunday off
+        if d.weekday() != 6 and d not in HOLIDAYS:  # Sunday and red days off
             yield d
         d += dt.timedelta(days=1)
 
 
 def main():
     rows = []
+    lab_i = 0
     for i, d in enumerate(study_days()):
         week = (d - START).days // 7 + 1
         if i < len(DAILY):
@@ -102,31 +143,45 @@ def main():
             py = py_link = None
             code_link = PLAN
             git_link = f"{REPO}/git-lab/drills.md#weeks-312--the-standing-hour"
+        tclab, times = None, {}
+        if d >= TCLAB_START:
+            if i < len(DAILY):
+                tclab, times = TCLAB_LABS[lab_i], TCLAB_WORKBOOK
+                lab_i += 1
+            else:
+                tclab, times = TCLAB_WEEKS[week], TCLAB_FLAGSHIP
         rows.append({"date": d.isoformat(), "weekday": d.strftime("%a"), "week": week,
                      "morning": MORNING[week], "python": py, "python_link": py_link, "code": code, "code_link": code_link,
-                     "git": git, "git_link": git_link})
+                     "git": git, "git_link": git_link, "tclab": tclab, "tclab_link": TCLAB_LINK if tclab else None,
+                     "times": times})
 
     root = Path(__file__).resolve().parent.parent
-    (root / "schedule.json").write_text(json.dumps({"slots": SLOTS, "days": rows}, indent=1, ensure_ascii=False) + "\n")
+    holidays = {d.isoformat(): name for d, name in HOLIDAYS.items()}
+    (root / "schedule.json").write_text(json.dumps({"slots": SLOTS, "holidays": holidays, "days": rows}, indent=1, ensure_ascii=False) + "\n")
 
     s = SLOTS
     out = ["# Daily schedule, Dec 26, 2026 to Mar 19, 2027", "",
            f"Monday to Saturday, Sunday off. Times (Seoul): linear algebra / theory {s['morning'][0]}–{s['morning'][1]}, "
            f"pure Python {s['python'][0]}–{s['python'][1]}, math programming {s['code'][0]}–{s['code'][1]}, git {s['git'][0]}–{s['git'][1]} "
            f"(from week 3: flagship programming {FLAGSHIP_CODE[0]}–{FLAGSHIP_CODE[1]}). Evenings are free.", "",
+           "TCLab practice from Sat Jan 2: on workbook days math runs 14:30–16:00 and TCLab 16:00–16:30; "
+           "from week 3 the flagship runs 13:30–15:30 and TCLab 15:30–16:30. See `../tclab-practice/`.", "",
+           "Korean public holidays are days off (the schedule skips them): "
+           + "; ".join(f"{d.strftime('%a %b')} {d.day} {n}" for d, n in HOLIDAYS.items()) + ".", "",
            "Generated by `tools/make_schedule.py`; edit that file, not this one.", "",
            "## Weeks 1–2: workbook days", "",
-           "| Day | Date | Pure Python (1 h) | Math programming (2 h) | Git (1 h) |", "| --- | --- | --- | --- | --- |"]
+           "| Day | Date | Pure Python (1 h) | Math programming (2 h; 1.5 h from Jan 2) | TCLab (30 min) | Git (1 h) |",
+           "| --- | --- | --- | --- | --- | --- |"]
     for i, r in enumerate(rows[: len(DAILY)]):
-        out.append(f"| {i + 1} | {r['weekday']} {r['date']} | {r['python']} | {r['code']} | {r['git']} |")
+        out.append(f"| {i + 1} | {r['weekday']} {r['date']} | {r['python']} | {r['code']} | {r['tclab'] or '–'} | {r['git']} |")
     out += ["", "## Weeks 3–12: flagship weeks", "",
-            "| Week | Starts | Programming (3 h/day) | Git (1 h/day) |", "| --- | --- | --- | --- |"]
+            "| Week | Starts | Flagship (2 h/day) | TCLab (1 h/day) | Git (1 h/day) |", "| --- | --- | --- | --- | --- |"]
     seen = set()
     for r in rows[len(DAILY):]:
         if r["week"] in seen:
             continue
         seen.add(r["week"])
-        out.append(f"| {r['week']} | {r['weekday']} {r['date']} | {r['code']} | {WEEKLY_GIT} |")
+        out.append(f"| {r['week']} | {r['weekday']} {r['date']} | {r['code']} | {r['tclab']} | {WEEKLY_GIT} |")
     out += ["", "## Mornings (theory)", "", "| Week | Morning (2.5 h) |", "| --- | --- |"]
     out += [f"| {w} | {m} |" for w, m in MORNING.items()]
     (root / "schedule.md").write_text("\n".join(out) + "\n")

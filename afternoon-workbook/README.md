@@ -7,7 +7,11 @@ Each afternoon is about 4 hours. In weeks 1–2 (twelve workbook days) it is:
 - **14:30–16:30 math programming (M01–M06):** turns the morning's linear algebra into working NumPy code.
 - **16:30–17:30 git and collaboration (G01–G12).**
 
-From week 3 the whole 13:30–16:30 block goes to the flagship (data-driven F-16 dynamics with SINDy, Koopman and MPC), built as a proper package with the P-track skills, and the git hour becomes real upstream and PR work. Evenings stay free.
+From week 3 the 13:30–16:30 block goes to the flagship (data-driven F-16 dynamics with SINDy, Koopman and MPC), built as a proper package with the P-track skills, and the git hour becomes real upstream and PR work. Evenings stay free.
+
+**TCLab from Sat Jan 2.** The TCLab kit takes the end of the programming block: on workbook days 6–12 the math block is 14:30–16:00 and TCLab 16:00–16:30; from week 3 the flagship is 13:30–15:30 and TCLab 15:30–16:30. Material: [`../tclab-practice/`](../tclab-practice/README.md).
+
+**Red days off.** Korean public holidays are not study days: Jan 1, Feb 6–9 (Seollal) and Mar 1. Because Jan 1 is off, workbook days 6–12 run Jan 2–9 and the flagship starts Mon Jan 11.
 
 ## What is here
 

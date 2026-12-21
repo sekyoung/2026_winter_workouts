@@ -2,6 +2,8 @@
 
 This folder answers one question: which cheap, real hardware lets me try the winter plan's system-ID and control ideas on something physical, not only in simulation? Prices were checked on 2026-12-20 and change often.
 
+**Status (2026-12-21):** TCLab ordered, due by Dec 30. Practice starts Jan 2, 2027; material and schedule in [`../tclab-practice/`](../tclab-practice/README.md).
+
 ## How it ties to the plan
 
 Weeks 1–2 are SVD, least squares and the first PySINDy runs. On hardware that means **system identification**: excite the device, log data, fit a model by least squares or SINDy, and check it against new data. PID, LQR and MPC on the same device come later (MPC is week 8), so one device can follow the whole winter.
