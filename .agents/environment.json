@@ -1,0 +1,3 @@
+{
+  "install": "python3 -m pip install --no-input -q -r afternoon-workbook/requirements.txt -r tclab-practice/requirements.txt pre-commit ruff basedpyright ipykernel"
+}
