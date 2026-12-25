@@ -9,7 +9,6 @@ Flagship: data-driven F-16 dynamics (SINDy, Koopman, neural ODE) plus MPC, with 
 
 ## Folders
 
-- `intro-sprint/`: a 7-hour warm-up (Dec 22–23) that tries linearization, SINDy, PID, LQR and MPC on a simulated TCLab heater, as a Jupyter notebook with built-in checks and a solutions notebook
 - `linear-algebra-review/`: problem sheets and review notes for linear algebra (Lay ch. 1–7 plus control and system-ID topics beyond it)
 - `afternoon-workbook/`: afternoon study material: twelve pure-Python lessons (OOP, decorators, generators, packaging), six math-programming modules (NumPy linear algebra to SINDy), twelve git drills, and the day-by-day schedule
 - `tclab-practice/`: hands-on system ID and control on the TCLab kit from Jan 2, 2027 (labs, a tested system-ID module, an experiment runner that also works on the simulator)
